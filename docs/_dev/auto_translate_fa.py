@@ -8,7 +8,7 @@ from google.genai import types
 DOCS_DIR = Path("docs")
 STATE_FILE = Path("docs/_dev/translation_state.json")
 AGENTS_FILE = Path("AGENTS_FA.md")
-MAX_FILES_PER_RUN = 5
+MAX_FILES_PER_RUN = 30
 
 def load_state():
     if STATE_FILE.exists():
@@ -99,7 +99,7 @@ def main():
                 save_state(state)
                 processed += 1
                 print(f"Successfully translated and saved: {file_path}")
-                time.sleep(10)
+                time.sleep(6)
             else:
                 print(f"Validation failed for {file_path}, will retry next run.")
                 if str(file_path) not in state["failed"]:
