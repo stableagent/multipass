@@ -1,22 +1,22 @@
 (reference-settings-index)=
-# Settings
+# تنظیمات
 
-> See also: [Settings keys and values](/explanation/settings-keys-values), [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [GUI client](/reference/gui-client)
+> همچنین ببینید: [کلیدها و مقادیر تنظیمات](/explanation/settings-keys-values)، [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [کلاینت گرافیکی](/reference/gui-client)
 
-Multipass can be configured with a number of **settings** that are read and written by the [`get`](/reference/command-line-interface/get) and [`set`](/reference/command-line-interface/set) CLI commands, respectively. Some settings are also available in the [GUI client](/reference/gui-client).
+چندپاس (Multipass) را می‌توان با تعدادی **تنظیمات** پیکربندی کرد که توسط دستورات رابط خط فرمان (CLI) به نام‌های [`get`](/reference/command-line-interface/get) و [`set`](/reference/command-line-interface/set) به ترتیب خوانده و نوشته می‌شوند. برخی از تنظیمات در [کلاینت گرافیکی](/reference/gui-client) نیز در دسترس هستند.
 
 <!-- Moved explanation of settings keys and values to a separate page, and added link to "See also" above -->
 
-## Available settings
+## تنظیمات موجود
 
-At any given time, the available settings depend on the state of the system. Some settings are only available on some platforms, while daemon settings can only be accessed when the Multipass daemon itself can be reached.
+در هر زمان مشخص، تنظیمات موجود به وضعیت سیستم بستگی دارند. برخی تنظیمات فقط روی پلتفرم‌های خاصی در دسترس هستند، در حالی که تنظیمات دِیمون (daemon) فقط زمانی قابل دسترسی هستند که خودِ دیمون چندپاس (Multipass daemon) در دسترس باشد.
 
-Some instance properties are also exposed as settings.
-> See also: {ref}`set-the-cpu-ram-or-disk-of-an-instance`
+برخی از ویژگی‌های نمونه (instance) نیز به عنوان تنظیمات ارائه شده‌اند.
+> همچنین ببینید: {ref}`set-the-cpu-ram-or-disk-of-an-instance`
 
-The command `multipass get --keys` shows what settings are available at any given time.
+دستور `multipass get --keys` نشان می‌دهد که چه تنظیماتی در هر زمان مشخص در دسترس هستند.
 
-As of now, this is the total set of settings available:
+در حال حاضر، این مجموعه کامل تنظیمات موجود است:
 
 - [client.apps.windows-terminal.profiles](client-apps-windows-terminal-profiles)
 - [client.primary-name](client-primary-name)
@@ -32,7 +32,7 @@ As of now, this is the total set of settings available:
 - [local.privileged-mounts](local-privileged-mounts)
 
 ```{caution}
-Starting from Multipass version 1.14, the following settings have been removed from the CLI and are only available in the [GUI client](/reference/gui-client):
+از نسخه ۱.۱۴ چندپاس به بعد، تنظیمات زیر از رابط خط فرمان (CLI) حذف شده‌اند و فقط در [کلاینت گرافیکی](/reference/gui-client) در دسترس هستند:
 - [`client.gui.autostart`](client-gui-autostart)
 - [`client.gui.hotkey`](client-gui-hotkey)
 ```

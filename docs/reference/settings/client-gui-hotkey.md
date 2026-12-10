@@ -2,44 +2,44 @@
 # client.gui.hotkey
 
 ```{caution}
-This setting has been removed from the CLI starting from Multipass version 1.14.
-It is now only available in the [GUI client](/reference/gui-client).
+این تنظیم از نسخه ۱.۱۴ مالتی‌پس (Multipass) از رابط خط فرمان (CLI) حذف شده است.
+اکنون این تنظیم تنها در [کلاینت رابط گرافیکی (GUI)](/reference/gui-client) در دسترس است.
 ```
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [GUI client](/reference/gui-client)
+> همچنین نگاه کنید به: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [کلاینت رابط گرافیکی (GUI)](/reference/gui-client)
 
-## Key
+## کلید
 
 `client.gui.hotkey`
 
-## Description
+## توضیحات
 
-A keyboard shortcut for the GUI to open a shell into the {ref}`primary-instance`.
+یک میانبر صفحه‌کلید برای رابط گرافیکی (GUI) جهت باز کردن یک پوسته (shell) در {ref}`primary-instance`.
 
-## Possible values
+## مقادیر ممکن
 
-A single case-insensitive sequence of keys, containing:
+یک دنباله منفرد از کلیدها (غیرحساس به بزرگ و کوچک بودن حروف)، شامل موارد زیر:
 
-  * zero or more modifiers (such as `Ctrl`, `Alt`, `Cmd`, `Command`, `Opt`, etc.)
-  * one non-modifier key (such as `u`, `4`, `.`, `Space`, `Tab`, `Pause`, `F3`). When key names have multiple words, quote and use spaces (for example: `"Print Screen"`).
-  * (on macOS) alternatively, UTF-8 characters for Mac keys (such as ⌘, ⌥, ⇧, ⌃)
-  * a plus (`+`) sign separating each alphabetic word (but not key symbols) from the next
-  * the empty string (`""`) to disable the hotkey
+  * صفر یا چند کلید اصلاح‌گر (مانند `Ctrl`، `Alt`، `Cmd`، `Command`، `Opt` و غیره)
+  * یک کلید غیر-اصلاح‌گر (مانند `u`، `4`، `.`، `Space`، `Tab`، `Pause`، `F3`). هنگامی که نام کلیدها چند کلمه‌ای است، از علامت نقل‌قول و فاصله استفاده کنید (برای مثال: `"Print Screen"`).
+  * (در سیستم‌عامل macOS) به جای آن، کاراکترهای UTF-8 برای کلیدهای مک (مانند ⌘، ⌥، ⇧، ⌃)
+  * یک علامت مثبت (`+`) که هر کلمه الفبایی (اما نه نمادهای کلید) را از کلمه بعدی جدا می‌کند
+  * رشته خالی (`""`) برای غیرفعال کردن کلید میانبر
 
 ```{caution}
-**Caveats:**
-- There are some limitations on what keys and combinations are supported, depending on multiple factors such as keyboard, mapping, and OS (e.g. `AltGr`, numpad, or media keys may or may not work; `shift+enter` is rejected).
-- Some combinations may be grabbed by the OS before they reach multipass (e.g. `meta+a` may open the Applications, `ctrl+alt+f3` may move ttys).
+**نکات مهم و هشدارها:**
+- بستگی به عوامل مختلفی مانند صفحه‌کلید، نگاشت (mapping) و سیستم‌عامل، محدودیت‌هایی روی کلیدها و ترکیب‌های پشتیبانی‌شده وجود دارد (به عنوان مثال، `AltGr`، کلیدهای ماشین حساب/نامپد، یا کلیدهای چندرسانه‌ای ممکن است کار کنند یا نکنند؛ ترکیب `shift+enter` رد می‌شود).
+- برخی ترکیب‌ها ممکن است توسط سیستم‌عامل پیش از رسیدن به مالتی‌پس (multipass) تصاحب شوند (به عنوان مثال، `meta+a` ممکن است بخش برنامه‌ها را باز کند، یا `ctrl+alt+f3` ممکن است ترمینال‌های مجازی یا همان ttyها را جابجا کند).
 ```
 
-## Examples
+## مثال‌ها
 
   * `multipass set client.gui.hotkey="Ctrl+Print Screen"`.
   * `multipass set client.gui.hotkey="⌃⇧Y"`.
   * `multipass set client.gui.hotkey=option+space`.
   * `multipass set client.gui.hotkey=""`
 
-## Default value
+## مقدار پیش‌فرض
 
-*  `Ctrl+Alt+U` on Linux and Windows
-* `⌥⌘U` on macOS
+* مقدار `Ctrl+Alt+U` در لینوکس و ویندوز
+* مقدار `⌥⌘U` در macOS

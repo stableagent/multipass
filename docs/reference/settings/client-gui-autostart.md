@@ -2,28 +2,28 @@
 # client.gui.autostart
 
 ```{caution}
-This setting has been removed from the CLI starting from Multipass version 1.14.
-It is now only available in the [GUI client](/reference/gui-client).
+این تنظیم از نسخه ۱.۱۴ مااتی‌پس (Multipass) از رابط خط فرمان (CLI) حذف شده است.
+اکنون این تنظیم فقط در [کلاینت رابط گرافیکی (GUI)](/reference/gui-client) در دسترس است.
 ```
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [GUI client](/reference/gui-client)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [کلاینت رابط گرافیکی](/reference/gui-client)
 
-## Key
+## کلید
 
 `client.gui.autostart`
 
-## Description
+## توضیحات
 
-Whether or not the Multipass GUI should start automatically on startup.
+اینکه آیا رابط گرافیکی (GUI) مالتی‌پاس باید هنگام راه‌اندازی سیستم به‌طور خودکار اجرا شود یا خیر.
 
-## Possible values
+## مقادیر احتمالی
 
-Any case variations of `on`|`off`, `yes`|`no`, `1`|`0` or `true`|`false`.
+هرگونه تغییر بزرگ و کوچک (Case-insensitive) در مقادیر `on`|`off`، `yes`|`no`، `1`|`0` یا `true`|`false`.
 
-## Examples
+## مثال‌ها
 
 `multipass set client.gui.autostart=true`
 
-## Default value
+## مقدار پیش‌فرض
 
-`true` (on Linux and macOS it only takes effect after the client (CLI or GUI) is run for the first time)
+`true` (روی لینوکس و مک‌اواس این تنظیم تنها پس از اولین اجرای کلاینت (رابط خط فرمان یا رابط گرافیکی) اعمال می‌شود)

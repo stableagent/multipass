@@ -1,26 +1,26 @@
 (reference-logging-levels)=
-# Logging levels
+# سطوح ثبت وقایع (Logging levels)
 
-> See also: [Configure Multipass’s default logging level](/how-to-guides/customise-multipass/configure-multipass-default-logging-level), [How to access logs](/how-to-guides/troubleshoot/access-logs)
+> همچنین ببینید: [پیکربندی سطح پیش‌فرض ثبت وقایع ماتی‌پاس](/how-to-guides/customise-multipass/configure-multipass-default-logging-level)، [نحوه دسترسی به لاگ‌ها](/how-to-guides/troubleshoot/access-logs)
 
-In Multipass, a hierarchy of logging levels is used to convey severity and improve visibility of important events. Multipass uses the following levels, ranked from most severe to least severe, for its background daemon and child processes.
+در ماتی‌پاس، از یک سلسله‌مراتب از سطوح ثبت وقایع برای انتقال میزان اهمیت و بهبود شفافیت رویدادهای مهم استفاده می‌شود. ماتی‌پاس از سطوح زیر، رتبه‌بندی‌شده از شدیدترین تا کم‌شدت‌ترین، برای دیمون پس‌زمینه و فرآیندهای فرزند خود استفاده می‌کند.
 
-## Error
+## خطا (Error)
 
-Indicates a failure that prevents the intended operation from being accomplished in its entirety. If there is a corresponding CLI command, it should exit with an error code.
+نشان‌دهنده یک خرابی یا شکست است که مانع از انجام کامل عملیات مورد نظر می‌شود. اگر یک دستور CLI متناظر وجود داشته باشد، باید با یک کد خطا خارج شود.
 
-## Warning
+## هشدار (Warning)
 
-Indicates an event or fact that might not correspond to the user's intentions/desires/beliefs, or a problem that is light enough that it does not prevent main goals from being accomplished. If there is a corresponding CLI command, it should exit with a success code.
+نشان‌دهنده یک رویداد یا واقعه است که ممکن است با اهداف/خواسته‌ها/باورهای کاربر مطابقت نداشته باشد، یا مشکلی که آن‌قدر سبک است که مانع از دستیابی به اهداف اصلی نمی‌شود. اگر یک دستور CLI متناظر وجود داشته باشد، باید با یک کد موفقیت خارج شود.
 
-## Info
+## اطلاعات (Info)
 
-Indicates information that may be useful for the user to know, learn, etc.
+نشان‌دهنده اطلاعاتی است که ممکن است برای دانستن، یادگیری و غیره توسط کاربر مفید باشد.
 
-## Debug
+## اشکال‌زدایی (Debug)
 
-Indicates information that is useful for developers and troubleshooting.
+نشان‌دهنده اطلاعاتی است که برای توسعه‌دهندگان و عیب‌یابی مفید است.
 
-## Trace
+## ردیابی (Trace)
 
-Indicates information that may be helpful for debugging, but which would clutter logs unreasonably if enabled by default.
+نشان‌دهنده اطلاعاتی است که ممکن است برای اشکال‌زدایی مفید باشد، اما اگر به‌طور پیش‌فرض فعال باشد، لاگ‌ها را به‌طور غیرمنطقی شلوغ می‌کند.

@@ -1,14 +1,14 @@
 (reference-command-line-interface-wait-ready)=
 # wait-ready
 
-> See also: [`start`](reference-command-line-interface-start), [`launch`](reference-command-line-interface-launch)
+> همچنین ببینید: [`start`](reference-command-line-interface-start)، [`launch`](reference-command-line-interface-launch)
 
-The `multipass wait-ready` command blocks execution until the Multipass daemon is fully initialized and ready to accept requests. This is particularly useful in batch operations and automated environments such as CI/CD pipelines, where subsequent Multipass commands may fail if the daemon has not yet finished starting up.
+دستور `multipass wait-ready` اجرای برنامه را متوقف می‌کند تا زمانی که دیمن (daemon) مولتی‌پاس کاملاً مقداردهی اولیه شده و آماده‌ی پذیرش درخواست‌ها شود. این دستور به‌ویژه در عملیات دسته‌ای و محیط‌های خودکار مانند خطوط لوله CI/CD بسیار مفید است؛ جایی که اگر دیمن هنوز راه‌اندازی‌اش تمام نشده باشد، دستورات بعدی مولتی‌پاس ممکن است با خطا مواجه شوند.
 
-By waiting for the daemon to reach a ready state, scripts and services can safely perform operations such as launching or listing instances without encountering transient "daemon not ready" errors.
+با انتظار برای رسیدن دیمن به حالت آماده، اسکریپت‌ها و سرویس‌ها می‌توانند با خیال راحت عملیاتی مانند راه‌اندازی یا فهرست کردن نمونه‌ها (instances) را بدون برخورد با خطاهای موقتی «دیمن آماده نیست» انجام دهند.
 
-Use the `--timeout` option to limit how long the command waits for readiness before exiting with a non-zero status code.
-For example, to wait up to 30 seconds for the daemon to become ready:
+از گزینه‌ی `--timeout` برای محدود کردن مدت زمانی که دستور برای آمادگی منتظر می‌ماند، قبل از خروج با کد وضعیت غیرصفر استفاده کنید.
+برای مثال، برای انتظار تا ۳۰ ثانیه جهت آماده شدن دیمن:
 
 ```bash
 multipass wait-ready --timeout 30
@@ -16,7 +16,7 @@ multipass wait-ready --timeout 30
 
 ---
 
-The full `multipass help wait-ready` output explains the available options:
+خروجی کامل دستور `multipass help wait-ready` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 
@@ -38,16 +38,16 @@ Options:
                        initialization is limited to 5 minutes each.
 ```
 
-## **Example usage:**
+## **مثال استفاده:**
 
 ```bash
 multipass wait-ready && multipass launch
 ```
 
-This command ensures that the daemon is ready before launching an instance.
+این دستور تضمین می‌کند که دیمن پیش از راه‌اندازی یک نمونه، آماده است.
 
-## **Notes:**
+## **نکات:**
 
-- `wait-ready` checks the daemon’s readiness via a gRPC endpoint.
-- If the daemon is not running, `wait-ready` attempts to connect until it becomes available or the timeout elapses.
-- The command exits with status `0` when the daemon is ready, and non-zero otherwise.
+- دستور `wait-ready` آماده بودن دیمن را از طریق یک پایانه (endpoint) gRPC بررسی می‌کند.
+- اگر دیمن در حال اجرا نباشد، `wait-ready` تلاش برای اتصال را ادامه می‌دهد تا زمانی که دیمن در دسترس قرار گیرد یا زمان‌سنج (timeout) به پایان برسد.
+- هنگامی که دیمن آماده باشد، دستور با وضعیت `0` خارج می‌شود و در غیر این صورت با وضعیت غیرصفر خارج خواهد شد.

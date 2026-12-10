@@ -1,28 +1,28 @@
 (reference-settings-client-apps-windows-terminal-profiles)=
 # client.apps.windows-terminal.profiles
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [How to integrate with Windows Terminal](/how-to-guides/customise-multipass/integrate-with-windows-terminal)
+> همچنین نگاه کنید به: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [نحوه یکپارچه‌سازی با ویندوز ترمینال](/how-to-guides/customise-multipass/integrate-with-windows-terminal)
 
-## Key
+## کلید
 
 `client.apps.windows-terminal.profiles`
 
-## Description
+## توضیحات
 
-Which profiles should be enabled in Windows Terminal.
-<!-- TODO: needs explanation -->
+کدام پروفایل‌ها باید در ویندوز ترمینال (Windows Terminal) فعال شوند.
+<!-- TODO: نیاز به توضیح دارد -->
 
-## Possible values
+## مقادیر ممکن
 
-The following values are supported:
+مقادیر زیر پشتیبانی می‌شوند:
 
-  - `primary` to enable a profile for the {ref}`primary-instance`. Note that this value is independent of what primary name is configured.
-  - `none` to disable any profiles.
+  - مقدار `primary` برای فعال کردن یک پروفایل برای {ref}`primary-instance`. توجه داشته باشید که این مقدار مستقل از نام اصلی (primary) پیکربندی‌شده است.
+  - مقدار `none` برای غیرفعال کردن تمامی پروفایل‌ها.
 
-## Examples
+## نمونه‌ها
 
 - `multipass set client.apps.windows-terminal.profiles=none`
 
-## Default value
+## مقدار پیش‌فرض
 
-`primary` (a profile for `primary` is added when Windows Terminal is found)
+`primary` (یک پروفایل برای نمونه `primary` در صورت یافت شدن ویندوز ترمینال اضافه می‌شود)

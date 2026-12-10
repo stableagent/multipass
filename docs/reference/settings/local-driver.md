@@ -1,27 +1,27 @@
 (reference-settings-local-driver)=
 # local.driver
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [Driver](/explanation/driver), [How to set up the driver](/how-to-guides/customise-multipass/set-up-the-driver)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [درایور](/explanation/driver)، [نحوه راه‌اندازی درایور](/how-to-guides/customise-multipass/set-up-the-driver)
 
-## Key
+## کلید
 
 `local.driver`
 
-## Description
+## توضیحات
 
-A string identifying the hypervisor back-end in use.
+یک رشته متنی که زیرساخت مجازی‌ساز (هایپروایزر) در حال استفاده را مشخص می‌کند.
 
-## Possible values
+## مقادیر ممکن
 
-  - `qemu` on Linux
-  - `hcs` and `hyperv` (deprecated) on Windows
-  - `qemu` and `applevz` on macOS
+  - `qemu` در لینوکس
+  - `hcs` و `hyperv` (منسوخ‌شده) در ویندوز
+  - `qemu` و `applevz` در مک‌اواس
 
-## Default values
+## مقادیر پیش‌فرض
 
-  - `qemu` on macOS and Linux
-  - `hcs` on Windows
+  - `qemu` در مک‌اواس و لینوکس
+  - `hcs` در ویندوز
 
 ```{note}
-As of Multipass 1.17, `hyperv` is deprecated. See [Migrate from Hyper-V to the HCS driver on Windows](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows).
+از نسخه ۱.۱۷ مالتی‌پس به بعد، `hyperv` منسوخ شده است. به [مهاجرت از Hyper-V به درایور HCS در ویندوز](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows) مراجعه کنید.
 ```

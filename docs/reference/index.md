@@ -1,40 +1,40 @@
 ---
 myst:
   html_meta:
-    description: Reference for Multipass, covering the clients for the Command Line Interface (CLI), the Graphical User Interface (GUI), along with settings and logging levels.
+    description: مرجع مالتی‌پاس، شامل کلاینت‌های رابط خط فرمان (CLI)، رابط گرافیکی کاربر (GUI)، به همراه تنظیمات و سطوح ثبت وقایع.
 ---
 
 (reference-index)=
-# Reference
+# مرجع
 
-This section provides detailed reference material for Multipass, such as all available commands, configuration settings keys, and more.
+این بخش مطالب مرجع و دقیقی را برای مالتی‌پاس (Multipass) ارائه می‌دهد؛ مانند تمامی دستورات موجود، کلیدهای تنظیمات پیکربندی و موارد دیگر.
 
-## Command-line reference
+## مرجع خط فرمان
 
-Multipass offers a powerful command-line interface for creating and managing virtual machines effortlessly.
+مالتی‌پاس یک رابط خط فرمان قدرتمند برای ایجاد و مدیریت آسان ماشین‌های مجازی ارائه می‌دهد.
 
-For a complete list of Multipass CLI commands and their usage, see [Command-line interface](command-line-interface/index).
+برای مشاهده لیست کاملی از دستورات CLI مالتی‌پاس و نحوه استفاده از آن‌ها، به [رابط خط فرمان](command-line-interface/index) مراجعه کنید.
 
-## GUI client
+## کلاینت رابط گرافیکی (GUI)
 
-Multipass also comes with a user-friendly desktop application to create and manage your VMs, which also includes a virtual shell interface. For more details, see [GUI client](gui-client).
+مالتی‌پاس همچنین دارای یک برنامه دسکتاپ کاربرپسند برای ایجاد و مدیریت ماشین‌های مجازی شماست که شامل یک رابط پوسته مجازی نیز می‌شود. برای جزئیات بیشتر، به [کلاینت رابط گرافیکی](gui-client) مراجعه کنید.
 
-## Instances
+## نمونه‌ها (Instances)
 
-To find out more about the naming convention for Multipass VMs (also called instances) and the possible states they can assume, see:
+برای کسب اطلاعات بیشتر درباره قرارداد نام‌گذاری ماشین‌های مجازی مالتی‌پاس (که نمونه‌ها یا instances نیز نامیده می‌شوند) و وضعیت‌های مختلفی که ممکن است داشته باشند، به بخش‌های زیر مراجعه کنید:
 
-- [Instance name format](instance-name-format)
-- [Instance states](instance-states)
+- [فرمت نام نمونه](instance-name-format)
+- [وضعیت‌های نمونه](instance-states)
 
-## Logs
+## ثبت وقایع (Logs)
 
-For more information on the different logging levels that can be configured in Multipass, see [Logging levels](logging-levels).
+برای اطلاعات بیشتر درباره سطوح مختلف ثبت وقایع (logging) که می‌توانند در مالتی‌پاس پیکربندی شوند، به [سطوح ثبت وقایع](logging-levels) مراجعه کنید.
 
-## Settings
+## تنظیمات
 
-Multipass can be fine-tuned to suit your needs with various configuration settings that can be read and written via CLI commands. Some settings can also be configured using the GUI client.
+مالتی‌پاس را می‌توان با تنظیمات مختلف پیکربندی که از طریق دستورات CLI قابل خواندن و نوشتن هستند، متناسب با نیازهای خود تنظیم (Fine-tune) کنید. برخی از تنظیمات را می‌توان با استفاده از کلاینت رابط گرافیکی نیز پیکربندی کرد.
 
-For a comprehensive list of all available settings, see [Settings](settings/index).
+برای مشاهده لیست کاملی از تمامی تنظیمات موجود، به [تنظیمات](settings/index) مراجعه کنید.
 
 ```{toctree}
 :hidden:

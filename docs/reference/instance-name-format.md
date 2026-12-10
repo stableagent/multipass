@@ -1,9 +1,9 @@
 (reference-instance-name-format)=
-# Instance name format
+# فرمت نام نمونه
 
-> See also: [Instance](/explanation/instance), [Instance states](/reference/instance-states)
+> همچنین ببینید: [نمونه](/explanation/instance)، [وضعیت‌های نمونه](/reference/instance-states)
 
-Instance names must be valid, non-qualified host names, and thus conform to a specific format; in particular:
-* The instance name can only include alphanumeric characters or hyphens (e.g. `desirable-earwig`).
-* The first character must be an alphabetic letter.
-* The last character must be alphanumeric.
+نام‌های نمونه باید نام‌های میزبان معتبر و بدون واجد شرایط (non-qualified) باشند و بنابراین از فرمت مشخصی پیروی کنند؛ به‌ویژه:
+* نام نمونه فقط می‌تواند شامل کاراکترهای الفبایی یا خط فاصله (مانند `desirable-earwig`) باشد.
+* اولین کاراکتر باید یک حرف الفبا باشد.
+* آخرین کاراکتر باید الفبایی-عددی باشد.

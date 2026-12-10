@@ -1,14 +1,14 @@
 (reference-command-line-interface-version)=
-# version
+# نسخه (version)
 
-The `multipass version` command without an argument will display the client and daemon versions of Multipass; for example:
+دستور `multipass version` بدون هیچ آرگومانی، نسخه‌های کلاینت و دیمن Multipass را نمایش می‌دهد؛ برای مثال:
 
 ```{code-block} text
 multipass  1.0.0
 multipassd 1.0.0
 ```
 
-If there is an update to Multipass available, it will be printed out in addition to the standard output; for example:
+اگر به‌روزرسانی جدیدی برای Multipass موجود باشد، علاوه بر خروجی استاندارد، چاپ خواهد شد؛ برای مثال:
 
 ```{code-block} text
 multipass  1.0.0
@@ -22,15 +22,15 @@ Go here for more information: https://github.com/canonical/multipass/releases/ta
 ########################################################################################
 ```
 
-Like [`list`](/reference/command-line-interface/list), `version` supports the `--format` option to get machine-readable output (`json`, `csv` or `yaml`).
+همانند [`list`](/reference/command-line-interface/list)، دستور `version` از گزینه `--format` برای دریافت خروجی قابل‌خواندن توسط ماشین (`json`، `csv` یا `yaml`) پشتیبانی می‌کند.
 
 ```{note}
-The `json`, `csv` and `yaml` formats cover regular output only. Errors and log messages are printed to the standard error stream as plain text, with failures signaled by a non-zero exit status.
+فرمت‌های `json`، `csv` و `yaml` فقط خروجی معمولی را پوشش می‌دهند. خطاها و پیام‌های لاگ به عنوان متن ساده در جریان خطای استاندارد (stderr) چاپ می‌شوند و شکست‌ها با یک وضعیت خروج غیرصفر اعلام می‌گردند.
 ```
 
 ---
 
-The full `multipass help version` output explains the available options:
+خروجی کامل دستور `multipass help version` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass version [options]

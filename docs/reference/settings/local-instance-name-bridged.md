@@ -1,42 +1,42 @@
 (reference-settings-local-instance-name-bridged)=
 # local.\<instance-name\>.bridged
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`local.bridged-network`](/reference/settings/local-bridged-network), [How to add networks to existing instances](/how-to-guides/manage-instances/add-a-network-to-an-existing-instance)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`local.bridged-network`](/reference/settings/local-bridged-network)، [نحوه افزودن شبکه‌ها به نمونه‌های موجود](/how-to-guides/manage-instances/add-a-network-to-an-existing-instance)
 
-## Key
+## کلید
 
 `local.<instance-name>.bridged`
 
-where `<instance-name>` is the name of a Multipass instance.
+که در آن `<instance-name>` نام یک نمونه (Instance) از مولتی‌پاس است.
 
-## Description
+## توضیحات
 
-Whether or not the virtual machine is connected to the preferred bridge that is currently defined by `local.<instance-name>.bridged`.
+اینکه آیا ماشین مجازی به پل (Bridge) ترجیح‌داده‌شده‌ای که در حال حاضر توسط `local.<instance-name>.bridged` تعریف شده است متصل هست یا خیر.
 
-Setting this to `true` will cause the instance to be bridged to that host network interface.
+تنظیم کردن این مقدار روی `true` باعث می‌شود نمونه به آن رابط شبکه میزبان متصل (Bridged) شود.
 
-Removing a bridged network from an instance is currently not supported.
+حذف کردن یک شبکه پل‌زده (Bridged) از یک نمونه در حال حاضر پشتیبانی نمی‌شود.
 
-## Possible values
+## مقادیر ممکن
 
-This setting can have a boolean value (`true` or `false`). However, at this time, it can only be manually set to `true`, but not to `false`.
+این تنظیم می‌تواند یک مقدار بولین (`true` یا `false`) داشته باشد. با این حال، در حال حاضر، فقط می‌توان آن را به‌صورت دستی روی `true` تنظیم کرد و نمی‌توان آن را روی `false` قرار داد.
 
-The value of this setting depends on the value of [`local.bridged-network`](/reference/settings/local-bridged-network); that is, it varies dynamically according to the configured preferred network and the networks that have been added to the instance so far.
+مقدار این تنظیم به مقدار [`local.bridged-network`](/reference/settings/local-bridged-network) بستگی دارد؛ یعنی با توجه به شبکه ترجیح‌داده‌شده‌ی پیکربندی‌شده و شبکه‌هایی که تاکنون به نمونه اضافه شده‌اند، به‌صورت پویا تغییر می‌کند.
 
-## Examples
+## مثال‌ها
 
 `multipass set local.ultimate-grosbeak.bridged=true`
 
-If the instance `ultimate-grosbeak` was launched with the command `multipass launch --network eth0`, the result of `multipass get local.ultimate-grosbeak.bridged` will be `true` for as long as the value of `local.bridged-network` is `eth0`.
+اگر نمونه `ultimate-grosbeak` با دستور `multipass launch --network eth0` راه‌اندازی شده باشد، تا زمانی که مقدار `local.bridged-network` برابر با `eth0` باشد، نتیجه‌ی دستور `multipass get local.ultimate-grosbeak.bridged` برابر با `true` خواهد بود.
 
-If you run the command `multipass set local.bridged-network=eth1`, the result of `multipass get local.ultimate-grosbeak.bridged` will become `false`. At that point, you could run the command `multipass set local.ultimate-grosbeak.bridged=true` to bridge `ultimate-grosbeak` with `eth1`.
+اگر دستور `multipass set local.bridged-network=eth1` را اجرا کنید، نتیجه‌ی دستور `multipass get local.ultimate-grosbeak.bridged` به `false` تبدیل خواهد شد. در آن نقطه، می‌توانید دستور `multipass set local.ultimate-grosbeak.bridged=true` را اجرا کنید تا نمونه `ultimate-grosbeak` با `eth1` پل‌زده شود.
 
-### Bridged connection to a physical network interface
+### اتصال پل‌زده (Bridged) به یک رابط شبکه فیزیکی
 
-On some platforms/backends, Multipass cannot connect instances directly to physical network interface controllers (NICs). In this case, Multipass offers to create a bridge/switch on the host connecting to that NIC. The instance is then connected to the bridge/switch, achieving the same effect as if it had been connected to the physical NIC directly. An instance that is indirectly connected with a physical NIC in this fashion is also considered to be bridged with that NIC by Multipass.
+در برخی پلتفرم‌ها/بک‌اندها، مولتی‌پاس نمی‌تواند نمونه‌ها را مستقیماً به کنترل‌کننده‌های رابط شبکه (NIC) فیزیکی متصل کند. در این صورت، مولتی‌پاس پیشنهاد می‌کند که یک پل/سوئیچ روی میزبان متصل به آن NIC ایجاد شود. سپس نمونه به آن پل/سوئیچ متصل می‌شود و همان اثری را به دست می‌آورد که گویی مستقیماً به NIC فیزیکی متصل شده است. نمونه‌ای که به این شکل به‌صورت غیرمستقیم با یک NIC فیزیکی متصل شده است نیز از نظر مولتی‌پاس به عنوان پل‌زده‌شده با آن NIC در نظر گرفته می‌شود.
 
-For example, if the preferred network is `eth1` and the instance `ultimate-grosbeak` is connected with a bridge `br-eth1` that is linked with `eth1`, then `multipass get local.ultimate-grosbeak.bridged` will return `true`.
+برای مثال، اگر شبکه ترجیح‌داده‌شده `eth1` باشد و نمونه `ultimate-grosbeak` با یک پل `br-eth1` که به `eth1` لینک شده است متصل باشد، آنگاه `multipass get local.ultimate-grosbeak.bridged` مقدار `true` را برمی‌گرداند.
 
-## Default value
+## مقدار پیش‌فرض
 
-`true` if the instance is bridged with the preferred network, `false` otherwise.
+اگر نمونه با شبکه ترجیح‌داده‌شده پل‌زده شده باشد `true`، در غیر این صورت `false`.

@@ -1,11 +1,11 @@
 (reference-command-line-interface-zones)=
 # zones
 
-> See also: {ref}`Availability zone <explanation-availability-zone>`, {ref}`enable-zones <reference-command-line-interface-enable-zones>`, {ref}`disable-zones <reference-command-line-interface-disable-zones>`, {ref}`launch <reference-command-line-interface-launch>`
+> همچنین ببینید: {ref}`منطقه دسترسی <explanation-availability-zone>`، {ref}`enable-zones <reference-command-line-interface-enable-zones>`، {ref}`disable-zones <reference-command-line-interface-disable-zones>`، {ref}`launch <reference-command-line-interface-launch>`
 
-The `multipass zones` command lists all the {ref}`availability zones <explanation-availability-zone>` known to Multipass, together with their current availability and the subnet reserved for instances launched into them.
+دستور `multipass zones` تمام {ref}`مناطق دسترسی <explanation-availability-zone>` شناخته‌شده برای مولتی‌پاس را به همراه وضعیت دسترسی فعلی آن‌ها و زیرشبکه رزرو شده برای نمونه‌هایی که در آن‌ها راه‌اندازی می‌شوند، فهرست می‌کند.
 
-For example:
+برای مثال:
 
 ```{code-block} text
 Name    State        Subnet
@@ -14,15 +14,15 @@ zone2   Available    10.42.1.0/24
 zone3   Unavailable  10.42.2.0/24
 ```
 
-A zone in the `Unavailable` state has been disabled with [`multipass disable-zones`](reference-command-line-interface-disable-zones); instances cannot be launched into it, and any instances already in it are forcefully stopped until the zone is re-enabled with [`multipass enable-zones`](reference-command-line-interface-enable-zones).
+یک منطقه در وضعیت `Unavailable` (غیرقابل‌دسترس) با استفاده از [`multipass disable-zones`](reference-command-line-interface-disable-zones) غیر فعال شده است؛ امکان راه‌اندازی نمونه‌ها در آن وجود ندارد و هر نمونه‌ای که از قبل در آن قرار داشته باشد، به‌زور متوقف می‌شود تا زمانی که منطقه مجدداً با [`multipass enable-zones`](reference-command-line-interface-enable-zones) فعال شود.
 
-Like [`multipass list`](reference-command-line-interface-list), `multipass zones` supports the `--format` option to get machine-readable output.
+مشابه [`multipass list`](reference-command-line-interface-list)، دستور `multipass zones` از گزینه‌ها `--format` برای دریافت خروجی قابل‌پشتیبانی توسط ماشین (machine-readable) پشتیبانی می‌کند.
 
 ```{note}
-The `json`, `csv` and `yaml` formats cover regular output only. Errors and log messages are printed to the standard error stream as plain text, with failures signaled by a non-zero exit status.
+فرمت‌های `json`، `csv` و `yaml` فقط خروجی معمولی را پوشش می‌دهند. خطاها و پیام‌های گزارش (log) به عنوان متن ساده به جریان خطای استاندارد چاپ می‌شوند و شکست‌ها با یک وضعیت خروج غیرصفر اعلام می‌شوند.
 ```
 
-For example, `multipass zones --format yaml`:
+برای مثال، `multipass zones --format yaml`:
 
 ```{code-block} text
 zone1:
@@ -38,7 +38,7 @@ zone3:
 
 ---
 
-The full `multipass help zones` output explains the available options:
+خروجی کامل دستور `multipass help zones` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass zones [options]

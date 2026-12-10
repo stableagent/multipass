@@ -1,27 +1,27 @@
 (reference-command-line-interface-unalias)=
 # unalias
 
-> See also: [`alias`](/reference/command-line-interface/alias), [How to use command aliases](/how-to-guides/manage-instances/use-instance-command-aliases)
+> همچنین ببینید: [`alias`](/reference/command-line-interface/alias)، [نحوه استفاده از نام‌های مستعار دستورات](/how-to-guides/manage-instances/use-instance-command-aliases)
 
-The `multipass unalias` command removes a previously defined alias.
+دستور `multipass unalias` یک نام مستعار تعریف‌شده قبلی را حذف می‌کند.
 
 ```{code-block} text
 multipass unalias name
 ```
 
-This will remove the given alias `name`, returning an error if the alias is not defined.
+این کار نام مستعار مشخص‌شده `name` را حذف می‌کند و اگر نام مستعار تعریف نشده باشد، خطایی برمی‌گرداند.
 
 ```{note}
-If an instance is deleted, it is not necessary to run `unalias` for the aliases defined on that instance, as they are automatically removed.
+اگر یک نمونه حذف شود، نیازی به اجرای `unalias` برای نام‌های مستعار تعریف‌شده روی آن نمونه نیست، زیرا آن‌ها به‌طور خودکار حذف می‌شوند.
 ```
 
-You can remove multiple aliases in a single command:
+شما می‌توانید چندین نام مستعار را در یک دستور حذف کنید:
 
 ```{code-block} text
 multipass unalias name1 name2 name3
 ```
 
-Or, use the argument `--all` to remove all the defined aliases:
+یا از آرگومان `--all` برای حذف تمام نام‌های مستعار تعریف‌شده استفاده کنید:
 
 ```{code-block} text
 multipass unalias --all
@@ -29,7 +29,7 @@ multipass unalias --all
 
 ---
 
-The full `multipass help unalias` output explains the available options:
+خروجی کامل `multipass help unalias` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass unalias [options] <name> [<name> ...]

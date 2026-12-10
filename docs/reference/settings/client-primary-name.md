@@ -1,27 +1,27 @@
 (reference-settings-client-primary-name)=
 # client.primary-name
 
-> See also: [Instance](/explanation/instance), [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`launch`](/reference/command-line-interface/launch)
+> همچنین ببینید: [نمونه](/explanation/instance)، [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`launch`](/reference/command-line-interface/launch)
 
-## Key
+## کلید
 
 `client.primary-name`
 
-## Description
+## توضیحات
 
-The name of the instance that is launched/recognised as primary.
+نام نمونه‌ای که به عنوان نمونه اصلی (Primary) راه‌اندازی/شناخته می‌شود.
 
-> See also: {ref}`primary-instance`.
+> همچنین ببینید: {ref}`primary-instance`.
 
-## Possible values
+## مقادیر ممکن
 
-Any valid instance name or the empty string (`""`) to disable primary.
+هر نام معتبر برای نمونه یا رشته خالی (`""`) جهت غیرفعال کردن نمونه اصلی.
 
-## Examples
+## مثال‌ها
 
 - `multipass set client.primary-name=asdf`
 - `multipass set client.primary-name=`
 
-## Default value
+## مقدار پیش‌فرض
 
 `primary`

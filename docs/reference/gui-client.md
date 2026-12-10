@@ -1,56 +1,56 @@
 (reference-gui-client)=
-# GUI client
+# کلاینت گرافیکی (GUI)
 
-> See also: [Instance](/explanation/instance), [Service](/explanation/service), [Settings](/reference/settings/index)
+> همچنین ببینید: [نمونه](/explanation/instance)، [سرویس](/explanation/service)، [تنظیمات](/reference/settings/index)
 
 ```{caution}
-The GUI was introduced in Multipass version 1.14. It is still in its MVP (Minimum Viable Product) stage, so it is likely to see some changes in design as it evolves.
+رابط کاربری گرافیکی (GUI) در نسخه ۱.۱۴ مالتی‌پس معرفی شد. این بخش همچنان در مرحله MVP (حداقل محصول پذیرفتنی) خود قرار دارد، بنابراین با تکامل آن، احتمال تغییراتی در طراحی‌اش وجود دارد.
 ```
 
-The Multipass GUI (Graphical User Interface) is an application that acts as a client for interacting with the Multipass service. It aims to make the process of managing instances easier for users who do not want to interact with the CLI (Command Line Interface) client.
-You can launch the GUI either using your system's application launcher or by running `multipass.gui` in a terminal.
+رابط کاربری گرافیکی مالتی‌پس (GUI) برنامه‌ای است که به عنوان یک کلاینت برای تعامل با سرویس مالتی‌پس عمل می‌کند. هدف آن ساده‌سازی روند مدیریت نمونه‌ها برای کاربرانی است که تمایلی به استفاده از کلاینت خط فرمان (CLI) ندارند.
+شما می‌توانید رابط کاربری گرافیکی را یا با استفاده از راه‌انداز برنامه‌های سیستم خود و یا با اجرای دستور `multipass.gui` در ترمینال راه‌اندازی کنید.
 
-> For more information on GUI logs, see [How to access logs](/how-to-guides/troubleshoot/access-logs).
+> برای اطلاعات بیشتر درباره لاگ‌های رابط کاربری گرافیکی، به بخش [نحوه دسترسی به لاگ‌ها](/how-to-guides/troubleshoot/access-logs) مراجعه کنید.
 
-As of now, the Multipass GUI provides the following set of capabilities, grouped under four tabs:
+در حال حاضر، رابط کاربری گرافیکی مالتی‌پس مجموعه‌ای از قابلیت‌های زیر را در قالب چهار تب ارائه می‌دهد:
 
 - {ref}`gui-client-catalogue-tab`
 - {ref}`gui-client-instances-tab`
 - {ref}`gui-client-settings-tab`
 
-as well as a {ref}`gui-client-tray-icon` menu.
+و همچنین یک منوی {ref}`gui-client-tray-icon`.
 
 (gui-client-catalogue-tab)=
-## Catalogue tab
+## تب کاتالوگ (Catalogue)
 
-Here you can browse the available Ubuntu, Debian and Fedora images.
+در اینجا می‌توانید تصاویر (Images) موجود اوبونتو، دبیان و فدورا را مرور کنید.
 
 ```{figure} /images/gui-client/multipass-gui-catalogue-tab.png
    :width: 720px
-   :alt: GUI client - Catalogue tab
+   :alt: کلاینت گرافیکی - تب کاتالوگ
 ```
 
 <!-- Original image on the Asset Manager
 ![Catalogue page](https://assets.ubuntu.com/v1/1edb2dfb-multipass-gui-catalogue-tab.png)
 -->
 
-You can configure an instance's launch options, specifying parameters such as its name, allocated resources, mounts and cloud-init user data. You can enter the user data directly in the Cloud-init editor, load it from a file or reset it to the default template.
+شما می‌توانید گزینه‌های راه‌اندازی یک نمونه را پیکربندی کرده و پارامترهایی مانند نام، منابع تخصیص‌یافته، نقاط اتصال (Mounts) و داده‌های کاربری cloud-init را مشخص کنید. می‌توانید داده‌های کاربری را مستقیماً در ویرایشگر Cloud-init وارد کنید، آن‌ها را از یک فایل بارگذاری نمایید و یا به قالب پیش‌فرض بازنشانی کنید.
 
 ```{figure} /images/gui-client/multipass-gui-configure-instance-1.png
    :width: 720px
-   :alt: GUI client - Configure instance name, resources, network and mounts
+   :alt: کلاینت گرافیکی - پیکربندی نام نمونه، منابع، شبکه و نقاط اتصال
 ```
 
 ```{figure} /images/gui-client/multipass-gui-configure-instance-2.png
    :width: 720px
-   :alt: GUI client - Configure instance cloud-init user data
+   :alt: کلاینت گرافیکی - پیکربندی داده‌های کاربری cloud-init نمونه
 ```
 
-When you launch a VM, you can see details on all the steps taken and be notified of errors.
+هنگامی که یک ماشین مجازی را راه‌اندازی می‌کنید، می‌توانید جزئیات مربوط به تمام مراحل انجام‌شده را مشاهده کرده و از خطاهای احتمالی مطلع شوید.
 
 ```{figure} /images/gui-client/multipass-gui-launching-instance.png
    :width: 720px
-   :alt: GUI client - Launching instance
+   :alt: کلاینت گرافیکی - در حال راه‌اندازی نمونه
 ```
 
 <!-- Original image on the Asset Manager
@@ -58,35 +58,35 @@ When you launch a VM, you can see details on all the steps taken and be notified
 -->
 
 (gui-client-instances-tab)=
-## Instances tab
+## تب نمونه‌ها (Instances)
 
-Here you can see an overview of all your instances and perform bulk actions such as starting, stopping, suspending or deleting the selected ones. You can also filter instances by name and by state ("running" or "stopped").
+در اینجا می‌توانید نمای کلی از تمام نمونه‌های خود را مشاهده کنید و اقدامات دسته‌جمعی مانند شروع، توقف، تعلیق یا حذف موارد انتخاب‌شده را انجام دهید. همچنین می‌توانید نمونه‌ها را بر اساس نام و وضعیت ("در حال اجرا" یا "متوقف‌شده") فیلتر کنید.
 
 ```{figure} /images/gui-client/multipass-gui-instances-tab.png
    :width: 720px
-   :alt: GUI client - Instances tab
+   :alt: کلاینت گرافیکی - تب نمونه‌ها
 ```
 
 <!-- Original image on the Asset Manager
 ![List of all instances page](https://assets.ubuntu.com/v1/909fad4d-multipass-gui-instances-tab.png)
 -->
 
-You can perform actions on an individual instance, such as starting, stopping, suspending or deleting it. You can also open shells within a running instance, where you can do all of your work that is specific to that instance.
+شما می‌توانید روی یک نمونه‌ی منفرد اقداماتی مانند شروع، توقف، تعلیق یا حذف را انجام دهید. همچنین می‌توانید پوسته‌ها (Shells) را درون یک نمونه‌ی در حال اجرا باز کنید، جایی که می‌توانید تمام کارهای اختصاصی مربوط به آن نمونه را انجام دهید.
 
 ```{figure} /images/gui-client/multipass-gui-instance.png
    :width: 720px
-   :alt: GUI client - Instance shell
+   :alt: کلاینت گرافیکی - پوسته نمونه
 ```
 
 <!-- Original image on the Asset Manager
 ![Instance shell page](https://assets.ubuntu.com/v1/740d7ab4-multipass-gui-instance.png)
 -->
 
-You can also edit an instance; in particular, you can change its allocated resources, connect it to a bridged network or edit its mounts. Some of these settings require the instance to be stopped before they can be applied.
+همچنین می‌توانید یک نمونه را ویرایش کنید؛ به‌ویژه، می‌توانید منابع تخصیص‌یافته به آن را تغییر دهید، آن را به یک شبکه بریج‌شده (Bridged) متصل کنید یا نقاط اتصال آن را ویرایش کنید. برخی از این تنظیمات نیازمند این هستند که پیش از اعمال، نمونه متوقف شود.
 
 ```{figure} /images/gui-client/multipass-gui-instance-edit.png
    :width: 720px
-   :alt: GUI client - Edit instance
+   :alt: کلاینت گرافیکی - ویرایش نمونه
 ```
 
 <!-- Original image on the Asset Manager
@@ -94,13 +94,13 @@ You can also edit an instance; in particular, you can change its allocated resou
 -->
 
 (gui-client-settings-tab)=
-## Settings tab
+## تب تنظیمات (Settings)
 
-Here you can change various Multipass settings, although not all settings that are available in the CLI are present in the GUI and vice versa.
+در اینجا می‌توانید تنظیمات مختلف مالتی‌پس را تغییر دهید، هرچند تمام تنظیماتی که در رابط خط فرمان (CLI) موجود هستند در رابط گرافیکی (GUI) حضور ندارند و برعکس.
 
 ```{figure} /images/gui-client/multipass-gui-settings-tab.png
    :width: 720px
-   :alt: GUI client - Settings tab
+   :alt: کلاینت گرافیکی - تب تنظیمات
 ```
 
 <!-- Original image on the Asset Manager
@@ -108,13 +108,13 @@ Here you can change various Multipass settings, although not all settings that a
 -->
 
 (gui-client-tray-icon)=
-## Tray icon
+## آیکون سینی سیستم (Tray icon)
 
-You can manage your instances using the tray icon menu as well.
+شما همچنین می‌توانید با استفاده از منوی آیکون سینی سیستم، نمونه‌های خود را مدیریت کنید.
 
 ```{figure} /images/gui-client/multipass-gui-tray-icon-menu.png
    :width: 419px
-   :alt: GUI client - Tray icon menu
+   :alt: کلاینت گرافیکی - منوی آیکون سینی سیستم
 ```
 
 <!-- Original image on the Asset Manager

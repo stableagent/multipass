@@ -8,14 +8,14 @@ orphan: true
 {{BRIEF_DESCRIPTION}}
 
 {{#BREAKING_CHANGES}}
-## Breaking Changes
+## تغییرات ناسازگار (Breaking Changes)
 
 {{#breaking_changes.items}}
 - [{{category}}] {{subject}}
 {{/breaking_changes.items}}
 
 {{/BREAKING_CHANGES}}
-## Features
+## قابلیت‌ها
 
 {{#features.by_category}}
 {{#items}}
@@ -24,7 +24,7 @@ orphan: true
 
 {{/features.by_category}}
 
-## Bug fixes
+## رفع باگ‌ها
 
 {{#fixes.by_category}}
 {{#items}}
@@ -34,7 +34,7 @@ orphan: true
 {{/fixes.by_category}}
 
 {{#DEPRECATIONS}}
-## Deprecations
+## منسوخ‌سازی‌ها
 
 {{#deprecations}}
 - {{.}}
@@ -42,25 +42,25 @@ orphan: true
 
 {{/DEPRECATIONS}}
 {{#DOCS}}
-## Documentation
+## مستندات
 
 {{#docs.items}}
 - {{subject}} ([#{{pr_number}}](https://github.com/canonical/multipass/pull/{{pr_number}}))
 {{/docs.items}}
 
 {{/DOCS}}
-## New contributors
+## مشارکت‌کنندگان جدید
 
-Special thanks to our new contributors
+تشکر ویژه از مشارکت‌کنندگان جدیدمان:
 
 {{#new_authors.items}}
-- [@{{login}}](https://github.com/{{login}}), with their first contribution in PR ([#{{first_pr}}](https://github.com/canonical/multipass/pull/{{first_pr}}))
+- [@{{login}}](https://github.com/{{login}})، با اولین مشارکت در پول ریکوئست ([#{{first_pr}}](https://github.com/canonical/multipass/pull/{{first_pr}}))
 {{/new_authors.items}}
 
-## Changes
+## تغییرات
 
-See also the full diff: [`{{PREVIOUS_TAG}}...{{TARGET_TAG}}`](https://github.com/canonical/multipass/compare/{{PREVIOUS_TAG}}...{{TARGET_TAG}}).
+همچنین می‌توانید تفاوت کامل (Diff) را در [`{{PREVIOUS_TAG}}...{{TARGET_TAG}}`](https://github.com/canonical/multipass/compare/{{PREVIOUS_TAG}}...{{TARGET_TAG}}) مشاهده کنید.
 
-## Feedback
+## بازخورد
 
-Please file issues on the [Multipass GitHub](https://github.com/canonical/multipass/issues/new/choose) for problems and feature requests, or join the [Multipass Discourse forum](https://discourse.ubuntu.com/c/project/multipass) to chat. You can also find us in the [Multipass room on Matrix](https://matrix.to/#/#multipass:ubuntu.com).
+لطفاً برای مشکلات و درخواست قابلیت‌ها، در [گیت‌هاب مولی‌پاس](https://github.com/canonical/multipass/issues/new/choose) یک مسئله (Issue) ثبت کنید، یا برای گفتگو به [انجمن دیسکورس مولی‌پاس](https://discourse.ubuntu.com/c/project/multipass) بپیوندید. همچنین می‌توانید ما را در [اتاق مولی‌پاس در ماتریکس](https://matrix.to/#/#multipass:ubuntu.com) پیدا کنید.
