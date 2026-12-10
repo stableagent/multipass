@@ -1,22 +1,22 @@
 (how-to-guides-customise-multipass-migrate-from-hyperkit-to-qemu-on-macos)=
-# Migrate from Hyperkit to QEMU on macOS
+# مهاجرت از هایپرکیت (Hyperkit) به کیمو (QEMU) در macOS
 
-> See also: [`set`](reference-command-line-interface-set), [local.driver](reference-settings-local-driver), [Driver](explanation-driver), [How to set up the driver](how-to-guides-customise-multipass-set-up-the-driver)
+> همچنین ببینید: [`set`](reference-command-line-interface-set)، [local.driver](reference-settings-local-driver)، [راهانداز (Driver)](explanation-driver)، [نحوه راه‌اندازی راه‌انداز](how-to-guides-customise-multipass-set-up-the-driver)
 
-As of Multipass 1.12, the Hyperkit driver is being deprecated. New installs will start with the QEMU driver set by default, but existing installs will retain the previous driver setting. Multipass will warn Hyperkit users of the deprecation and ask them to move to QEMU. To facilitate that, Multipass 1.12 will migrate Hyperkit instances to QEMU.
+از نسخه 1.12 مولی‌پاس (Multipass)، راه‌انداز هایپرکیت (Hyperkit) در حال منسوخ شدن است. نصب‌های جدید به‌طور پیش‌فرض با راه‌انداز کیمو (QEMU) آغاز خواهند شد، اما نصب‌های موجود تنظیمات راه‌انداز قبلی خود را حفظ خواهند کرد. مولی‌پاس (Multipass) کاربران هایپرکیت را از منسوخ شدن آن مطلع کرده و از آن‌ها می‌خواهد که به کیمو (QEMU) مهاجرت کنند. برای تسهیل این کار، مولی‌پاس (Multipass) نسخه 1.12 نمونه‌های هایپرکیت را به کیمو (QEMU) مهاجرت می‌دهد.
 
-To migrate from Hyperkit to QEMU and bring your instances along, simply stop them and set the driver to QEMU:
+برای مهاجرت از هایپرکیت (Hyperkit) به کیمو (QEMU) و انتقال نمونه‌های خود، کافی است آن‌ها را متوقف کرده و راه‌انداز را روی کیمو (QEMU) تنظیم کنید:
 
 ```{code-block} text
 multipass stop --all
 multipass set local.driver=qemu
 ```
 
-If you already had QEMU instances, they are not affected by the migration. Instances whose name is taken on the QEMU side are not migrated.
+اگر از قبل نمونه‌های کیمو (QEMU) داشته‌اید، این مهاجرت تأثیری روی آن‌ها ندارد. نمونه‌هایی که نام‌شان از قبل در سمت کیمو (QEMU) وجود داشته باشد، مهاجرت داده نمی‌شوند.
 
-## Repeated driver switches
+## جابجایی‌های مکرر راه‌انداز
 
-The original Hyperkit instances are retained until explicitly deleted. You can achieve that by temporarily moving back to Hyperkit and using the delete command:
+نمونه‌های اصلی هایپرکیت تا زمان حذف صریح، حفظ می‌شوند. می‌توانید با بازگشت موقت به هایپرکیت و استفاده از دستور حذف، این کار را انجام دهید:
 
 ```{code-block} text
 multipass set local.driver=hyperkit
@@ -24,12 +24,12 @@ multipass delete [--force] <instance> [...]
 multipass set local.driver=qemu
 ```
 
-When switching to QEMU again, migrated instances are not overwritten. If, for any reason, you want to repeat a migration, you can achieve that by deleting the QEMU counterpart first.
+هنگام تغییر مجدد به کیمو (QEMU)، نمونه‌های مهاجرت‌یافته بازنویسی نمی‌شوند. اگر به هر دلیلی خواستید مهاجرت را تکرار کنید، می‌توانید ابتدا نمونه متناظر در کیمو (QEMU) را حذف کنید.
 
-You can choose a convenient time to do any of this and you can set the driver to Hyperkit and move back and forth as many times as you want. Apart from the deprecation warning, functionality remains the same until the driver is removed entirely. When that happens, it will no longer be possible to migrate Multipass (unless you downgrade to version 1.12).
+شما می‌توانید زمان مناسبی را برای انجام هر یک از این کارها انتخاب کنید و می‌توانید راه‌انداز را روی هایپرکیت تنظیم کرده و هر تعداد بار که می‌خواهید بین آن‌ها جابجا شوید. به غیر از هشدار منسوخ شدن، عملکرد تا زمانی که راه‌انداز به طور کامل حذف شود یکسان باقی می‌ماند. پس از آن، دیگر امکان مهاجرت مولی‌پاس (Multipass) وجود نخواهد داشت (مگر اینکه به نسخه 1.12 دانگرید کنید).
 
-## Demo
+## نمایش زنده (نسخه نمایشی)
 
-Here is a video demonstration of the migration:
+در اینجا یک ویدیوی نمایشی از فرآیند مهاجرت آورده شده است:
 
-[![Hyperkit Migration in Multipass](https://asciinema.org/a/556203.svg)](https://asciinema.org/a/556203)
+[![مهاجرت از هایپرکیت در مولی‌پاس](https://asciinema.org/a/556203.svg)](https://asciinema.org/a/556203)

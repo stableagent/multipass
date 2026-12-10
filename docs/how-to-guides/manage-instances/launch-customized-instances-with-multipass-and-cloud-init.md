@@ -1,13 +1,13 @@
 (how-to-guides-manage-instances-launch-customized-instances-with-multipass-and-cloud-init)=
-# Launch customized instances with Multipass and cloud-init
+# راه‌اندازی نمونه‌های سفارشی با مالتی‌پاس و کلود-اینیت
 
-You can set up instances with a customized environment or configuration using the launch command along with a custom cloud-init YAML file and an optional post-launch health check to ensure everything is working correctly.
+می‌توانید با استفاده از دستور `launch` در کنار یک فایل YAML سفارشی `cloud-init` و یک بررسی سلامت اختیاری پس از راه‌اندازی، نمونه‌هایی با محیط یا پیکربندی سفارشی را راه‌اندازی کنید تا مطمئن شوید همه‌چیز به درستی کار می‌کند.
 
-Below are some common examples of using `cloud-init` with Multipass to create customized instances. The `cloud-init` file is provided by the Multipass team, but users are free to create and use their own personal `cloud-init` configurations.
+در ادامه برخی از نمونه‌های رایج استفاده از `cloud-init` با مالتی‌پاس برای ایجاد نمونه‌های سفارشی آورده شده است. فایل `cloud-init` توسط تیم مالتی‌پاس فراهم شده است، اما کاربران در ایجاد و استفاده از پیکربندی‌های شخصی `cloud-init` خود آزادند.
 
 ## 📦 anbox-cloud-appliance
 
-Launch with:
+راه‌اندازی با:
 ```{code-block} text
 multipass launch \
   --name anbox-cloud-appliance \
@@ -20,7 +20,7 @@ multipass launch \
 
 ## ⚙️ charm-dev
 
-Launch with:
+راه‌اندازی با:
 
 ```{code-block} text
 multipass launch 24.04 \
@@ -32,7 +32,7 @@ multipass launch 24.04 \
   --cloud-init https://raw.githubusercontent.com/canonical/multipass/refs/heads/main/data/cloud-init-yaml/cloud-init-charm-dev.yaml
 ```
 
-Health check:
+بررسی سلامت:
 
 ```{code-block} text
 multipass exec charm-dev -- bash -c "
@@ -47,7 +47,7 @@ multipass exec charm-dev -- bash -c "
 
 ## 🐳 docker
 
-Launch with:
+راه‌اندازی با:
 
 ```{code-block} text
 multipass launch 24.04 \
@@ -58,13 +58,13 @@ multipass launch 24.04 \
   --cloud-init https://raw.githubusercontent.com/canonical/multipass/refs/heads/main/data/cloud-init-yaml/cloud-init-docker.yaml
 ```
 
-Health check:
+بررسی سلامت:
 
 ```{code-block} text
 multipass exec docker -- bash -c "docker run hello-world"
 ```
 
-You can also optionally add aliases:
+همچنین می‌توانید به صورت اختیاری نام‌های مستعار (Aliases) اضافه کنید:
 
 ```{code-block} text
 multipass prefer docker
@@ -74,11 +74,11 @@ multipass prefer default
 multipass aliases
 ```
 
-> See also: [`How to use command aliases`](how-to-guides-manage-instances-use-instance-command-aliases)
+> همچنین ببینید: [`نحوه استفاده از نام‌های مستعار دستورات`](how-to-guides-manage-instances-use-instance-command-aliases)
 
 ## 🎞️ jellyfin
 
-Launch with:
+راه‌اندازی با:
 
 ```{code-block} text
 multipass launch 22.04 \
@@ -91,7 +91,7 @@ multipass launch 22.04 \
 
 ## ☸️ minikube
 
-Launch with:
+راه‌اندازی با:
 
 ```{code-block} text
 multipass launch \
@@ -103,7 +103,7 @@ multipass launch \
   --cloud-init https://raw.githubusercontent.com/canonical/multipass/refs/heads/main/data/cloud-init-yaml/cloud-init-minikube.yaml
 ```
 
-Health check:
+بررسی سلامت:
 
 ```{code-block} text
 multipass exec minikube -- bash -c "set -e
@@ -113,7 +113,7 @@ multipass exec minikube -- bash -c "set -e
 
 ## 🤖 ros2-humble
 
-Launch with:
+راه‌اندازی با:
 
 ```{code-block} text
 multipass launch 22.04 \
@@ -125,7 +125,7 @@ multipass launch 22.04 \
   --cloud-init https://raw.githubusercontent.com/canonical/multipass/refs/heads/main/data/cloud-init-yaml/cloud-init-ros2-humble.yaml
 ```
 
-Heath check:
+بررسی سلامت:
 
 ```{code-block} text
 multipass exec ros2-humble -- bash -c "
@@ -142,7 +142,7 @@ multipass exec ros2-humble -- bash -c "
 
 ## 🤖 ros2-jazzy
 
-Launch with:
+راه‌اندازی با:
 
 ```{code-block} text
 multipass launch 24.04 \
@@ -154,7 +154,7 @@ multipass launch 24.04 \
   --cloud-init https://raw.githubusercontent.com/canonical/multipass/refs/heads/main/data/cloud-init-yaml/cloud-init-ros2-jazzy.yaml
 ```
 
-Health check:
+بررسی سلامت:
 
 ```{code-block} text
 multipass exec ros2-jazzy -- bash -c "

@@ -1,28 +1,28 @@
 ---
 myst:
   html_meta:
-    description: How to create a virtual machine (VM) in Multipass, customize its resources and apply a cloud-init configuration.
+    description: نحوه ایجاد یک ماشین مجازی (VM) در مالتی‌پاس، سفارشی‌سازی منابع آن و اعمال پیکربندی cloud-init.
 ---
 
 (how-to-guides-manage-instances-create-an-instance)=
-# Create an instance
+# ایجاد یک نمونه
 
-> See also: [`launch`](reference-command-line-interface-launch), [Instance](explanation-instance)
+> همچنین ببینید: [`launch`](reference-command-line-interface-launch)، [نمونه](explanation-instance)
 
-This document demonstrates various ways to create an instance with Multipass. While every method is a one-liner involving the command `multipass launch`, each showcases a different option that you can use to get exactly the instance that you want.
+این سند روش‌های مختلفی را برای ایجاد یک نمونه با مالتی‌پاس نشان می‌دهد. در حالی که هر روش شامل یک دستور تک‌خطی با استفاده از فرمان `multipass launch` است، هرکدام گزینه متفاوتی را نمایش می‌دهند که می‌توانید برای دریافت دقیقاً همان نمونه‌ای که می‌خواهید از آن استفاده کنید.
 
-## Create an instance
+## ایجاد یک نمونه
 
-> See also: [`launch`](reference-command-line-interface-launch), [`info`](reference-command-line-interface-info)
+> همچنین ببینید: [`launch`](reference-command-line-interface-launch)، [`info`](reference-command-line-interface-info)
 
-To create an instance with Multipass, run the command `multipass launch`. This launches a new instance, which is randomly named; for example:
+برای ایجاد یک نمونه با مالتی‌پاس، دستور `multipass launch` را اجرا کنید. این کار یک نمونه جدید با نامی تصادفی را راه‌اندازی می‌کند؛ برای مثال:
 
 ```{code-block} text
 ...
 Launched: keen-yak
 ```
 
-In particular, when we run `multipass info keen-yak`, we find out that it is an Ubuntu LTS release, with 1GB RAM, 1 CPU, 5GB of disk:
+به‌طور خاص، وقتی دستور `multipass info keen-yak` را اجرا می‌کنیم، متوجه می‌شویم که این یک نسخه LTS اوبونتو با ۱ گیگابایت رم، ۱ پردازنده و ۵ گیگابایت دیسک است:
 
 ```{code-block} text
 Name:           keen-yak
@@ -39,29 +39,29 @@ Memory usage:   169.8MiB out of 950.4MiB
 Mounts:         --
 ```
 
-## Create an instance with a specific image
+## ایجاد یک نمونه با یک تصویر خاص
 
-> See also: [`images`](reference-command-line-interface-images), [`launch <image>`](reference-command-line-interface-launch), [`info`](reference-command-line-interface-info)
+> همچنین ببینید: [`images`](reference-command-line-interface-images)، [`launch <image>`](reference-command-line-interface-launch)، [`info`](reference-command-line-interface-info)
 
-To find out which images are available, run `multipass images`. Here's a sample output:
+برای فهمیدن اینکه چه تصاویری در دسترس هستند، دستور `multipass images` را اجرا کنید. در اینجا نمونه‌ای از خروجی آورده شده است:
 
 ```{code-block} text
 Image             Aliases                     Version          Description
 22.04             jammy                       20261004         Ubuntu 22.04 LTS
 24.04             noble                       20260926         Ubuntu 24.04 LTS
-26.04             resolute,lts,ubuntu         20260927         Ubuntu 26.04 LTS
+26.04             resolute,lts,ubuntu         20260927         Ubuntu 24.04 LTS
 debian            trixie                      20261001         Debian 13
 fedora                                        20260422         Fedora 44
 ```
 
-To launch an instance with a specific image, include the image name or alias in the command, for example `multipass launch noble` to get an Ubuntu 24.04 instance:
+برای راه‌اندازی یک نمونه با یک تصویر خاص، نام یا نام مستعار تصویر را در دستور وارد کنید؛ برای مثال `multipass launch noble` برای دریافت یک نمونه اوبونتو 24.04:
 
 ```{code-block} text
 ...
 Launched: tenacious-mink
 ```
 
-`multipass info tenacious-mink` confirms that we've launched an instance of the selected image.
+دستور `multipass info tenacious-mink` تأیید می‌کند که ما نمونه‌ای از تصویر انتخاب‌شده را راه‌اندازی کرده‌ایم.
 
 ```{code-block} text
 Name:           tenacious-mink
@@ -78,35 +78,35 @@ Memory usage:   327.7MiB out of 955.5MiB
 Mounts:         --
 ```
 
-## Create an instance with a custom name
+## ایجاد یک نمونه با نام دلخواه
 
-> See also: [`launch --name`](reference-command-line-interface-launch)
+> همچنین ببینید: [`launch --name`](reference-command-line-interface-launch)
 
-To launch an instance with a specific name, add the `--name` option to the command line; for example `multipass launch kinetic --name helpful-duck`:
+برای راه‌اندازی یک نمونه با نامی مشخص، گزینه `--name` را به خط فرمان اضافه کنید؛ برای مثال `multipass launch kinetic --name helpful-duck`:
 
 ```{code-block} text
 ...
 Launched: helpful-duck
 ```
 
-## Create an instance with custom CPU number, disk and RAM
+## ایجاد یک نمونه با تعداد پردازنده، دیسک و رم دلخواه
 
-> See also: [`launch --cpus --disk --memory`](reference-command-line-interface-launch)
+> همچنین ببینید: [`launch --cpus --disk --memory`](reference-command-line-interface-launch)
 
-You can specify a custom number of CPUs, disk and RAM size using the `--cpus`, `--disk` and `--memory` arguments, respectively. For example:
+شما می‌توانید تعداد پردازنده‌ها، دیسک و حجم رم دلخواه خود را به ترتیب با استفاده از آرگومان‌های `--cpus`، `--disk` و `--memory` مشخص کنید. برای مثال:
 
 ```{code-block} text
 multipass launch --cpus 4 --disk 20G --memory 8G
 ```
 
-## Create an instance with primary status
+## ایجاد یک نمونه با وضعیت اصلی (primary)
 
-> See also: [`launch --name primary`](reference-command-line-interface-launch)
+> همچنین ببینید: [`launch --name primary`](reference-command-line-interface-launch)
 
-An instance can obtain the primary status at creation time if its name is `primary`:
+اگر نام یک نمونه هنگام ایجاد `primary` باشد، می‌تواند وضعیت اصلی را به دست آورد:
 
 ```{code-block} text
 multipass launch kinetic --name primary
 ```
 
-For more information, see [How to use the primary instance](how-to-guides-manage-instances-use-the-primary-instance).
+برای اطلاعات بیشتر، به [نحوه استفاده از نمونه اصلی](how-to-guides-manage-instances-use-the-primary-instance) مراجعه کنید.

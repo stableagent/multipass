@@ -1,44 +1,44 @@
 (how-to-guides-customise-multipass-use-a-different-terminal-from-the-system-icon)=
-# Use a different terminal from the system icon
+# استفاده از یک ترمینال متفاوت برای آیکون سیستم
 
-> See also: [How to install Multipass](how-to-guides-install-multipass), [`shell`](reference-command-line-interface-shell).
+> همچنین نگاه کنید به: [نحوه نصب مالتی‌پس](how-to-guides-install-multipass)، [`shell`](reference-command-line-interface-shell).
 
-If you want, you can change the terminal application used by the Multipass system menu icon.
+در صورت تمایل، می‌توانید برنامه ترمینال مورد استفاده توسط آیکون منوی سیستم مالتی‌پس را تغییر دهید.
 
 ```{note}
-Currently available only for macOS
+در حال حاضر فقط برای macOS موجود است
 ```
 
-To do so, you need to tell macOS which terminal to use for the `.command` file type. This document presents two ways of achieving this.
+برای این کار، باید به macOS بگویید که از چه ترمینالی برای نوع فایل `.command` استفاده کند. این سند دو روش برای انجام این کار را ارائه می‌دهد.
 
-## Using `duti`
+## استفاده از `duti`
 
-[`duti`](https://github.com/moretension/duti/) is a small helper application that can modify the default application preferences. It's also [available from `brew`](https://formulae.brew.sh/formula/duti).
+[`duti`](https://github.com/moretension/duti/) یک برنامه کمکی کوچک است که می‌تواند تنظیمات برگزیده برنامه پیش‌فرض را تغییر دهد. این ابزار همچنین [از طریق `brew` در دسترس است](https://formulae.brew.sh/formula/duti).
 
-Find out your preferred terminal's bundle identifier using `mdls`:
+شناسه بسته (bundle identifier) ترمینال دلخواه خود را با استفاده از `mdls` پیدا کنید:
 
 ```console
 mdls /Applications/iTerm.app/ | grep BundleIdentifier
 kMDItemCFBundleIdentifier              = "com.googlecode.iterm2"
 ```
 
-And make it the default for script files using `duti`:
+و آن را با استفاده از `duti` به عنوان پیش‌فرض برای فایل‌های اسکریپت قرار دهید:
 
 ```console
 duti -s com.googlecode.iTerm2 com.apple.terminal.shell-script shell
 ```
 
-## Using Finder
+## استفاده از Finder
 
-Create an empty file with a `.command` extension and find it in Finder. Select the file and press `⌘I`. You should be presented with an information pane like this:
+یک فایل خالی با پسوند `.command` ایجاد کنید و آن را در Finder پیدا کنید. فایل را انتخاب کرده و کلیدهای `⌘I` را فشار دهید. باید یک پنجره اطلاعات مانند این را مشاهده کنید:
 
 ```{figure} /images/multipass-file-command-info.png
    :width: 289px
-   :alt: file.command info
+   :alt: اطلاعات file.command
 ```
 
 <!-- Original image on the Asset Manager
 ![file.command info|289x366](https://assets.ubuntu.com/v1/1ce425a9-multipass-file-command-info.png)
 -->
 
-Expand the "Open with:" section, select your preferred terminal application and click on "Change All...".
+بخش «Open with:» را باز کنید، برنامه ترمینال دلخواه خود را انتخاب کنید و روی «Change All...» کلیک کنید.

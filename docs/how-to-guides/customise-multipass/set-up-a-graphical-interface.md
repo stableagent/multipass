@@ -1,15 +1,15 @@
 ---
 myst:
   html_meta:
-    description: How to set up a graphical interface for a Multipass virtual machine, using either RDP with a desktop environment and xrdp, or X11 forwarding over SSH.
+    description: نحوه راه‌اندازی یک رابط گرافیکی برای ماشین مجازی مالتی‌پاس، با استفاده از RDP به همراه محیط دسکتاپ و xrdp، یا ارسال X11 از طریق SSH.
 ---
 
 (how-to-guides-customise-multipass-set-up-a-graphical-interface)=
-# Set up a graphical interface
+# راه‌اندازی رابط گرافیکی
 
 ```{seealso}
 
-[GUI Client](reference-gui-client), [launch](reference-command-line-interface-launch), [list](reference-command-line-interface-list), [shell](reference-command-line-interface-shell), [info](reference-command-line-interface-info), [exec](reference-command-line-interface-exec),
+[مشتری گرافیکی (GUI Client)](reference-gui-client)، [راه‌اندازی (launch)](reference-command-line-interface-launch)، [فهرست (list)](reference-command-line-interface-list)، [پوسته (shell)](reference-command-line-interface-shell)، [اطلاعات (info)](reference-command-line-interface-info)، [اجرا (exec)](reference-command-line-interface-exec)،
 ```
 
 <!-- This document combines
@@ -21,71 +21,71 @@ https://discourse.ubuntu.com/t/how-to-use-stand-alone-windows-in-multipass/16340
 https://github.com/canonical/open-documentation-academy/issues/128
 -->
 
-You can display the graphical desktop in various ways. In this document, we describe two options: RDP (Remote Display Protocol) and plain X11 forwarding. Other methods include VNC and running a Mir shell through X11 forwarding, as described in [A simple GUI shell for a Multipass VM](https://discourse.ubuntu.com/t/20439).
+شما می‌توانید دسکتاپ گرافیکی را به روش‌های مختلفی نمایش دهید. در این سند، دو گزینه را شرح می‌دهیم: پروتکل ریموت دسکتاپ (RDP) و ارسال ساده‌ی X11. روش‌های دیگر شامل VNC و اجرای پوسته‌ی Mir از طریق ارسال X11 می‌شود، همان‌طور که در [یک پوسته‌ی گرافیکی ساده برای ماشین مجازی مالتی‌پاس](https://discourse.ubuntu.com/t/20439) توضیح داده شده است.
 
-## Using RDP
+## استفاده از RDP
 
-The images used by Multipass do not come with a graphical desktop installed. For this reason, you will have to install a desktop environment (here we use `ubuntu-desktop` but there are as many other options as flavours of Ubuntu exist) along with the RDP server (we will use `xrdp` but there are also other options such as `freerdp`).
+تصاویر (Images) استفاده‌شده توسط مالتی‌پاس به صورت پیش‌فرض با یک دسکتاپ گرافیکی نصب‌شده ارائه نمی‌شوند. به همین دلیل، شما باید یک محیط دسکتاپ (در اینجا ما از `ubuntu-desktop` استفاده می‌کنیم، اما به تعداد طعم‌های اوبونتو گزینه‌های دیگر نیز وجود دارد) به همراه سرور RDP (از `xrdp` استفاده می‌کنیم، اما گزینه‌های دیگری مانند `freerdp` نیز موجودند) را نصب کنید.
 
-```{admonition} Prerequisites for ubuntu-desktop
+```{admonition} پیش‌نیازهای ubuntu-desktop
 :class: important
 
-Installing a desktop environment requires more resources than the default Multipass instance settings. To successfully set up and run a graphical interface under `ubuntu-desktop`, it is recommended to have an instance with at least **10GB** of disk space and **2GB** of RAM.
+نصب یک محیط دسکتاپ به منابعی بیش از تنظیمات پیش‌فرض نمونه‌ی مالتی‌پاس نیاز دارد. برای راه‌اندازی و اجرای موفقیت‌آمیز یک رابط گرافیکی تحت `ubuntu-desktop`، توصیه می‌شود نمونه‌ای با حداقل **10 گیگابایت** فضای دیسک و **2 گیگابایت** رم داشته باشید.
 
 ```
 
-If you have not yet created a suitable instance, run the following command to launch one with these requirements:
+اگر هنوز یک نمونه‌ی مناسب ایجاد نکرده‌اید، دستور زیر را برای راه‌اندازی نمونه‌ای با این الزامات اجرا کنید:
 
 ```bash
 multipass launch -d 10G -m 2G
 ```
 
-After instance creation, you need to log into the appropriate running instance.
-Start by listing your instances:
+پس از ایجاد نمونه، باید به نمونه‌ی در حال اجرای مناسب وارد شوید.
+با فهرست کردن نمونه‌های خود شروع کنید:
 
 ```{code-block} text
 multipass list
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 Name                State      IPv4           Image              Mounts  Zone
 headbanging-squid   Running    10.49.93.209   Ubuntu 26.04 LTS   0       zone1
 ```
 
-Next, open a shell into the running instance:
+سپس، یک پوسته (shell) به درون نمونه‌ی در حال اجرا باز کنید:
 
 ```{code-block} text
 multipass shell headbanging-squid
 ```
 
-Once inside the instance, run the following commands to install `ubuntu-desktop` and `xrdp`:
+هنگامی که وارد نمونه شدید، دستورات زیر را برای نصب `ubuntu-desktop` و `xrdp` اجرا کنید:
 
 ```{code-block} text
 sudo apt update
 sudo apt install ubuntu-desktop xrdp
 ```
 
-Now we need a user with a password to log in. One possibility is setting a password for the default `ubuntu` user:
+اکنون به یک کاربر همراه با رمز عبور برای ورود نیاز داریم. یک راه این است که یک رمز عبور برای کاربر پیش‌فرض `ubuntu` تنظیم کنیم:
 
 ```{code-block} text
 sudo passwd ubuntu
 ```
 
-You will be asked to enter and re-enter a password.
+از شما خواسته می‌شود که رمز عبور را وارد کرده و دوباره آن را تایید کنید.
 
-You are done on the server side!
+کار شما در سمت سرور به پایان رسیده است!
 
-Quit the Ubuntu shell on the running instance with the `exit` command, and take note of the IP address to connect to. You can find the instance's IP address in the output of `multipass list` from the first step above, or you can use the `multipass info` command as well.
+با دستور `exit` از پوسته‌ی اوبونتو روی نمونه‌ی در حال اجرا خارج شوید و آدرس IP را برای اتصال یادداشت کنید. می‌توانید آدرس IP نمونه را در خروجی دستور `multipass list` از مرحله‌ی اول در بالا پیدا کنید، یا همچنین می‌توانید از دستور `multipass info` استفاده کنید.
 
 ```{code-block} text
 multipass info headbanging-squid
 ```
 
-Sample output:
+نمونه خروجی:
 
-```{code-block} text
+```{code-block} text:
 Name:           headbanging-squid
 State:          Running
 Zone:           zone1
@@ -100,30 +100,30 @@ Memory usage:   294.8MiB out of 1.9GiB
 Mounts:         --
 ```
 
-In this example, we will use the IP address `10.49.93.209` to connect to the RDP server on the instance.
+در این مثال، از آدرس IP `10.49.93.209` برای اتصال به سرور RDP روی نمونه استفاده خواهیم کرد.
 
 ```{note}
-If the IP address of the instance is not displayed in the output of `multipass list`, you can obtain it directly from the instance, with the command `ip addr`.
+اگر آدرس IP نمونه در خروجی `multipass list` نمایش داده نشد، می‌توانید آن را مستقیماً از داخل نمونه با دستور `ip addr` به دست آورید.
 ```
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 :sync: Linux
 
-On Linux, there are applications such as Remmina to visualise the desktop (make sure the package `remmina-plugin-rdp` is installed in your host along with `remmina`).
+در لینوکس، برنامه‌هایی مانند Remmina برای تجسم دسکتاپ وجود دارند (مطمئن شوید که بسته‌ی `remmina-plugin-rdp` به همراه `remmina` روی میزبان شما نصب شده است).
 
-To directly launch the client, run the following command:
+برای اجرای مستقیم کلاینت، دستور زیر را اجرا کنید:
 
 ```{code-block} text
 remmina -c rdp://10.49.93.209
 ```
 
-The system will ask for a username (`ubuntu`) and the password set above, and then the Ubuntu desktop on the instance will be displayed.
+سیستم نام کاربری (`ubuntu`) و رمز عبوری را که در بالا تنظیم کرده‌اید درخواست می‌کند و سپس دسکتاپ اوبونتو روی نمونه نمایش داده خواهد شد.
 
 ```{figure} /images/multipass-remmina.png
    :width: 690px
-   :alt: Logging in to the RDP server with Remmina
+   :alt: ورود به سرور RDP با Remmina
 ```
 
 <!-- Original image on the Asset Manager
@@ -132,54 +132,54 @@ The system will ask for a username (`ubuntu`) and the password set above, and th
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اوس (macOS)
 :sync: macOS
 
-To connect on macOS, we can use the “Microsoft Remote Desktop” application, from the Mac App Store.
+برای اتصال در مک‌اوس، می‌توانیم از برنامه‌ی «Microsoft Remote Desktop» از فروشگاه اپلیکیشن مک (Mac App Store) استفاده کنیم.
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 :sync: Windows
 
-On Windows, we can connect to the RDP server with the “Remote Desktop Connection” application. There, we enter the virtual machine’s IP address, set the session to XOrg and enter the username and password we created on the previous step.
+در ویندوز، می‌توانیم با برنامه‌ی «Remote Desktop Connection» به سرور RDP متصل شویم. در آنجا، آدرس IP ماشین مجازی را وارد می‌کنیم، نشست (session) را روی XOrg تنظیم می‌کنیم و نام کاربری و رمز عبوری را که در مرحله‌ی قبل ایجاد کرده‌ایم وارد می‌کنیم.
 
 ````
 
 `````
 
-And we are done... a graphical desktop!
+و کار تمام شد... یک دسکتاپ گرافیکی!
 
-## Using X11 forwarding
+## استفاده از ارسال X11 (X11 forwarding)
 
-It might be the case that we only want Multipass to launch one application and to see only that window, without having the need for a complete desktop. It turns out that this setup is simpler than the RDP approach, because we do not need the Multipass instance to deploy a full desktop. Instead, we can use X11 to connect the applications in the instance with the graphical capabilities of the host.
+ممکن است مواردی پیش بیاید که ما فقط بخواهیم مالتی‌پاس یک برنامه را اجرا کند و فقط همان پنجره را ببینیم، بدون اینکه نیازی به یک دسکتاپ کامل داشته باشیم. مشخص می‌شود که این راه‌اندازی ساده‌تر از رویکرد RDP است، زیرا نیازی نداریم که نمونه‌ی مالتی‌پاس یک دسکتاپ کامل را مستقر کند. در عوض، می‌توانیم از X11 برای اتصال برنامه‌های درون نمونه با قابلیت‌های گرافیکی میزبان استفاده کنیم.
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 :sync: Linux
 
-Linux runs X by default, so no extra software in the host is needed.
+لینوکس به طور پیش‌فرض X را اجرا می‌کند، بنابراین هیچ نرم‌افزار اضافه‌ای در میزبان مورد نیاز نیست.
 
-On Linux, we can use authentication in X forwarding to add a bit more security. However, we will forward through SSH to avoid struggling with `xauth`. Our user in the host will log in to the Multipass instance through SSH, so that we can pass extra parameters to it.
+در لینوکس، می‌توانیم از احراز هویت در ارسال X استفاده کنیم تا امنیت کمی بیشتر شود. با این حال، برای جلوگیری از درگیر شدن با `xauth`، از طریق SSH ارسال را انجام می‌دهیم. کاربر ما در میزبان از طریق SSH به نمونه‌ی مالتی‌پاس وارد می‌شود تا بتوانیم پارامترهای اضافی را به آن ارسال کنیم.
 
-To make this possible, copy your public key, stored in `~/.ssh/id_rsa.pub`, to the list of authorised keys of the instance, into the file `~/.ssh/authorized_keys`. Remember to replace the instance name used in the example with yours:
+برای امکان‌پذیر شدن این امر، کلید عمومی خود را که در `~/.ssh/id_rsa.pub` ذخیره شده است، به فهرست کلیدهای مجاز نمونه، در فایل `~/.ssh/authorized_keys` کپی کنید. به یاد داشته باشید که نام نمونه‌ی استفاده‌شده در مثال را با نام خود جایگزین کنید:
 
 ```{code-block} text
 multipass exec headbanging-squid -- bash -c "echo `cat ~/.ssh/id_rsa.pub` >> ~/.ssh/authorized_keys"
 ```
 
 ```{note}
-If the file `~/.ssh/id_rsa.pub` does not exist, it means that you need to create your SSH keys. Use `ssh-keygen` to create them and then run the previous command again.
+اگر فایل `~/.ssh/id_rsa.pub` وجود ندارد، به این معنی است که باید کلیدهای SSH خود را ایجاد کنید. از `ssh-keygen` برای ایجاد آن‌ها استفاده کنید و سپس دستور قبلی را دوباره اجرا کنید.
 ```
 
-Check the IP address of the instance, using `multipass info headbanging-squid` Finally, log in to the instance using X forwarding using the command (replace `xx.xx.xx.xx` with the IP address obtained above):
+آدرس IP نمونه را با استفاده از `multipass info headbanging-squid` بررسی کنید. در نهایت، با استفاده از دستور زیر و ارسال X، به نمونه وارد شوید (`xx.xx.xx.xx` را با آدرس IP به دست آمده در بالا جایگزین کنید):
 
 ```{code-block} text
 ssh -X ubuntu@xx.xx.xx.xx
 ```
 
-Test the setting running a program of your choice on the instance; for example:
+تنظیمات را با اجرای یک برنامه دلخواه روی نمونه آزمایش کنید؛ برای مثال:
 
 ```{code-block} text
 sudo apt -y install x11-apps
@@ -188,48 +188,48 @@ xlogo &
 
 ```{figure} /images/multipass-xlogo.png
    :width: 420px
-   :alt: Xlogo on Linux
+   :alt: لوگوی X روی لینوکس
 ```
 
 <!-- Original image on the Asset Manager
 ![Xlogo on Linux|420x455](https://assets.ubuntu.com/v1/657475f0-multipass-xlogo.png)
 -->
 
-A small window containing the X logo will show up. Done!
+یک پنجره‌ی کوچک حاوی لوگوی X ظاهر خواهد شد. کار تمام است!
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اوس (macOS)
 :sync: macOS
 
-The first step in Mac is to make sure a X server is running. The easiest way is to install [XQuartz](https://www.xquartz.org).
+اولین قدم در مک این است که مطمئن شویم یک سرور X در حال اجرا است. ساده‌ترین راه نصب [XQuartz](https://www.xquartz.org) است.
 
-Once the X server is running, the procedure for macOS is the same as for Linux.
+هنگامی که سرور X در حال اجرا است، رویه‌ی کار برای مک‌اوس مشابه لینوکس است.
 
 ```{note}
-Note to Apple Silicon users: some applications requiring OpenGL will not work through X11 forwarding.
+نکته برای کاربران اپل سیلیکون (Apple Silicon): برخی از برنامه‌هایی که به OpenGL نیاز دارند از طریق ارسال X11 کار نخواهند کرد.
 ```
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 :sync: Windows
 
-Windows knows nothing about X, therefore we need to install an X server. Here we will use [VcXsrv](https://sourceforge.net/projects/vcxsrv/). Other options would be [Xming](http://www.straightrunning.com/XmingNotes/) (the newest versions are paid, but older versions can still be downloaded for free from their [SourceForge site](https://sourceforge.net/projects/xming/)) or installing an X server in [Cygwin](https://cygwin.com/).
+ویندوز هیچ شناختی از X ندارد، بنابراین باید یک سرور X نصب کنیم. در اینجا از [VcXsrv](https://sourceforge.net/projects/vcxsrv/) استفاده خواهیم کرد. گزینه‌های دیگر می‌توانند [Xming](http://www.straightrunning.com/XmingNotes/) (نسخه‌های جدیدتر پولی هستند، اما نسخه‌های قدیمی‌تر را هنوز می‌توان به صورت رایگان از [سایت SourceForge آن‌ها](https://sourceforge.net/projects/xming/) دانلود کرد) یا نصب یک سرور X در [Cygwin](https://cygwin.com/) باشند.
 
-The first step would be thus to install VcXsrv and run the X server through the newly created start menu entry "XLaunch". Some options will be displayed. In the first screen, select "Multiple windows" and set the display number; leaving it in -1 is a safe option. The "Next" button brings you to the "Client startup" window, where you should select "Start no client". Click "Next" to go to the "Extra settings" screen, where you should activate the option "Disable access control". When you click "Next" you will be given the option to save the settings, and finally you can start the X server.
+بنابراین اولین قدم نصب VcXsrv و اجرای سرور X از طریق گزینه‌ی تازه ایجاد شده در منوی شروع «XLaunch» خواهد بود. برخی گزینه‌ها نمایش داده خواهند شد. در صفحه اول، «Multiple windows» را انتخاب کرده و شماره‌ی نمایشگر (display number) را تنظیم کنید؛ رها کردن آن روی 1- یک گزینه‌ی امن است. دکمه‌ی «Next» شما را به پنجره‌ی «Client startup» هدایت می‌کند، جایی که باید «Start no client» را انتخاب کنید. روی «Next» کلیک کنید تا به صفحه‌ی «Extra settings» بروید، جایی که باید گزینه‌ی «Disable access control» را فعال کنید. هنگامی که روی «Next» کلیک می‌کنید، به شما این امکان داده می‌شود که تنظیمات را ذخیره کنید و در نهایت می‌توانید سرور X را راه‌اندازی کنید.
 
-An icon will show up in the dock: you are done with the X server!
+یک آیکون در نوار وظیفه (dock) ظاهر خواهد شد: کار شما با سرور X به پایان رسیده است!
 
-To configure the client (that is, the Multipass instance) you will need the host IP address; you can obtain it with the console command `ipconfig`.
+برای پیکربندی کلاینت (یعنی نمونه‌ی مالتی‌پاس) به آدرس IP میزبان نیاز خواهید داشت؛ می‌توانید آن را با دستور کنسول `ipconfig` به دست آورید.
 
-Then, start the instance and set the `DISPLAY` environment variable to the server display on the host IP (replace `xx.xx.xx.xx` with the IP address obtained above):
+سپس، نمونه را راه‌اندازی کرده و متغیر محیطی `DISPLAY` را روی نمایشگر سرور روی IP میزبان تنظیم کنید (`xx.xx.xx.xx` را با آدرس IP به دست آمده در بالا جایگزین کنید):
 
 ```{code-block} text
 export DISPLAY=xx.xx.xx.xx:0.0
 ```
 
-You are done, and you can now test forwarding running a program of your choice on the instance; for example:
+کار شما تمام شده است و اکنون می‌توانید ارسال را با اجرای یک برنامه‌ی دلخواه روی نمونه آزمایش کنید؛ برای مثال:
 
 ```{code-block} text
 sudo snap install firefox
@@ -238,7 +238,7 @@ firefox &
 
 ```{figure} /images/multipass-windows-desktop-firefox.jpeg
    :width: 690px
-   :alt: Firefox running on a Multipass instance
+   :alt: فایرفاکس در حال اجرا روی یک نمونه‌ی مالتی‌پاس
 ```
 
 <!-- Original image on the Asset Manager

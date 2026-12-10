@@ -9,9 +9,21 @@
     "docs/contribute-to-multipass-docs.md",
     "docs/how-to-guides/customise-multipass/configure-where-multipass-stores-external-data.md",
     "docs/how-to-guides/customise-multipass/index.md",
-    "docs/how-to-guides/customise-multipass/integrate-with-windows-terminal.md"
+    "docs/how-to-guides/customise-multipass/integrate-with-windows-terminal.md",
+    "docs/index.md",
+    "docs/how-to-guides/customise-multipass/migrate-from-hyperkit-to-qemu-on-macos.md",
+    "docs/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows.md",
+    "docs/how-to-guides/customise-multipass/set-up-a-graphical-interface.md",
+    "docs/how-to-guides/customise-multipass/set-up-the-driver.md",
+    "docs/how-to-guides/customise-multipass/use-a-different-terminal-from-the-system-icon.md",
+    "docs/how-to-guides/index.md",
+    "docs/how-to-guides/install-multipass.md",
+    "docs/how-to-guides/manage-instances/add-a-network-to-an-existing-instance.md",
+    "docs/how-to-guides/manage-instances/configure-static-ips.md",
+    "docs/how-to-guides/manage-instances/create-an-instance.md",
+    "docs/how-to-guides/manage-instances/index.md",
+    "docs/how-to-guides/manage-instances/launch-customized-instances-with-multipass-and-cloud-init.md",
+    "docs/how-to-guides/manage-instances/modify-an-instance.md"
   ],
-  "failed": [
-    "docs/index.md"
-  ]
+  "failed": []
 }

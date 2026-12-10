@@ -1,62 +1,62 @@
 ---
 myst:
   html_meta:
-    description: "How-to guides for Multipass: install it, create and manage virtual machine instances, customize drivers and networking, and troubleshoot launch and start issues."
+    description: "راهنماهای کاربردی برای مولتی‌پس (Multipass): نصب آن، ایجاد و مدیریت نمونه‌های ماشین مجازی، سفارشی‌سازی درایورها و شبکه، و عیب‌یابی مشکلات راه‌اندازی و شروع."
 ---
 
 (how-to-guides-index)=
-# How-to guides
+# راهنماهای کاربردی
 
-The following how-to guides provide step-by-step instructions on the installation, use, management and troubleshooting of Multipass.
+راهنماهای کاربردی زیر دستورالعمل‌های گام‌به‌گام را درباره نصب، استفاده، مدیریت و عیب‌یابی مولتی‌پس (Multipass) ارائه می‌دهند.
 
-## Install and deploy Multipass
+## نصب و استقرار مولتی‌پس (Multipass)
 
-Installing Multipass is a straightforward process but may require some prerequisite steps, depending on your host system. You can find specific installation instructions for your operating system in this guide:
-- [How to install Multipass](install-multipass)
+نصب مولتی‌پس یک فرآیند ساده است، اما ممکن است بسته به سیستم میزبان شما به برخی مراحل پیش‌نیاز نیاز داشته باشد. می‌توانید دستورالعمل‌های نصب خاص سیستم‌عامل خود را در این راهنما پیدا کنید:
+- [نحوه نصب مولتی‌پس](install-multipass)
 
-## Manage instances
+## مدیریت نمونه‌ها
 
-Multipass allows you to create virtual machine (VM) instances with a single command. As your needs grow, you can modify and customise instances via different options or with the use of cloud-init files: <!--- This line added by @nielsenjared -->
+مولتی‌پس به شما امکان می‌دهد با یک دستور واحد، نمونه‌های ماشین مجازی (VM) ایجاد کنید. با رشد نیازهای خود، می‌توانید نمونه‌ها را از طریق گزینه‌های مختلف یا با استفاده از فایل‌های cloud-init تغییر دهید و سفارشی‌سازی کنید: <!--- This line added by @nielsenjared -->
 
-- [Create an instance](manage-instances/create-an-instance)
-- [Modify an instance](manage-instances/modify-an-instance)
-- [Launch customized instances with Multipass and cloud-init](manage-instances/launch-customized-instances-with-multipass-and-cloud-init)
-- [Use an instance](manage-instances/use-an-instance)
-- [Use the primary instance](manage-instances/use-the-primary-instance)
-- [Use instance command aliases](manage-instances/use-instance-command-aliases)
-- [Share data with an instance](manage-instances/share-data-with-an-instance)
-- [Remove an instance](manage-instances/remove-an-instance)
-- [Set up custom networking](manage-instances/set-up-custom-networking)
-- [Add a network to an existing instance](manage-instances/add-a-network-to-an-existing-instance)
-- [Configure static IPs](manage-instances/configure-static-ips)
+- [ایجاد یک نمونه](manage-instances/create-an-instance)
+- [ویرایش یک نمونه](manage-instances/modify-an-instance)
+- [راه‌اندازی نمونه‌های سفارشی‌سازی شده با مولتی‌پس و cloud-init](manage-instances/launch-customized-instances-with-multipass-and-cloud-init)
+- [استفاده از یک نمونه](manage-instances/use-an-instance)
+- [استفاده از نمونه اصلی](manage-instances/use-the-primary-instance)
+- [استفاده از نام‌های مستعار دستورات نمونه](manage-instances/use-instance-command-aliases)
+- [اشتراک‌گذاری داده‌ها با یک نمونه](manage-instances/share-data-with-an-instance)
+- [حذف یک نمونه](manage-instances/remove-an-instance)
+- [راه‌اندازی شبکه سفارشی](manage-instances/set-up-custom-networking)
+- [افزودن شبکه به یک نمونه موجود](manage-instances/add-a-network-to-an-existing-instance)
+- [پیکربندی IPهای ایستا](manage-instances/configure-static-ips)
 
-## Customise Multipass
+## سفارشی‌سازی مولتی‌پس (Multipass)
 
-You may also want to customise Multipass to address specific needs, from managing Multipass drivers to configuring a graphical user interface:
+همچنین ممکن است بخواهید مولتی‌پس را برای رفع نیازهای خاص، از مدیریت درایورهای مولتی‌پس گرفته تا پیکربندی رابط کاربری گرافیکی، سفارشی‌سازی کنید:
 
-- [Set up the driver](customise-multipass/set-up-the-driver)
-- [Migrate from Hyperkit to QEMU on macOS](customise-multipass/migrate-from-hyperkit-to-qemu-on-macos)
-- [Migrate from Hyper-V to the HCS driver on Windows](customise-multipass/migrate-from-hyperv-to-hcs-on-windows)
-- [Authenticate users with the Multipass service](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service)
-- [Build Multipass images with Packer](customise-multipass/build-multipass-images-with-packer)
-- [Set up a graphical interface](customise-multipass/set-up-a-graphical-interface)
-- [Use a different terminal from the system icon](customise-multipass/use-a-different-terminal-from-the-system-icon)
-- [Integrate with Windows Terminal](customise-multipass/integrate-with-windows-terminal)
-- [Configure where Multipass stores external data](customise-multipass/configure-where-multipass-stores-external-data)
-- [Configure Multipass’s default logging level](customise-multipass/configure-multipass-default-logging-level)
+- [راه‌اندازی درایور](customise-multipass/set-up-the-driver)
+- [مهاجرت از Hyperkit به QEMU روی macOS](customise-multipass/migrate-from-hyperkit-to-qemu-on-macos)
+- [مهاجرت از Hyper-V به درایور HCS روی ویندوز](customise-multipass/migrate-from-hyperv-to-hcs-on-windows)
+- [احراز هویت کاربران با سرویس مولتی‌پس](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service)
+- [ساخت ایمیج‌های مولتی‌پس با Packer](customise-multipass/build-multipass-images-with-packer)
+- [راه‌اندازی رابط گرافیکی](customise-multipass/set-up-a-graphical-interface)
+- [استفاده از ترمینال متفاوت از آیکون سیستم](customise-multipass/use-a-different-terminal-from-the-system-icon)
+- [یکپارچه‌سازی با ترمینال ویندوز (Windows Terminal)](customise-multipass/integrate-with-windows-terminal)
+- [پیکربندی محل ذخیره‌سازی داده‌های خارجی توسط مولتی‌پس](customise-multipass/configure-where-multipass-stores-external-data)
+- [پیکربندی سطح ثبت وقایع (logging) پیش‌فرض مولتی‌پس](customise-multipass/configure-multipass-default-logging-level)
 
 <!-- REMOVED FROM DOCS AND MOVED TO COMMUNITY KNOWLEDGE
 - [Use Multipass remotely](/)
 -->
 
-## Troubleshoot
+## عیب‌یابی
 
-Use the following how-to guides to troubleshoot issues with your Multipass installation, beginning by inspecting the logs: <!--- This line added by @nielsenjared -->
+از راهنماهای کاربردی زیر برای عیب‌یابی مشکلات مربوط به نصب مولتی‌پس خود استفاده کنید و با بررسی لاگ‌ها شروع کنید: <!--- This line added by @nielsenjared -->
 
-- [Access logs](troubleshoot/access-logs)
-- [Mount an encrypted home folder](troubleshoot/mount-an-encrypted-home-folder)
-- [Troubleshoot launch/start issues](troubleshoot/troubleshoot-launch-start-issues)
-- [Troubleshoot networking](troubleshoot/troubleshoot-networking)
+- [دسترسی به لاگ‌ها](troubleshoot/access-logs)
+- [متصل کردن یک پوشه خانگی رمزگذاری شده](troubleshoot/mount-an-encrypted-home-folder)
+- [عیب‌یابی مشکلات راه‌اندازی/شروع](troubleshoot/troubleshoot-launch-start-issues)
+- [عیب‌یابی شبکه](troubleshoot/troubleshoot-networking)
 
 ```{toctree}
 :hidden:

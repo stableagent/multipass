@@ -1,101 +1,98 @@
 ---
 myst:
   html_meta:
-    description: How to install Multipass on Linux, macOS and Windows, and how to upgrade or uninstall Multipass on each platform.
+    description: نحوه نصب مالتی‌پاس روی لینوکس، مک‌اواس و ویندوز، و نحوه ارتقا یا حذف نصب آن در هر پلتفرم.
 ---
 
 (how-to-guides-install-multipass)=
-# Install Multipass
+# نصب مالتی‌پاس
 
 <!-- This page combines the 3 different how-to pages ([Linux](/), [macOS](/), [Windows](/)) into a single page, using conditional tabs. -->
 
 <!-- Merged contributions by @bagustris on the Open Documentation Academy -->
 
-This guide explains how to install and manage Multipass on your system.
+این راهنما نحوه نصب و مدیریت مالتی‌پاس را روی سیستم شما توضیح می‌دهد.
 
 ```{note}
-Select the tab corresponding to your operating system (e.g. Linux) to display the relevant content in each section. Your decision will stick until you select another OS from the drop-down menu.
+تب مربوط به سیستم‌عامل خود (مثلاً لینوکس) را انتخاب کنید تا محتوای مرتبط در هر بخش نمایش داده شود. انتخاب شما تا زمانی که سیستم‌عامل دیگری را از منوی کشویی انتخاب کنید، حفظ خواهد شد.
 ```
 (install-multipass-prerequisites)=
-## Check prerequisites
+## بررسی پیش‌نیازها
 
 `````{tab-set}
 
 ````{tab-item} Linux
 :sync: Linux
 
-Multipass for Linux is published as a [snap package](https://snapcraft.io/docs/), available on the [Snap Store](https://snapcraft.io/multipass). Before you can use it, you need to [install `snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon/). `snapd` is included in Ubuntu by default.
+مالتی‌پاس برای لینوکس به صورت یک [بسته اسنپ (snap package)](https://snapcraft.io/docs/) منتشر می‌شود و در [فروشگاه اسنپ (Snap Store)](https://snapcraft.io/multipass) در دسترس است. قبل از اینکه بتوانید از آن استفاده کنید، باید [`snapd` را نصب کنید](https://snapcraft.io/docs/tutorials/install-the-daemon/). `snapd` به طور پیش‌فرض در اوبونتو گنجانده شده است.
 
 ````
 
 ````{tab-item} macOS
 :sync: macOS
 
-The default backend on macOS is `qemu`, wrapping Apple's Hypervisor framework. You can use any Mac (M-series or Intel based) with **macOS 14 Sonoma or later** installed.
+بک‌اند پیش‌فرض روی مک‌اواس `qemu` است که فریم‌ورک هایپروایزر اپل را پوشش می‌دهد. شما می‌توانید از هر مک (بر پایه تراشه‌های سری M یا اینتل) با **macOS 14 Sonoma یا جدیدتر** استفاده کنید.
 
 ````
 
 ````{tab-item} Windows
 :sync: Windows
 
-Multipass supports Windows 10 or 11 on Home, Pro, and Enterprise editions. The minimal required
-version is **1809** ("October 2018 Update"). You will need the
-[Virtual Machine Platform feature](https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows)
-enabled.
+مالتی‌پاس از ویندوز ۱۰ یا ۱۱ در نسخه‌های Home، Pro و Enterprise پشتیبانی می‌کند. حداقل نسخه مورد نیاز **۱۸۰۹** («به‌روزرسانی اکتبر ۲۰۱۸») است. شما باید [قابلیت پلتفرم ماشین مجازی (Virtual Machine Platform feature)](https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows) را فعال کرده باشید.
 
 ````
 
 `````
 
-## Install
+## نصب
 
 `````{tab-set}
 
 ````{tab-item} Linux
 :sync: Linux
 
-To install Multipass, run the following command:
+برای نصب مالتی‌پاس، دستور زیر را اجرا کنید:
 
 ```{code-block} text
 snap install multipass
 ```
 
-You can also use the `edge` channel to get the latest development build:
+همچنین می‌توانید برای دریافت آخرین نسخه توسعه‌یافته از کانال `edge` استفاده کنید:
 
 ```{code-block} text
 snap install multipass --edge
 ```
 
-Make sure you're part of the group that Multipass gives write access to its socket (`sudo` in this case, but it may also be `wheel` or `admin`, depending on your distribution).
+مطمئن شوید که عضوی از گروهی هستید که مالتی‌پاس به سوکت آن دسترسی نوشتن می‌دهد (در اینجا `sudo`، اما بسته به توزیع شما ممکن است `wheel` یا `admin` نیز باشد).
 
-1. Run this command to check which group is used by the Multipass socket:
+1. این دستور را اجرا کنید تا بررسی کنید کدام گروه توسط سوکت مالتی‌پاس استفاده می‌شود:
    ```{code-block} text
    ls -l /var/snap/multipass/common/multipass_socket
    ```
-   The output will be similar to the following:
+   خروجی مشابه موارد زیر خواهد بود:
    ```{code-block} text
    srw-rw---- 1 root sudo 0 Dec 19 09:47 /var/snap/multipass/common/multipass_socket
    ```
 
-2. Run the `groups` command to make sure you are a member of that group (in our example, "sudo"):
+2. دستور `groups` را اجرا کنید تا مطمئن شوید عضو آن گروه هستید (در مثال ما، "sudo"):
 
    ```{code-block} text
    groups | grep sudo
    ```
 
-   The output will be similar to the following:
+   خروجی مشابه موارد زیر خواهد بود:
 
    ```{code-block} text
    adm cdrom sudo dip plugdev lpadmin
    ```
 
-You can view more information on the snap package using the `snap info` command:
+می‌توانید با استفاده از دستور `snap info` اطلاعات بیشتری درباره بسته اسنپ مشاهده کنید:
 
 ```{code-block} text
 snap info multipass
 ```
 
-For example:
+برای مثال:
 
 ```{code-block} text
 name:      multipass
@@ -131,16 +128,16 @@ installed:          1.3.0                            (2205) 228MB -
 :sync: macOS
 
 ```{note}
-You will need an account with administrator privileges to complete the installation.
+برای تکمیل نصب به یک حساب کاربری با دسترسی‌های مدیریتی (Administrator) نیاز خواهید داشت.
 ```
 
-Download the latest installer from [our download page](https://canonical.com/multipass/download/macos). You can also get pre-release versions from the [GitHub releases](https://github.com/canonical/multipass/releases/) page, look for the `.pkg` package.
+آخرین برنامه نصب (Installer) را از [صفحه دانلود ما](https://canonical.com/multipass/download/macos) دانلود کنید. همچنین می‌توانید نسخه‌های پیش‌انتشار را از صفحه [انتشار‌های گیتهاب (GitHub releases)](https://github.com/canonical/multipass/releases/) دریافت کنید، به دنبال بسته `.pkg` باشید.
 
-Run the downloaded installer and follow the guided procedure.
+برنامه نصب دانلودشده را اجرا کنید و مراحل راهنما را دنبال کنید.
 
 ```{figure} /images/multipass-installer-macos.png
    :width: 658px
-   :alt: Multipass installer on macOS
+   :alt: برنامه نصب مالتی‌پاس روی مک‌اواس
 ```
 
 <!-- Original image on the Asset Manager
@@ -153,43 +150,43 @@ Run the downloaded installer and follow the guided procedure.
 :sync: Windows
 
 ```{note}
-You will need the Virtual Machine Platform enabled on Windows. See {ref}`install-multipass-prerequisites`.
+باید قابلیت پلتفرم ماشین مجازی را در ویندوز فعال کرده باشید. به {ref}`install-multipass-prerequisites` مراجعه کنید.
 ```
 
-Download the latest installer from [our download page](https://canonical.com/multipass/download/windows). You can also get pre-release versions from the [GitHub releases](https://github.com/canonical/multipass/releases/) page, look for the `.msi` file.
+آخرین برنامه نصب را از [صفحه دانلود ما](https://canonical.com/multipass/download/windows) دانلود کنید. همچنین می‌توانید نسخه‌های پیش‌انتشار را از صفحه [انتشار‌های گیتهاب (GitHub releases)](https://github.com/canonical/multipass/releases/) دریافت کنید، به دنبال بسته `.msi` باشید.
 
-Run the downloaded installer and follow the guided procedure. The installer will require to be granted Administrator privileges.
+برنامه نصب دانلودشده را اجرا کنید و مراحل راهنما را دنبال کنید. برنامه نصب نیازمند دسترسی‌های مدیریت (Administrator) خواهد بود.
 
 ````
 
 `````
 
-Alternatively, you can also check your preferred package manager to see if it provides Multipass, although this option is not officially supported.
+همچنین می‌توانید مدیر بسته (Package Manager) دلخواه خود را بررسی کنید تا ببینید آیا مالتی‌پاس را ارائه می‌دهد یا خیر، যদিও این گزینه به صورت رسمی پشتیبانی نمی‌شود.
 
-## Run
+## اجرا
 
 `````{tab-set}
 
 ````{tab-item} Linux
 :sync: Linux
 
-You've installed Multipass. Time to run your first commands! Use `multipass version` to check your version or `multipass launch` to create your first instance.
+شما مالتی‌پاس را نصب کرده‌اید. وقت آن است که اولین دستورات خود را اجرا کنید! از `multipass version` برای بررسی نسخه خود یا از `multipass launch` برای ایجاد اولین نمونه (instance) خود استفاده کنید.
 
 ````
 
 ````{tab-item} macOS
 :sync: macOS
 
-You've installed Multipass. Time to run your first commands! Use `multipass version` to check your version or `multipass launch` to create your first instance.
+شما مالتی‌پاس را نصب کرده‌اید. وقت آن است که اولین دستورات خود را اجرا کنید! از `multipass version` برای بررسی نسخه خود یا از `multipass launch` برای ایجاد اولین نمونه خود استفاده کنید.
 
-Multipass defaults to using QEMU as its virtualisation provider. If you'd like to use the Apple Virtualization framework, you can do so using the following command:
+مالتی‌پاس به صورت پیش‌فرض از QEMU به عنوان ارائه‌دهنده مجازی‌سازی خود استفاده می‌کند. اگر می‌خواهید از فریم‌ورک مجازی‌سازی اپل استفاده کنید، می‌توانید با استفاده از دستور زیر این کار را انجام دهید:
 
 ```{code-block} text
 multipass set local.driver=applevz
 ```
 
 ```{seealso}
-[How to set up the driver](/how-to-guides/customise-multipass/set-up-the-driver), [How to use a different terminal from the system icon](/how-to-guides/customise-multipass/use-a-different-terminal-from-the-system-icon)
+[نحوه تنظیم درایور](/how-to-guides/customise-multipass/set-up-the-driver)، [نحوه استفاده از یک ترمینال متفاوت از آیکون سیستم](/how-to-guides/customise-multipass/use-a-different-terminal-from-the-system-icon)
 ```
 
 ````
@@ -197,20 +194,20 @@ multipass set local.driver=applevz
 ````{tab-item} Windows
 :sync: Windows
 
-You've installed Multipass. Time to run your first commands! Launch a **Command Prompt** (`cmd.exe`) or **PowerShell** as a regular user. Use `multipass version` to check your version or `multipass launch` to create your first instance.
+شما مالتی‌پاس را نصب کرده‌اید. وقت آن است که اولین دستورات خود را اجرا کنید! یک **خط فرمان (Command Prompt)** (`cmd.exe`) یا **پاورشل (PowerShell)** را به عنوان یک کاربر عادی اجرا کنید. از `multipass version` برای بررسی نسخه خود یا از `multipass launch` برای ایجاد اولین نمونه خود استفاده کنید.
 
 ````
 
 `````
 (how-to-guides-install-multipass-upgrade)=
-## Upgrade
+## ارتقا
 
 `````{tab-set}
 
 ````{tab-item} Linux
 :sync: Linux
 
-As the installation happened via snap, you don't need to worry about upgrading---it will be done automatically.
+از آنجا که نصب از طریق اسنپ انجام شده است، نیازی نیست نگران ارتقا باشید؛ این کار به صورت خودکار انجام خواهد شد.
 
 ````
 
@@ -218,36 +215,36 @@ As the installation happened via snap, you don't need to worry about upgrading--
 :sync: macOS
 
 ```{note}
-You will need an account with administrator privileges to complete the upgrade.
+برای تکمیل ارتقا به یک حساب کاربری با دسترسی‌های مدیریتی نیاز خواهید داشت.
 ```
 
-To upgrade, download the latest installer from [our download page](https://canonical.com/multipass/download/macos). You can also get pre-release versions from the [GitHub releases](https://github.com/canonical/multipass/releases/) page, look for the `.pkg` package.
+برای ارتقا، آخرین برنامه نصب را از [صفحه دانلود ما](https://canonical.com/multipass/download/macos) دانلود کنید. همچنین می‌توانید نسخه‌های پیش‌انتشار را از صفحه [انتشار‌های گیتهاب (GitHub releases)](https://github.com/canonical/multipass/releases/) دریافت کنید، به دنبال بسته `.pkg` باشید.
 
-Run the downloaded installer and follow the guided procedure.
+برنامه نصب دانلودشده را اجرا کنید و مراحل راهنما را دنبال کنید.
 
-Any existing instances will be preserved.
+هرگونه نمونه موجود حفظ خواهد شد.
 
 ````
 
 ````{tab-item} Windows
 :sync: Windows
 
-To upgrade, [download the latest installer](https://canonical.com/multipass/download/windows) and run it. You can also get pre-release versions from the [GitHub releases](https://github.com/canonical/multipass/releases/) page, look for the `.msi` package.
+برای ارتقا، [آخرین برنامه نصب را دانلود کنید](https://canonical.com/multipass/download/windows) و آن را اجرا کنید. همچنین می‌توانید نسخه‌های پیش‌انتشار را از صفحه [انتشار‌های گیتهاب (GitHub releases)](https://github.com/canonical/multipass/releases/) دریافت کنید، به دنبال بسته `.msi` باشید.
 
-You will be asked to uninstall the old version, and then whether to remove all data when uninstalling. If you want to keep your existing instances, answer "No" (default).
+از شما خواسته می‌شود که نسخه قدیمی را حذف نصب کنید و سپس بپرسید که آیا هنگام حذف نصب، تمام داده‌ها پاک شوند یا خیر. اگر می‌خواهید نمونه‌های موجود خود را نگه دارید، به آن «خیر» (پیش‌فرض) پاسخ دهید.
 
 ````
 
 `````
 
-## Uninstall
+## حذف نصب
 
 `````{tab-set}
 
 ````{tab-item} Linux
 :sync: Linux
 
-To uninstall Multipass, run the following command:
+برای حذف نصب مالتی‌پاس، دستور زیر را اجرا کنید:
 
 ```{code-block} text
 snap remove multipass
@@ -258,7 +255,7 @@ snap remove multipass
 ````{tab-item} macOS
 :sync: macOS
 
-To uninstall Multipass, run the script:
+برای حذف نصب مالتی‌پاس، اسکریپت زیر را اجرا کنید:
 ```{code-block} text
 sudo sh "/Library/Application Support/com.canonical.multipass/uninstall.sh"
 ```
@@ -268,7 +265,7 @@ sudo sh "/Library/Application Support/com.canonical.multipass/uninstall.sh"
 ````{tab-item} Windows
 :sync: Windows
 
-Uninstall Multipass as you would any other program, following the usual procedure.
+مانند هر برنامه دیگری، مالتی‌پاس را با دنبال کردن روند معمول حذف نصب کنید.
 
 ````
 

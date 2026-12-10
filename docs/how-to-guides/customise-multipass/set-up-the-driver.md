@@ -1,127 +1,126 @@
 ---
 myst:
   html_meta:
-    description: How to choose and set up the Multipass driver on Linux, macOS and Windows, including QEMU, Apple's Virtualization framework (AppleVZ) and Hyper-V.
+    description: نحوه انتخاب و راه‌اندازی درایور مولتی‌پس (Multipass) در لینوکس، مک‌اواس و ویندوز، از جمله QEMU، چارچوب مجازی‌سازی اپل (AppleVZ) و Hyper-V.
 ---
 
 (how-to-guides-customise-multipass-set-up-the-driver)=
-# How to set up the driver
+# نحوه راه‌اندازی درایور
 
-> See also: {ref}`explanation-driver`, {ref}`reference-settings-local-driver`
+> هم چنین ببینید: {ref}`explanation-driver`، {ref}`reference-settings-local-driver`
 
-This document demonstrates how to choose, set up, and manage the drivers behind Multipass. Multipass already has sensible defaults, so this is an optional step.
+این سند نحوه انتخاب، راه‌اندازی و مدیریت درایورهای پشتیبان مولتی‌پس (Multipass) را نشان می‌دهد. مولتی‌پس از پیش‌فرض‌های منطقی برخوردار است، بنابراین این یک گام اختیاری است.
 
-## Default driver
+## درایور پیش‌فرض
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 :sync: Linux
 
-By default, Multipass on Linux uses the `qemu` driver.
+به طور پیش‌فرض، مولتی‌پس روی لینوکس از درایور `qemu` استفاده می‌کند.
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس (macOS)
 :sync: macOS
 
-By default, Multipass on macOS uses the `qemu` driver.
+به طور پیش‌فرض، مولتی‌پس روی مک‌اواس از درایور `qemu` استفاده می‌کند.
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 :sync: Windows
 
-By default, Multipass on Windows uses the `hcs` driver.
+به طور پیش‌فرض، مولتی‌پس روی ویندوز از درایور `hcs` استفاده می‌کند.
 
 ````
 
 `````
 
-## Install an alternative driver
+## نصب یک درایور جایگزین
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 :sync: Linux
 
-On Linux, only the `qemu` driver is supported, so switching `local.driver` is not possible.
+روی لینوکس، فقط درایور `qemu` پشتیبانی می‌شود، بنابراین تغییر `local.driver` امکان‌پذیر نیست.
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس (macOS)
 :sync: macOS
 
-An alternative option is to use the Apple Virtualization framework.
+یک گزینه جایگزین، استفاده از چارچوب مجازی‌سازی اپل (Apple Virtualization framework) است.
 
-To switch the Multipass driver to the Apple Virtualization framework, run this command:
+برای تغییر درایور مولتی‌پس به چارچوب مجازی‌سازی اپل، این دستور را اجرا کنید:
 
 ```{code-block} text
 multipass set local.driver=applevz
 ```
 
-From now on, all instances started with `multipass launch` will use the Apple Virtualization framework behind the scenes.
+از این به بعد، تمام نمونه‌های (instances) راه‌اندازی شده با `multipass launch` در پس‌زمینه از چارچوب مجازی‌سازی اپل استفاده خواهند کرد.
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 :sync: Windows
 
-You can change the hypervisor that Multipass uses to Hyper-V.
+شما می‌توانید هایپروایزری را که مولتی‌پس استفاده می‌کند به Hyper-V تغییر دهید.
 
 ```{note}
-The Hyper-V driver is deprecated as of Multipass version 1.17 (see
-[Migrate from Hyper-V to the HCS driver on Windows](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows)).
+درایور Hyper-V از نسخه 1.17 مولتی‌پس منسوخ شده است (ببینید [مهاجرت از Hyper-V به درایور HCS در ویندوز](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows)).
 ```
 
-To switch the Multipass driver to Hyper-V, run this command:
+برای تغییر درایور مولتی‌پس به Hyper-V، این دستور را اجرا کنید:
 
 ```{code-block} powershell
 multipass set local.driver=hyperv
 ```
 
-From then on, all instances started with multipass launch will use Hyper-V behind the scenes.
+از آن پس، تمام نمونه‌های (instances) راه‌اندازی شده با multipass launch در پس‌زمینه از Hyper-V استفاده خواهند کرد.
 
 ````
 
 `````
 
-## Switch back to the default driver
+## بازگشت به درایور پیش‌فرض
 
-> See also: {ref}`reference-command-line-interface-stop`, {ref}`reference-settings-local-driver`
+> هم چنین ببینید: {ref}`reference-command-line-interface-stop`، {ref}`reference-settings-local-driver`
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 :sync: Linux
 
-On Linux, there is only one driver and changing it is not possible.
+روی لینوکس، تنها یک درایور وجود دارد و تغییر آن امکان‌پذیر نیست.
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس (macOS)
 :sync: macOS
 
-If you want to switch back to the default driver, run:
+اگر می‌خواهید به درایور پیش‌فرض بازگردید، اجرا کنید:
 
 ```{code-block} text
 multipass set local.driver=qemu
 ```
 
-Instances are tied to the driver they were created with; after switching, they won't be visible until you switch back.
+نمونه‌ها به درایوری که با آن ایجاد شده‌اند گره خورده‌اند؛ پس از تغییر، تا زمانی که به درایور قبلی بازنگردید، قابل مشاهده نخواهند بود.
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 :sync: Windows
 
-If you want to switch back to the default driver:
+اگر می‌خواهید به درایور پیش‌فرض بازگردید:
 
 ```{code-block} powershell
 multipass set local.driver=hcs
 ```
 
-Instances are tied to the driver they were created with; after switching, they won't be visible until you switch back.
+نمونه‌ها به درایوری که با آن ایجاد شده‌اند گره خورده‌اند؛ پس از تغییر، تا زمانی که به درایور قبلی بازنگردید، قابل مشاهده نخواهند بود.
 
 ````
 

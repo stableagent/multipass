@@ -1,11 +1,11 @@
 ---
 myst:
   html_meta:
-    description: Documentation for Multipass, a tool to create cloud-style virtual machines running Ubuntu on Linux, macOS and Windows.
+    description: مستندات مولی‌پاس (Multipass)، ابزاری برای ایجاد ماشین‌های مجازی ابری‌شکل شامل اوبونتو روی لینوکس، مک‌اواس و ویندوز.
 ---
 
 (index)=
-# Multipass
+# مولی‌پاس (Multipass)
 
 <!--Welcome to the *Multipass Guide!*
 
@@ -18,240 +18,240 @@ Accessing files from your host machine is supported through the `multipass mount
 Please learn more details in the linked documentation topics.
 -->
 
-Multipass is a tool to generate cloud-style virtual machines quickly on Linux, macOS and Windows. It provides a GUI client and a simple but powerful CLI that enables you to quickly access an Ubuntu command line, launch virtual machine instances of other Linux distributions, or create your own local mini-cloud.
+مولی‌پاس (Multipass) ابزاری است که به سرعت ماشین‌های مجازی ابری‌شکل را روی لینوکس، مک‌اواس و ویندوز ایجاد می‌کند. این ابزار یک کلاینت گرافیکی (GUI) و یک رابط خط فرمان (CLI) ساده اما قدرتمند فراهم می‌کند که به شما امکان می‌دهد به سرعت به خط فرمان اوبونتو دسترسی پیدا کنید، نمونه‌های ماشین مجازی از سایر توزیع‌های لینوکس را راه‌اندازی کنید، یا ابر کوچک محلی خود را بسازید.
 
-Local development and testing can be challenging, but Multipass simplifies these processes by automating setup and teardown. Multipass has a growing library of images that you can use to launch purpose-built VMs or custom VMs you’ve configured yourself through its powerful `cloud-init` interface.
+توسعه و تست محلی می‌تواند چالش‌برانگیز باشد، اما مولی‌پاس با خودکارسازی فرآیندهای راه‌اندازی و پاکسازی، این فرآیندها را ساده می‌کند. مولی‌پاس دارای کتابخانه رو به رشدی از ایمیج‌ها است که می‌توانید از آن‌ها برای راه‌اندازی ماشین‌های مجازی با اهداف خاص یا ماشین‌های مجازی سفارشی که خودتان از طریق رابط قدرتمند `cloud-init` پیکربندی کرده‌اید، استفاده کنید.
 
-Developers can use Multipass to prototype cloud deployments and to create fresh, customised Linux dev environments on any machine. Multipass is the quickest way for Mac and Windows users to get an Ubuntu command line on their systems. You can also use it as a sandbox to try new things without affecting your host machine or requiring a dual boot.
+توسعه‌دهندگان می‌توانند از مولی‌پاس برای نمونه‌سازی اولیه‌ی استقرار ابری و ایجاد محیط‌های توسعه‌ی لینوکس تازه و سفارشی‌سازی‌شده روی هر ماشینی استفاده کنند. مولی‌پاس سریع‌ترین راه برای کاربران مک و ویندوز است تا خط فرمان اوبونتو را روی سیستم‌های خود داشته باشند. همچنین می‌توانید از آن به عنوان یک سندباکس برای امتحان کردن چیزهای جدید بدون تأثیرگذاری بر روی ماشین میزبان یا نیاز به بوت دوگانه (Dual Boot) استفاده کنید.
 
 ---
 
-## In this documentation
+## در این مستندات
 
-### Basics
+### مبانی
 
 ````{domain}
 
-```{slice} Getting started
+```{slice} شروع به کار
 
-{doc}`Install Multipass <how-to-guides/install-multipass>`
-{doc}`Tutorial <tutorial/index>`
+{doc}`نصب مولی‌پاس <how-to-guides/install-multipass>`
+{doc}`آموزش <tutorial/index>`
 ```
 
-```{slice} CLI and GUI interface
+```{slice} رابط‌های خط فرمان و گرافیکی
 
-{doc}`Command-line interface <reference/command-line-interface/index>`
-{doc}`GUI client <reference/gui-client>`
+{doc}`رابط خط فرمان <reference/command-line-interface/index>`
+{doc}`کلاینت گرافیکی <reference/gui-client>`
 ```
 
-```{slice} Use a virtual machine:
+```{slice} استفاده از ماشین مجازی:
 
-{doc}`General usage <how-to-guides/manage-instances/use-an-instance>` slice
-{doc}`Multipass exec and shells <explanation/multipass-exec-and-shells>`
+{doc}`استفاده عمومی <how-to-guides/manage-instances/use-an-instance>` slice
+{doc}`اجرا و پوسته‌های مولی‌پاس <explanation/multipass-exec-and-shells>`
 ```
 
 ````
 
-### Core concepts and functionality
+### مفاهیم هسته و عملکرد
 
 ````{domain}
 
-```{slice} Virtualization / Virtual machines
+```{slice} مجازی‌سازی / ماشین‌های مجازی
 
-{doc}`Host <explanation/index>`
-{doc}`Platform <explanation/platform>`
+{doc}`میزبان <explanation/index>`
+{doc}`پلتفرم <explanation/platform>`
 ```
 
-```{slice} Instances
+```{slice} نمونه‌ها (Instances)
 
-{doc}`Overview <explanation/instance>` slice
-{doc}`Create an instance <how-to-guides/manage-instances/create-an-instance>`
-{doc}`Use an instance <how-to-guides/manage-instances/use-an-instance>` slice
-{doc}`Modify an instance <how-to-guides/manage-instances/modify-an-instance>`
-{doc}`Use instance command aliases <how-to-guides/manage-instances/use-instance-command-aliases>` slice
-{doc}`Remove an instance <how-to-guides/manage-instances/remove-an-instance>`
-{doc}`Instance states <reference/instance-states>`
-{doc}`Instance name format <reference/instance-name-format>`
+{doc}`نمای کلی <explanation/instance>` slice
+{doc}`ایجاد یک نمونه <how-to-guides/manage-instances/create-an-instance>`
+{doc}`استفاده از یک نمونه <how-to-guides/manage-instances/use-an-instance>` slice
+{doc}`تغییر یک نمونه <how-to-guides/manage-instances/modify-an-instance>`
+{doc}`استفاده از نام مستعار دستورات نمونه <how-to-guides/manage-instances/use-instance-command-aliases>` slice
+{doc}`حذف یک نمونه <how-to-guides/manage-instances/remove-an-instance>`
+{doc}`وضعیت‌های نمونه <reference/instance-states>`
+{doc}`قالب نام نمونه <reference/instance-name-format>`
 ```
 
-```{slice} Snapshots and cloning
+```{slice} نماهای لحظه‌ای (Snapshots) و کلون‌سازی
 
-{doc}`Snapshot <explanation/snapshot>`
-{doc}`Snapshot CLI <reference/command-line-interface/snapshot>`
-{doc}`Instance cloning <reference/command-line-interface/clone>`
+{doc}`نمای لحظه‌ای <explanation/snapshot>`
+{doc}`خط فرمان نمای لحظه‌ای <reference/command-line-interface/snapshot>`
+{doc}`کلون‌سازی نمونه <reference/command-line-interface/clone>`
 ```
 
-```{slice} Images
+```{slice} ایمیج‌ها
 
-{doc}`Overview <explanation/image>` slice
-{doc}`Build Multipass images with Packer <how-to-guides/customise-multipass/build-multipass-images-with-packer>`
+{doc}`نمای کلی <explanation/image>` slice
+{doc}`ساخت ایمیج‌های مولی‌پاس با Packer <how-to-guides/customise-multipass/build-multipass-images-with-packer>`
 ```
 
-```{slice} Settings
+```{slice} تنظیمات
 
-{doc}`Available settings <reference/settings/index>`
-{doc}`Settings keys and values <explanation/settings-keys-values>`
+{doc}`تنظیمات موجود <reference/settings/index>`
+{doc}`کلیدها و مقادیر تنظیمات <explanation/settings-keys-values>`
 ```
 
-```{slice} Deinstallation
+```{slice} حذف نصب
 
-{doc}`Uninstall Multipass <how-to-guides/install-multipass>`
+{doc}`حذف نصب مولی‌پاس <how-to-guides/install-multipass>`
 ```
 
 ````
 
-### Multipass and its host
+### مولی‌پاس و میزبان آن
 
 ````{domain}
 
-```{slice} Multipass architecture
+```{slice} معماری مولی‌پاس
 
-{doc}`Service <explanation/service>`
-{doc}`Reference architecture <explanation/reference-architecture>`
-{doc}`Authenticate users with the Multipass service <how-to-guides/customise-multipass/authenticate-users-with-the-multipass-service>`
-{doc}`Authentication <explanation/authentication>` slice
+{doc}`سرویس <explanation/service>`
+{doc}`معماری مرجع <explanation/reference-architecture>`
+{doc}`احراز هویت کاربران با سرویس مولی‌پاس <how-to-guides/customise-multipass/authenticate-users-with-the-multipass-service>`
+{doc}`احراز هویت <explanation/authentication>` slice
 ```
 
-```{slice} Share data with the host
+```{slice} اشتراک‌گذاری داده با میزبان
 
-{doc}`Mount <explanation/mount>`
-{doc}`Share data with an instance <how-to-guides/manage-instances/share-data-with-an-instance>`
-{doc}`Mount an encrypted home folder <how-to-guides/troubleshoot/mount-an-encrypted-home-folder>`
-{doc}`Transfer files <reference/command-line-interface/transfer>`
-{doc}`Security considerations <explanation/mount>`
-{doc}`User and group ID mapping <explanation/id-mapping>`
+{doc}`اتصال (Mount) <explanation/mount>`
+{doc}`اشتراک‌گذاری داده با یک نمونه <how-to-guides/manage-instances/share-data-with-an-instance>`
+{doc}`اتصال پوشه خانگی رمزگذاری‌شده <how-to-guides/troubleshoot/mount-an-encrypted-home-folder>`
+{doc}`انتقال فایل‌ها <reference/command-line-interface/transfer>`
+{doc}`ملاحظات امنیتی <explanation/mount>`
+{doc}`نگاشت شناسه کاربر و گروه <explanation/id-mapping>`
 ```
 
-```{slice} Network
+```{slice} شبکه
 
-{doc}`Add a network to an existing instance <how-to-guides/manage-instances/add-a-network-to-an-existing-instance>`
-{doc}`Configure static IPs <how-to-guides/manage-instances/configure-static-ips>`
-{doc}`Set up custom networking <how-to-guides/manage-instances/set-up-custom-networking>`
+{doc}`افزودن شبکه به یک نمونه موجود <how-to-guides/manage-instances/add-a-network-to-an-existing-instance>`
+{doc}`پیکربندی IPهای ایستا <how-to-guides/manage-instances/configure-static-ips>`
+{doc}`راه‌اندازی شبکه سفارشی <how-to-guides/manage-instances/set-up-custom-networking>`
 ```
 
-```{slice} Storage
+```{slice} ذخیره‌سازی
 
-{doc}`Configure where Multipass stores external data <how-to-guides/customise-multipass/configure-where-multipass-stores-external-data>`
+{doc}`پیکربندی محل ذخیره‌سازی داده‌های خارجی توسط مولی‌پاس <how-to-guides/customise-multipass/configure-where-multipass-stores-external-data>`
 ```
 
-```{slice} Platform-specific hypervisor drivers
+```{slice} درایورهای هایپروایزر مخصوص پلتفرم
 
-{doc}`Driver <explanation/driver>`
-{doc}`Set up the driver <how-to-guides/customise-multipass/set-up-the-driver>`
+{doc}`درایور <explanation/driver>`
+{doc}`راه‌اندازی درایور <how-to-guides/customise-multipass/set-up-the-driver>`
 ```
 
 ````
 
-### Features
+### قابلیت‌ها
 
 ````{domain}
 
-```{slice} Instance customization
+```{slice} سفارشی‌سازی نمونه
 
-{doc}`Launch customized instances with Multipass and cloud-init <how-to-guides/manage-instances/launch-customized-instances-with-multipass-and-cloud-init>`
+{doc}`راه‌اندازی نمونه‌های سفارشی‌سازی شده با مولی‌پاس و cloud-init <how-to-guides/manage-instances/launch-customized-instances-with-multipass-and-cloud-init>`
 ```
 
-```{slice} Availability Zones (AZ)
+```{slice} مناطق دسترسی (AZ)
 
-{doc}`AZ web servers tutorial <tutorial/availability-zones>`
-{doc}`Explanation <explanation/availability-zone>`
-{doc}`AZ CLI <reference/command-line-interface/zones>`
-{doc}`Enable zones <reference/command-line-interface/enable-zones>`
-{doc}`Disable zones <reference/command-line-interface/disable-zones>`
+{doc}`آموزش وب‌سایت‌های مناطق دسترسی <tutorial/availability-zones>`
+{doc}`توضیحات <explanation/availability-zone>`
+{doc}`خط فرمان مناطق دسترسی <reference/command-line-interface/zones>`
+{doc}`فعال‌سازی مناطق <reference/command-line-interface/enable-zones>`
+{doc}`غیرفعال‌سازی مناطق <reference/command-line-interface/disable-zones>`
 ```
 
-```{slice} Aliases
+```{slice} نام‌های مستعار (Aliases)
 
-{doc}`Alias <explanation/index>`
-{doc}`Use instance command aliases <how-to-guides/manage-instances/use-instance-command-aliases>` slice
+{doc}`نام مستعار <explanation/index>`
+{doc}`استفاده از نام مستعار دستورات نمونه <how-to-guides/manage-instances/use-instance-command-aliases>` slice
 ```
 
-```{slice} Primary instance
+```{slice} نمونه اصلی (Primary instance)
 
-{doc}`Use the primary instance <how-to-guides/manage-instances/use-the-primary-instance>`
+{doc}`استفاده از نمونه اصلی <how-to-guides/manage-instances/use-the-primary-instance>`
 ```
 
 ````
 
-### Performance, security and logging
+### کارایی، امنیت و ثبت وقایع (Logging)
 
 ````{domain}
 
-```{slice} Logs and log levels
+```{slice} وقایع و سطوح وقایع
 
-{doc}`Access logs <how-to-guides/troubleshoot/access-logs>`
-{doc}`Logging levels <reference/logging-levels>`
-{doc}`Configure Multipass's default logging level <how-to-guides/customise-multipass/configure-multipass-default-logging-level>`
+{doc}`دسترسی به وقایع (Logs) <how-to-guides/troubleshoot/access-logs>`
+{doc}`سطوح ثبت وقایع <reference/logging-levels>`
+{doc}`پیکربندی سطح پیش‌فرض ثبت وقایع مولی‌پاس <how-to-guides/customise-multipass/configure-multipass-default-logging-level>`
 ```
 
-```{slice} Security
+```{slice} امنیت
 
-{doc}`Security architecture <explanation/security/security-architecture>`
-{doc}`Operating securely <explanation/security/operating-securely>`
-{doc}`Cryptography <explanation/security/cryptography>`
-{doc}`Authentication <explanation/authentication>` slice
+{doc}`معماری امنیتی <explanation/security/security-architecture>`
+{doc}`کارکرد امن <explanation/security/operating-securely>`
+{doc}`رمزنگاری <explanation/security/cryptography>`
+{doc}`احراز هویت <explanation/authentication>` slice
 ```
 
-```{slice} Performance
+```{slice} کارایی (Performance)
 
-{doc}`About performance <explanation/about-performance>`
+{doc}`درباره کارایی <explanation/about-performance>`
 ```
 
 ````
 
-### Special use-cases, concerns, and problems
+### موارد استفاده خاص، دغدغه‌ها و مشکلات
 
 ````{domain}
 
-```{slice} Use-cases
+```{slice} موارد استفاده
 
-{doc}`Set up a graphical interface <how-to-guides/customise-multipass/set-up-a-graphical-interface>`
+{doc}`راه‌اندازی رابط گرافیکی <how-to-guides/customise-multipass/set-up-a-graphical-interface>`
 ```
 
-```{slice} Troubleshooting
+```{slice} عیب‌یابی
 
-{doc}`Troubleshoot launch/start issues <how-to-guides/troubleshoot/troubleshoot-launch-start-issues>`
-{doc}`Troubleshoot networking <how-to-guides/troubleshoot/troubleshoot-networking>`
+{doc}`عیب‌یابی مسائل راه‌اندازی/شروع <how-to-guides/troubleshoot/troubleshoot-launch-start-issues>`
+{doc}`عیب‌یابی شبکه <how-to-guides/troubleshoot/troubleshoot-networking>`
 ```
 
-```{slice} Migration
+```{slice} مهاجرت
 
-{doc}`Hyperkit to QEMU on macOS <how-to-guides/customise-multipass/migrate-from-hyperkit-to-qemu-on-macos>`
-{doc}`Hyper-V to HCS on Windows <how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows>`
+{doc}`مهاجرت از Hyperkit به QEMU روی مک‌اواس <how-to-guides/customise-multipass/migrate-from-hyperkit-to-qemu-on-macos>`
+{doc}`مهاجرت از Hyper-V به HCS روی ویندوز <how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows>`
 ```
 
-```{slice} Platform specific
+```{slice} مختص پلتفرم
 
-{doc}`Integrate with Windows Terminal <how-to-guides/customise-multipass/integrate-with-windows-terminal>`
-{doc}`Use a different terminal from the system icon <how-to-guides/customise-multipass/use-a-different-terminal-from-the-system-icon>`
+{doc}`یکپارچه‌سازی با ترمینال ویندوز <how-to-guides/customise-multipass/integrate-with-windows-terminal>`
+{doc}`استفاده از یک ترمینال متفاوت از آیکون سیستم <how-to-guides/customise-multipass/use-a-different-terminal-from-the-system-icon>`
 ```
 
 ````
 
 ---
 
-## How this documentation is organized
+## این مستندات چگونه سازماندهی شده‌اند
 
-This documentation uses the [Diátaxis documentation structure](https://diataxis.fr/).
+این مستندات از [ساختار مستندات دیاتاکس (Diátaxis)](https://diataxis.fr/) استفاده می‌کنند.
 
-- [Tutorial](tutorial-index) takes you step-by-step through your first Multipass workflow, from installation to launching and working with instances.
+- [آموزش (Tutorial)](tutorial-index) شما را گام‌به‌گام در اولین چرخه کاری مولی‌پاس، از نصب تا راه‌اندازی و کار با نمونه‌ها همراهی می‌کند.
 
-- [How-to guides](how-to-guides-index) assume you have basic familiarity with Multipass. They cover practical tasks such as instance management, configuration, networking, and troubleshooting.
+- [راهنماهای عملی (How-to guides)](how-to-guides-index) فرض می‌کنند که شما آشنایی پایه‌ای با مولی‌پاس دارید. آن‌ها وظایف کاربردی مانند مدیریت نمونه، پیکربندی، شبکه و عیب‌یابی را پوشش می‌دهند.
 
-- [Reference](reference-index) provides technical details on CLI commands, settings, architecture, and platform-specific behavior.
+- [مرجع (Reference)](reference-index) جزئیات فنی مربوط به دستورات خط فرمان، تنظیمات، معماری و رفتار مختص پلتفرم را ارائه می‌دهد.
 
-- [Explanation](explanation-index) includes conceptual overviews, background context, and deeper discussion of how Multipass works.
+- [توضیحات (Explanation)](explanation-index) شامل بررسی‌های مفهومی، زمینه پیش‌زمینه و بحث عمیق‌تر درباره نحوه کارکرد مولی‌پاس است.
 
 ---
 
-## Project and community
+## پروژه و جامعه کاربری
 
-We value your input and contributions! Here are some ways you can join our community or get help with your Multipass questions:
+ما برای نظرات و مشارکت‌های شما ارزش قائل هستیم! در اینجا برخی از راه‌هایی که می‌توانید به جامعه ما بپیوندید یا برای سوالات خود درباره مولی‌پاس کمک بگیرید آورده شده است:
 
-* Read our [Code of Conduct](https://ubuntu.com/community/code-of-conduct)
-* Read our quick guide: {ref}`contribute-to-multipass-docs`
-* Join the [Discourse forum](https://discourse.ubuntu.com/c/project/multipass/21/)
-* Report an issue or contribute to the code on [GitHub](https://github.com/canonical/multipass/issues)
+* [قوانین رفتار حرفه‌ای (Code of Conduct)](https://ubuntu.com/community/code-of-conduct) ما را بخوانید.
+* راهنمای سریع ما را بخوانید: {ref}`contribute-to-multipass-docs`
+* به [انجمن دیسکورس (Discourse)](https://discourse.ubuntu.com/c/project/multipass/21/) بپیوندید.
+* یک مسئله (Issue) گزارش دهید یا در کد در [گیت‌هاب (GitHub)](https://github.com/canonical/multipass/issues) مشارکت کنید.
 
 
 ```{toctree}

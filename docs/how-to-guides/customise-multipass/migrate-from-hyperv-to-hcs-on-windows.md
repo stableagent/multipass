@@ -1,39 +1,29 @@
 (how-to-guides-customise-multipass-migrate-from-hyperv-to-hcs-on-windows)=
-# Migrate from Hyper-V to the HCS driver on Windows
+# مهاجرت از Hyper-V به درایور HCS در ویندوز
 
-> See also: [`set`](reference-command-line-interface-set),
-> [local.driver](reference-settings-local-driver),
-> [Driver](explanation-driver),
-> [How to set up the driver](how-to-guides-customise-multipass-set-up-the-driver)
+> همچنین ببینید: [`set`](reference-command-line-interface-set)،
+> [local.driver](reference-settings-local-driver)،
+> [درایور (Driver)](explanation-driver)،
+> [نحوه راه‌اندازی درایور](how-to-guides-customise-multipass-set-up-the-driver)
 
-As of Multipass 1.17, the `hyperv` driver is being deprecated in favour of a new driver,
-`hcs`. While the deprecated driver is restricted to professional editions of Windows, the new
-one is built directly on top of the Host Computing System (HCS) and other related native APIs.
+از نسخه ۱.۱۷ به بعد، درایور `hyperv` به نفع درایور جدید `hcs` در حال منسوخ شدن است. در حالی که درایور منسوخ‌شده به نسخه‌های حرفه‌ای (Professional) ویندوز محدود است، درایور جدید مستقیماً بر روی سامانه محاسباتی میزبان (Host Computing System یا HCS) و سایر APIهای بومی مرتبط ساخته شده است.
 
-New installs will start with the new driver by default, but existing installs will retain the
-previous driver setting. When using `hyperv` as a driver, Multipass will warn users of the
-deprecation and ask them to move to `hcs`. To facilitate that, Multipass 1.17 will migrate
-`hyperv` instances to `hcs`.
+نصب‌های جدید به‌طور پیش‌فرض با درایور جدید شروع به کار خواهند کرد، اما نصب‌های موجود تنظیمات درایور قبلی را حفظ خواهند کرد. هنگام استفاده از `hyperv` به عنوان درایور، مالتی‌پاس به کاربران درباره منسوخ شدن آن هشدار می‌دهد و از آن‌ها می‌خواهد به `hcs` مهاجرت کنند. برای تسهیل این امر، مالتی‌پاس ۱.۱۷ نمونه‌های `hyperv` را به `hcs` مهاجرت می‌دهد.
 
-To migrate from `hyperv` to `hcs` and bring your instances along, simply stop them and set
-the driver:
+برای مهاجرت از `hyperv` به `hcs` و انتقال نمونه‌های خود همراه با آن، کافی است آن‌ها را متوقف کرده و درایور را تنظیم کنید:
 
 ```{code-block} text
 multipass stop --all
 multipass set local.driver=hcs
 ```
 
-## Repeated driver switches
+## تغییرات مکرر درایور
 
-The original `hyperv` instances are retained until explicitly deleted.
+نمونه‌های اصلی `hyperv` تا زمانی که صراحتاً حذف نشوند، حفظ می‌شوند.
 
-When switching from `hyperv` to `hcs` again, migrated instances are not overwritten. Existing
-`hcs` instances remain untouched and instances whose name is taken on the `hcs` side
-are not migrated. If, for any reason, you want to repeat a migration, you can achieve that by
-deleting the `hcs` counterpart first.
+هنگام جابجایی مجدد از `hyperv` به `hcs`، نمونه‌های مهاجرت‌یافته بازنویسی نمی‌شوند. نمونه‌های موجود `hcs` دست‌نخورده باقی می‌مانند و نمونه‌هایی که نام‌شان در سمت `hcs` اشغال شده است، مهاجرت داده نمی‌شوند. اگر به هر دلیلی خواستید مهاجرت را تکرار کنید، می‌توانید با حذف کردن نمونه متناظر در `hcs` این کار را انجام دهید.
 
-To permanently delete original `hyperv` instances, you can temporarily move back to `hyperv` and use
-the `delete` command before switching to `hcs` again:
+برای حذف دائم نمونه‌های اصلی `hyperv`، می‌توانید موقتاً به `hyperv` بازگردید و قبل از تغییر دوباره به `hcs`، از دستور `delete` استفاده کنید:
 
 ```{code-block} text
 multipass set local.driver=hyperv
@@ -41,7 +31,4 @@ multipass delete [--force] <instance> [...]
 multipass set local.driver=hcs
 ```
 
-You can choose a convenient time to do all of this. You can also set the driver to `hyperv` and move
-back and forth as many times as you want. Apart from the deprecation warning, old functionality
-remains the same until the driver is removed entirely. When that happens, it will no longer be
-possible to migrate (unless you downgrade to version 1.17).
+شما می‌توانید زمان مناسبی را برای انجام تمام این کارها انتخاب کنید. همچنین می‌توانید درایور را روی `hyperv` تنظیم کنید و هر چند بار که می‌خواهید بین آن‌ها جابجا شوید. به غیر از هشدار منسوخ شدن، قابلیت‌های قبلی تا زمانی که درایور به‌طور کامل حذف شود دست‌نخورده باقی می‌مانند. وقتی این اتفاق بیفتد، دیگر امکان مهاجرت وجود نخواهد داشت (مگر اینکه به نسخه ۱.۱۷ دانگرید کنید).

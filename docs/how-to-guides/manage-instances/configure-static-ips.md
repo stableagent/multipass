@@ -1,42 +1,42 @@
 (how-to-guides-manage-instances-configure-static-ips)=
-# Configure static IPs
+# پیکربندی IPهای ایستا
 
-> See also: [Instance](explanation-instance)
+> همچنین ببینید: [نمونه](explanation-instance)
 
-This guide explains how to create instances with static IPs in a new network, internal to the host. With this approach, instances get an extra IP that does not change with restarts. By using a separate, local network we avoid any IP conflicts. Instances retain the usual default interface with a DHCP-allocated IP, which gives them connectivity to the outside.
+این راهنما توضیح می‌دهد که چگونه می‌توان نمونه‌هایی با IPهای ایستا در یک شبکه جدید و داخلی برای میزبان ایجاد کرد. با این رویکرد، نمونه‌ها یک IP اضافی دریافت می‌کنند که با راه‌اندازی مجدد تغییر نمی‌کند. با استفاده از یک شبکه محلی و جداگانه، از هرگونه تداخل IP جلوگیری می‌کنیم. نمونه‌ها رابط پیش‌فرض همیشگی خود را با یک IP تخصیص‌یافته از طریق DHCP حفظ می‌کنند که به آن‌ها امکان اتصال به بیرون را می‌دهد.
 
-## Step 1: Create a Bridge
+## گام ۱: ایجاد یک پل (Bridge)
 
-The first step is to create a new bridge/switch with a static IP on your host.
+اولین گام، ایجاد یک پل/سوئیچ جدید با یک IP ایستا روی میزبان شما است.
 
-This is beyond the scope of Multipass but, as an example, here is how this can be achieved with NetworkManager on Linux (e.g. on Ubuntu Desktop):
+این کار خارج از محدوده وظایف Multipass است، اما به عنوان یک نمونه، در ادامه نحوه انجام این کار با NetworkManager در لینوکس (مثلاً روی اوبونتو دسکتاپ) آمده است:
 
 ```{code-block} text
 nmcli connection add type bridge con-name localbr ifname localbr \
     ipv4.method manual ipv4.addresses 10.13.31.1/24
 ```
 
-This will create a bridge named `localbr` with IP `10.13.31.1/24`. You can see the new device and address with `ip -c -br addr show dev localbr`. This should show:
+این کار یک پل به نام `localbr` با IP `10.13.31.1/24` ایجاد خواهد کرد. شما می‌توانید دستگاه و آدرس جدید را با دستور `ip -c -br addr show dev localbr` مشاهده کنید. این دستور باید خروجی زیر را نشان دهد:
 
 ```{code-block} text
 localbr           DOWN           10.13.31.1/24
 ```
 
-You can also run `multipass networks` to confirm the bridge is available for Multipass to connect to.
+همچنین می‌توانید دستور `multipass networks` را اجرا کنید تا مطمئن شوید پل برای اتصال Multipass آماده و در دسترس است.
 
-## Step 2: Launch an instance with a manual network
+## گام ۲: راه‌اندازی یک نمونه با شبکه دستی
 
-Next we launch an instance with an extra network in manual mode, connecting it to this bridge:
+در ادامه، یک نمونه با یک شبکه اضافی در حالت دستی (manual) راه‌اندازی می‌کنیم و آن را به این پل متصل می‌کنیم:
 
 ```{code-block} text
 multipass launch --name test1 --network name=localbr,mode=manual,mac="52:54:00:4b:ab:cd"
 ```
 
-You can also leave the MAC address unspecified (just `--network name=localbr,mode=manual`). If you do so, Multipass will generate a random MAC for you, but you will need to retrieve it in the next step.
+همچنین می‌توانید آدرس MAC را مشخص نکنید (فقط `--network name=localbr,mode=manual`). اگر چنین کنید، Multipass یک MAC تصادفی برای شما تولید خواهد کرد، اما لازم است آن را در گام بعدی پیدا کنید.
 
-## Step 3: Configure the extra interface
+## گام ۳: پیکربندی رابط اضافی
 
-We now need to configure the manual network interface inside the instance. We can achieve that using Netplan. The following command plants the required Netplan configuration file in the instance:
+اکنون باید رابط شبکه دستی را در داخل نمونه پیکربندی کنیم. ما می‌توانیم این کار را با استفاده از Netplan انجام دهیم. دستور زیر فایل پیکربندی مورد نیاز Netplan را در داخل نمونه قرار می‌دهد:
 
 ```{code-block} text
 multipass exec -n test1 -- sudo bash -c 'cat << EOF > /etc/netplan/10-custom.yaml
@@ -51,48 +51,48 @@ network:
 EOF'
 ```
 
-The IP address needs to be unique and in the same subnet as the bridge. The MAC address needs to match the extra interface inside the instance: either the one provided in Step 2 above or the one Multipass generated (you can find it with `ip link`).
+آدرس IP باید یکتا باشد و در همان زیرشبکه (subnet) پل قرار داشته باشد. آدرس MAC باید با رابط اضافی داخل نمونه مطابقت داشته باشد: یا آدرسی که در گام ۲ بالا ارائه شد یا آدرسی که Multipass تولید کرده است (می‌توانید آن را با `ip link` پیدا کنید).
 
-If you want to set a different name for the interface, you can add a [`set-name` property](https://netplan.readthedocs.io/en/stable/netplan-yaml/#properties-for-physical-device-types).
+اگر می‌خواهید نام متفاوتی برای رابط تنظیم کنید، می‌توانید یک [خصوصیت `set-name`](https://netplan.readthedocs.io/en/stable/netplan-yaml/#properties-for-physical-device-types) اضافه کنید.
 
-## Step 4: Apply the new configuration
+## گام ۴: اعمال پیکربندی جدید
 
-We now tell Netplan to apply the new configuration inside the instance:
+اکنون به Netplan می‌گوییم که پیکربندی جدید را در داخل نمونه اعمال کند:
 
 ```{code-block} text
 multipass exec -n test1 -- sudo netplan apply
 ```
 
-You may also use `netplan try`, to have the outcome reverted if something goes wrong.
+همچنین می‌توانید از `netplan try` استفاده کنید تا در صورت بروز هرگونه مشکل، تغییرات به حالت قبل بازگردانی شوند.
 
-## Step 5: Confirm that it works
+## گام ۵: تأیید کارکرد صحیح
 
-You can confirm that the new IP is present in the instance with Multipass:
+شما می‌توانید با استفاده از Multipass تأیید کنید که IP جدید در نمونه موجود است:
 
 ```{code-block} text
 multipass info test1
 ```
 
-The command above should show two IPs, the second of which is the one we just configured (`10.13.31.13`). You can use `ping` to confirm that it can be reached from the host:
+دستور بالا باید دو IP را نشان دهد که دومین مورد، همان IP است که ما تازه پیکربندی کردیم (`10.13.31.13`). می‌توانید از `ping` برای تأیید اینکه از روی میزبان قابل دسترس است استفاده کنید:
 
 ```{code-block} text
 ping 10.13.31.13
 ```
 
-Conversely, you can also ping from the instance to the host:
+برعکس، می‌توانید از داخل نمونه نیز به میزبان پینگ بزنید:
 
 ```{code-block} text
 multipass exec -n test1 -- ping 10.13.31.1
 ```
 
-## Step 6: More instances
+## گام ۶: نمونه‌های بیشتر
 
-If desired, repeat steps 2-5 with different names/MACs/IP terminations (e.g. `10.13.31.14`) to launch other instances with static IPs in the same network. You can ping from one instance to another to confirm that they are connected. For example:
+در صورت تمایل، گام‌های ۲ تا ۵ را با نام‌ها/MACها/پایانه‌های IP متفاوت (مثلاً `10.13.31.14`) تکرار کنید تا نمونه‌های دیگری با IPهای ایستا در همان شبکه راه‌اندازی شوند. می‌توانید از یک نمونه به نمونه دیگر پینگ بزنید تا مطمئن شوید که به هم متصل هستند. برای نمونه:
 
 ```{code-block} text
 multipass exec -n test1 -- ping 10.13.31.14
 ```
 
-## Conclusion
+## نتیجه‌گیری
 
-You have now created a small internal network, local to your host, with Multipass instances that you can reach on the same IP across reboots. Instances still have the default NAT-ed network, which they can use to reach the outside world. You can combine this with other networks if you want to (e.g. for bridging).
+اکنون شما یک شبکه داخلی کوچک، محلی برای میزبان خود، با نمونه‌های Multipass ایجاد کرده‌اید که می‌توانید در هر بار راه‌اندازی مجدد، از طریق همان IP به آن‌ها دسترسی داشته باشید. نمونه‌ها همچنان شبکه پیش‌فرض مبتنی بر NAT را دارند که می‌توانند از آن برای دسترسی به دنیای خارج استفاده کنند. در صورت تمایل می‌توانید این مورد را با شبکه‌های دیگر (مثلاً برای اتصال پل) ترکیب کنید.
