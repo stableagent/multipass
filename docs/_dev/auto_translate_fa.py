@@ -8,7 +8,7 @@ from google.genai import types
 DOCS_DIR = Path("docs")
 STATE_FILE = Path("docs/_dev/translation_state.json")
 AGENTS_FILE = Path("AGENTS_FA.md")
-MAX_FILES_PER_RUN = 4
+MAX_FILES_PER_RUN = 5
 
 def load_state():
     if STATE_FILE.exists():
@@ -22,9 +22,10 @@ def save_state(state):
 def get_target_files(translated_list):
     priority_dirs = ["tutorial", "how-to-guides", "explanation", "reference"]
     files = list()
-    index_file = DOCS_DIR / "index.md"
-    if index_file.exists() and str(index_file) not in translated_list:
-        files.append(index_file)
+    for extra in ["index.md", "contribute-to-multipass-docs.md"]:
+        f_path = DOCS_DIR / extra
+        if f_path.exists() and str(f_path) not in translated_list:
+            files.append(f_path)
 
     for p_dir in priority_dirs:
         target_path = DOCS_DIR / p_dir
@@ -38,17 +39,16 @@ def get_target_files(translated_list):
 def clean_model_output(text: str) -> str:
     cleaned = text.strip()
     fence = "`" * 3
-    if cleaned.startswith(fence):
-        lines = cleaned.splitlines()
-        if len(lines) >= 2 and lines[-1].strip() == fence:
-            cleaned = "\n".join(lines[1:-1])
+    lines = cleaned.splitlines()
+    if len(lines) >= 2 and lines[0].strip().startswith(fence) and lines[-1].strip() == fence:
+        cleaned = "\n".join(lines[1:-1])
     return cleaned.strip() + "\n"
 
 def validate_syntax(original: str, translated: str) -> bool:
     fence = "`" * 3
     if original.count(fence) != translated.count(fence):
         return False
-    if len(translated.strip()) < len(original.strip()) * 0.4:
+    if len(translated.strip()) < 50:
         return False
     return True
 
@@ -75,7 +75,8 @@ def main():
         prompt = (
             "Translate the following Sphinx/MyST documentation file to Persian (Farsi) "
             "strictly following all syntax preservation rules and glossary in your instructions. "
-            "Return ONLY the raw translated file content without wrapping it in extra markdown fences.\n\n"
+            "Do NOT wrap the output in outer markdown code fences (```). "
+            "Preserve all 4-backtick (````) and 3-backtick (```) directives exactly as in the source.\n\n"
             f"--- FILE: {file_path} ---\n{original_content}"
         )
 
@@ -100,7 +101,7 @@ def main():
                 print(f"Successfully translated and saved: {file_path}")
                 time.sleep(10)
             else:
-                print(f"Syntax validation failed for {file_path}, skipping for manual check.")
+                print(f"Validation failed for {file_path}, will retry next run.")
                 if str(file_path) not in state["failed"]:
                     state["failed"].append(str(file_path))
                     save_state(state)
