@@ -1,25 +1,25 @@
 (reference-command-line-interface-mount)=
 # mount
 
-> See also: [How to share data with an instance](/how-to-guides/manage-instances/share-data-with-an-instance), [Mount](/explanation/mount), [`unmount`](/reference/command-line-interface/unmount)
+> همچنین ببینید: [چگونگی اشتراک‌گذاری داده‌ها با یک ابزارک](/how-to-guides/manage-instances/share-data-with-an-instance)، [مانت (Mount)](/explanation/mount)، [`unmount`](/reference/command-line-interface/unmount)
 
-The `multipass mount` command maps a local directory from the host to an instance, with the possibility to specify the mount type (classic or native) and define group or user [ID mappings](/explanation/id-mapping).
+دستور `multipass mount` یک پوشه محلی را از میزبان (host) به یک ابزارک (instance) نگاشت می‌کند، با این امکان که نوع مانت (کلاسیک یا بومی) مشخص شود و [نگاشت‌های شناسه](/explanation/id-mapping) (ID mappings) گروه یا کاربر تعریف گردند.
 
-For example, here's the syntax for mapping a local directory to your virtual machine using the classic mount:
+برای نمونه، در ادامه سینتکس نگاشت یک پوشه محلی به ماشین مجازی با استفاده از مانت کلاسیک آورده شده است:
 
 ```{code-block} text
 multipass mount --type=classic /host/path <instance name>:/instance/path
 ```
 
-Use the `multipass unmount` command to undo the mapping.
+برای لغو این نگاشت از دستور `multipass unmount` استفاده کنید.
 
-See [Mount](/explanation/mount) to learn more on the difference between "classic" and "native" mounts.
+برای آگاهی بیشتر درباره تفاوت میان مانت‌های «کلاسیک» و «بومی»، [مانت (Mount)](/explanation/mount) را ببینید.
 
-See [How to share data with an instance](/how-to-guides/manage-instances/share-data-with-an-instance) for examples of how you can use the `multipass mount` command to share data between your host and an instance.
+برای نمونه‌هایی از چگونگی استفاده از دستور `multipass mount` جهت اشتراک‌گذاری داده‌ها میان میزبان و ابزارک، [چگونگی اشتراک‌گذاری داده‌ها با یک ابزارک](/how-to-guides/manage-instances/share-data-with-an-instance) را ببینید.
 
 ---
 
-The full `multipass help mount` output explains the available options:
+خروجی کامل دستور `multipass help mount` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass mount [options] <source> <target> [<target> ...]

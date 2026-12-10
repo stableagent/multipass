@@ -1,23 +1,23 @@
 (reference-command-line-interface-alias)=
-# alias
+# نام مستعار (alias)
 
-> See also: [How to use command aliases](/how-to-guides/manage-instances/use-instance-command-aliases).
+> همچنین ببینید: [نحوه استفاده از نام‌های مستعار دستورات](/how-to-guides/manage-instances/use-instance-command-aliases).
 
-The `alias` command makes Multipass create a persistent alias to run commands on a given instance. Its syntax is the following:
+دستور `alias` به مالتی‌پاس (Multipass) امکان می‌دهد تا یک نام مستعار دائمی برای اجرای دستورات روی یک نمونه (instance) مشخص ایجاد کند. سینتکس آن به شرح زیر است:
 
 ```{code-block} text
 multipass alias instance:command [name]
 ```
 
-If `name` is omitted, the alias name defaults to `command`.
+اگر `name` (نام) مشخص نشود، به طور پیش‌فرض همان `command` (دستور) در نظر گرفته خواهد شد.
 
-After running this command, a new alias is defined as running the `command` on the given instance.
+پس از اجرای این دستور، یک نام مستعار جدید برای اجرای `command` روی نمونه‌ی مورد نظر تعریف می‌شود.
 
-By default, if the host folder where the alias is being executed is mounted on the instance, the instance's working directory is changed to the mounted directory. This behaviour can be avoided by defining the alias with the option `--no-map-working-directory`.
+به طور پیش‌فرض، اگر پوشه‌ی میزبان (host) که نام مستعار در آن اجرا می‌شود روی نمونه متصل (mount) شده باشد، دایرکتوری کاری نمونه به دایرکتوری متصل‌شده تغییر می‌کند. با تعریف نام مستعار با گزینه `--no-map-working-directory` می‌توان از این رفتار جلوگیری کرد.
 
 ---
 
-The full `multipass help alias` output explains the available options:
+خروجی کامل دستور `multipass help alias` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass alias [options] <definition> [<name>]

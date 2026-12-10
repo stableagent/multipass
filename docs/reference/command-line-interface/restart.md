@@ -1,15 +1,15 @@
 (reference-command-line-interface-restart)=
 # restart
 
-The `multipass restart` command without any argument will restart the {ref}`primary-instance` (and fail, if it doesn't exist). You can also pass one or more instance names or the `--all` option to restart more instances at the same time.
+دستور `multipass restart` بدون هیچ آرگومانی، {ref}`primary-instance` را ری‌استارت می‌کند (و در صورت وجود نداشتن، با خطا مواجه می‌شود). همچنین می‌توانید یک یا چند نام نمونه یا گزینه `--all` را ارسال کنید تا چندین نمونه به‌طور هم‌زمان ری‌استارت شوند.
 
-Use the `--running-only` option to limit the restart operation to the running subset of the input instances.
+از گزینه `--running-only` برای محدود کردن عملیات ری‌استارت به زیرمجموعه در حال اجرای نمونه‌های ورودی استفاده کنید.
 
 ```{note}
-Only instances in `Running`, `Stopped` or `Suspended` status can be restarted. `Stopped` instances are simply started, while `Suspended` instances are resumed first and then are restarted as `Running` instances.
+فقط نمونه‌هایی با وضعیت `Running` (در حال اجرا)، `Stopped` (متوقف‌شده) یا `Suspended` (معلق) قابل ری‌استارت هستند. نمونه‌های `Stopped` صرفاً روشن می‌شوند، در حالی که نمونه‌های `Suspended` ابتدا از حالت تعلیق خارج شده و سپس به عنوان نمونه‌های `Running` ری‌استارت می‌شوند.
 ```
 
-For example:
+برای مثال:
 
 ```{code-block} text
 multipass restart desirable-earwig
@@ -17,7 +17,7 @@ multipass restart desirable-earwig
 
 ---
 
-The full `multipass help restart` output explains the available options:
+خروجی کامل دستور `multipass help restart` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass restart [options] [<name> ...]

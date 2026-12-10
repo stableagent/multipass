@@ -1,21 +1,21 @@
 (reference-command-line-interface-get)=
 # get
 
-> See also: [`set`](/reference/command-line-interface/set), [Settings](/reference/settings/index)
+> همچنین ببینید: [`set`](/reference/command-line-interface-set)، [تنظیمات](/reference/settings/index)
 
-The `get` command retrieves the value of a single setting specified by a key argument. This key takes the form of a dot-separated path in a hierarchical settings tree; for example:
+دستور `get` مقدار یک تنظیم منفرد را که با یک آرگومان کلید مشخص شده است، بازیابی می‌کند. این کلید به شکل یک مسیر نقطه‌گذاری‌شده در یک درخت تنظیمات سلسله‌مراتبی است؛ برای مثال:
 
 ```{code-block} text
 multipass get client.gui.autostart
 ```
 
-You can use the `--keys` option to get a list of all available settings keys:
+می‌توانید از گزینه `--keys` برای دریافت فهرستی از تمام کلیدهای تنظیمات موجود استفاده کنید:
 
 ```{code-block} text
 multipass get --keys
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 client.primary-name
@@ -26,13 +26,13 @@ local.passphrase
 local.privileged-mounts
 ```
 
-To set the value of a particular setting, see [`set`](/reference/command-line-interface/set).
+برای تنظیم مقدار یک تنظیم خاص، به [`set`](/reference/command-line-interface-set) مراجعه کنید.
 
-You can read more about the available settings in the [Settings](/reference/settings/index) reference page.
+می‌توانید اطلاعات بیشتر درباره تنظیمات موجود را در صفحه مرجع [تنظیمات](/reference/settings/index) مطالعه کنید.
 
 ---
 
-The full `multipass help get` output explains the available options:
+خروجی کامل دستور `multipass help get` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass get [options] [<arg>]

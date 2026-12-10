@@ -2,10 +2,10 @@
 # snapshots
 
 ```{caution}
-Snapshots are not supported on the Apple Virtualization framework driver, so this command finds no snapshots on that driver. See {ref}`driver-feature-disparities`.
+اسنپ‌شات‌ها روی درایور چارچوب مجازی‌سازی اپل (Apple Virtualization framework) پشتیبانی نمی‌شوند، بنابراین این دستور هیچ اسنپ‌شاتی را روی آن درایور پیدا نمی‌کند. {ref}`driver-feature-disparities` را ببینید.
 ```
 
-The `multipass snapshots` command lists the available snapshots. Here's a sample output:
+دستور `multipass snapshots` اسنپ‌شات‌های موجود را فهرست می‌کند. در اینجا یک نمونه خروجی آورده شده است:
 
 ```{terminal}
 :prompt: ">"
@@ -17,9 +17,9 @@ calm-squirrel   snapshot1   --          --
 calm-squirrel   snapshot3   snapshot1   Before restoring snapshot2
 ```
 
-The `multipass snapshots` command will truncate long snapshot comments, as well as those containing newlines. You can use [`info`](reference-command-line-interface-info) to view them in full.
+دستور `multipass snapshots` توضیحات طولانی اسنپ‌شات و همچنین آنهایی را که حاوی نویسه‌های خط جدید (newlines) هستند، کوتاه می‌کند. می‌توانید از [`info`](reference-command-line-interface-info) برای مشاهده کامل آن‌ها استفاده کنید.
 
-You can also use the `--format` option to get machine-readable output (CSV, JSON, or YAML). For example, `multipass snapshots --format yaml`:
+همچنین می‌توانید از گزینه `--format` برای دریافت خروجی قابل‌خواندن توسط ماشین (CSV، JSON یا YAML) استفاده کنید. برای مثال، `multipass snapshots --format yaml`:
 
 ```{terminal}
 :prompt: ">"
@@ -36,7 +36,7 @@ calm-squirrel:
 ```
 
 ---
-The full `multipass help snapshots` output explains the available options:
+خروجی کامل `multipass help snapshots` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass snapshots [options]
@@ -52,5 +52,5 @@ Options:
 ```
 
 ```{seealso}
-{ref}`Snapshot <explanation-snapshot>`, [`snapshot`](reference-command-line-interface-snapshot), [`restore`](reference-command-line-interface-restore), [`info`](reference-command-line-interface-info), [`delete`](reference-command-line-interface-delete)
+{ref}`اسنپ‌شات <explanation-snapshot>`, [`snapshot`](reference-command-line-interface-snapshot), [`restore`](reference-command-line-interface-restore), [`info`](reference-command-line-interface-info), [`delete`](reference-command-line-interface-delete)
 ```

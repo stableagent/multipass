@@ -1,65 +1,59 @@
 (reference-command-line-interface-transfer)=
-# transfer
+# انتقال (transfer)
 
-The `multipass transfer` command copies files between host and instance, without the need of mounting a folder on the instance.
+دستور `multipass transfer` فایل‌ها را بین میزبان (host) و نمونه (instance) کپی می‌کند، بدون اینکه نیازی به اتصال (mount) یک پوشه روی نمونه باشد.
 
-For example, to copy a local file `local_file.txt` to the default home folder of the instance `good-prawn`, use the command:
+برای مثال، برای کپی کردن یک فایل محلی `local_file.txt` به پوشه خانه (home) پیش‌فرض نمونه `good-prawn`، از دستور زیر استفاده کنید:
 
 ```{code-block} text
 multipass transfer local_file.txt good-prawn:.
 ```
 
-Conversely, to copy a file `instance_file.txt` from the default home folder of the `ample-pigeon` instance to the current working folder, use the command:
+برعکس، برای کپی کردن یک فایل `instance_file.txt` از پوشه خانه پیش‌فرض نمونه `ample-pigeon` به پوشه کاری فعلی، از دستور زیر استفاده کنید:
 
 ```{code-block} text
 multipass transfer ample-pigeon:remote_file.txt .
 ```
 
-The source file can be the host standard input, in which case the stream will be written on the destination file on the instance. In the same way, the destination can be the standard output of the host and the source a file on the instance. In both cases, the standard input and output are specified with `-`.
+فایل مبدأ می‌تواند ورودی استاندارد (stdin) میزبان باشد؛ در این صورت جریان داده روی فایل مقصد در نمونه نوشته خواهد شد. به همین ترتیب، مقصد می‌تواند خروجی استاندارد میزبان و مبدأ فایلی روی نمونه باشد. در هر دو حالت، ورودی و خروجی استاندارد با `-` مشخص می‌شوند.
 
-If the target path does not exist, you can use the `--parents` option, that will create any missing parent directories. For example, if you run the command:
+اگر مسیر مقصد وجود نداشته باشد، می‌توانید از گزینه `--parents` استفاده کنید که هر پوشه والد مفقودی را ایجاد خواهد کرد. برای مثال، اگر دستور زیر را اجرا کنید:
 
 ```{code-block} text
 multipass transfer local_file.txt ample-pigeon:non/existent/path/remote_file.txt
 ```
 
-and the system informs you that:
+و سیستم به شما اطلاع دهد که:
 
 ```{code-block} text
 [2022-10-11T13:07:25.789] [error] [sftp] remote target does not exist
 ```
 
-you can use the `--parents` option to create the missing parent folders:
+می‌توانید از گزینه `--parents` برای ایجاد پوشه‌های والد مفقود استفاده کنید:
 
 ```{code-block} text
 multipass transfer --parents local_file.txt ample-pigeon:non/existent/path/remote_file.txt
 ```
 
-You can also copy an entire directory tree using the `--recursive` option:
+همچنین می‌توانید با استفاده از گزینه `--recursive` یک درخت پوشه کامل را کپی کنید:
 
 ```{code-block} text
 multipass transfer --recursive ample-pigeon:dir .
 ```
 
-```{caution}Symbolic links are not followed during recursive transfer.```
+```{caution}پیوندهای نمادین (symbolic links) در طول انتقال بازگشتی دنبال نمی‌شوند.```
 
-When copying from an instance to the host, source paths can contain `*`, `?`, and character-range
-wildcards. Quote the source so that your host shell passes the pattern to Multipass unchanged:
+هنگام کپی کردن از یک نمونه به میزبان، مسیرهای مبدأ می‌توانند حاوی کاراکترهای عام (wildcard) مانند `*`، `?` و بازه‌های کاراکتری باشند. مبدأ را داخل نقل‌قول قرار دهید تا شل میزبان الگو را بدون تغییر به مولتی‌پاس منتقل کند:
 
 ```{code-block} text
 multipass transfer 'ample-pigeon:logs/*.txt' .
 ```
 
-Wildcard patterns do not match hidden entries unless the pattern component starts with `.` (for
-example, `logs/.*.txt`), and a pattern ending in `/` matches directories only. When copying to a
-host directory, multiple matches require a directory destination; writing to `-` requires exactly
-one match. Wildcards in local source paths are expanded by the host shell as usual. A path that
-exists literally is transferred as-is, even if it contains wildcard characters; to match a literal
-`[` in a pattern, put it in a character class, as in `logs/a_[[]*].txt`.
+الگوهای کاراکتر عام با 항목‌های پنهان مطابقت ندارند، مگر اینکه بخش الگو با `.` شروع شود (برای مثال `logs/.*.txt`)، و الگویی که به `/` ختم می‌شود فقط با پوشه‌ها مطابقت دارد. هنگام کپی کردن در یک پوشه میزبان، چندین تطابق نیازمند یک مقصد پوشه‌ای است؛ نوشتن در `-` دقیقاً نیازمند یک تطابق است. کاراکترهای عام در مسیرهای مبدأ محلی طبق معمول توسط شل میزبان گسترش می‌یابند. مسیری که به صورت تحت‌اللفظی وجود دارد، همان‌طور که هست منتقل می‌شود، حتی اگر حاوی کاراکترهای عام باشد؛ برای تطبیق یک `[` تحت‌اللفظی در یک الگو، آن را در یک کلاس کاراکتری قرار دهید، مانند `logs/a_[[]*].txt`.
 
 ---
 
-The full `multipass help transfer` output explains the available options:
+خروجی کامل دستور `multipass help transfer` گزینه‌های موجود را شرح می‌دهد:
 ```{code-block} text
 Usage: multipass transfer [options] <source> [<source> ...] <destination>
 Copy files and directories between the host and instances.

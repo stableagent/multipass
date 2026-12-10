@@ -1,7 +1,7 @@
 (reference-command-line-interface-images)=
-# images
+# تصاویر (images)
 
-The `multipass images` command lists the images Multipass can use to run instances with [`launch`](/reference/command-line-interface/launch) on your system and associated version information. For example:
+دستور `multipass images` فهرست تصاویری را که مولتی‌پس می‌تواند برای اجرای نمونه‌ها با استفاده از [`launch`](/reference/command-line-interface/launch) در سیستم شما استفاده کند، به همراه اطلاعات نسخه مرتبط نمایش می‌دهد. برای مثال:
 
 ```{code-block} text
 Image             Aliases                     Version          Description
@@ -12,8 +12,8 @@ debian            trixie                      20261001         Debian 13
 fedora                                        20260422         Fedora 44
 ```
 
-If no arguments are provided, `multipass images` only lists images from the default remotes.
-The `--all` option includes images from all available remotes.
+اگر هیچ آرگومان ارائه نشود، `multipass images` فقط تصاویر را از ریموت‌های پیش‌فرض فهرست می‌کند.
+گزینه `--all` شامل تصاویر از تمام ریموت‌های موجود می‌شود.
 
 ```{code-block} text
 Remote              Image             Aliases                     Version          Description
@@ -29,33 +29,33 @@ snapcraft           26.04             resolute,lts,core26         20260802      
 snapcraft           26.10             stonking,devel              20261006         Ubuntu 26.10
 ```
 
-Launch aliases, version information and a brief description are shown next to each name in the command output.
+نام‌های مستعار راه‌اندازی (Launch aliases)، اطلاعات نسخه و یک توضیح مختصر در کنار هر نام در خروجی دستور نمایش داده می‌شوند.
 
-Launching an image using its name or its alias gives the same result. For example, `multipass launch 23.10` and `multipass launch mantic` will launch the same image.
+راه‌اندازی یک تصویر با استفاده از نام یا نام مستعار آن نتیجه یکسانی می‌دهد. برای مثال، `multipass launch 23.10` و `multipass launch mantic` همان تصویر را راه‌اندازی خواهند کرد.
 
-The aliases `lts` and `devel` are dynamic, that is, they change the image they alias from time to time, depending on the Ubuntu release.
+نام‌های مستعار `lts` و `devel` پویا هستند؛ یعنی بسته به نسخه اوبونتو، تصویری را که به آن اشاره می‌کنند هر از گاهی تغییر می‌دهند.
 
-The available aliases are:
-- `default` - the default image on that remote
-- `lts` - the latest Long Term Support image
-- `devel` - the latest [development series](https://launchpad.net/ubuntu/devel) image (only on `daily:`)
-- `<codename>` - the code name of a [Ubuntu series](https://launchpad.net/ubuntu/+series)
-- `<c>` - the first letter of the code name
-- `<XX.YY>` - the version number of a series
+نام‌های مستعار موجود عبارتند از:
+- `default` - تصویر پیش‌فرض روی آن ریموت
+- `lts` - جدیدترین تصویر پشتیبانی بلندمدت (Long Term Support)
+- `devel` - جدیدترین تصویر [سریال توسعه](https://launchpad.net/ubuntu/devel) (فقط روی `daily:`)
+- `<codename>` - نام رمز یک [سریال اوبونتو](https://launchpad.net/ubuntu/+series)
+- `<c>` - حرف اول نام رمز
+- `<XX.YY>` - شماره نسخه یک سریال
 
-The list of available images is updated periodically. The option `--force-update` forces an immediate update of the list from the servers, before showing the output.
+فهرست تصاویر موجود به‌طور دوره‌ای به‌روزرسانی می‌شود. گزینه `--force-update` قبل از نمایش خروجی، به‌روزرسانی فوری فهرست را از سرورها اجبار می‌کند.
 
-The option `--show-unsupported` includes old Ubuntu images, which were available at some point but are not supported anymore. This means that some features of Multipass might not work on these images and no user support is given. However, they are still available for testing.
+گزینه `--show-unsupported` شامل تصاویر قدیمی اوبونتو می‌شود که در مقطعی در دسترس بودند اما دیگر پشتیبانی نمی‌شوند. این یعنی برخی از ویژگی‌های مولتی‌پس ممکن است روی این تصاویر کار نکنند و هیچ پشتیبانی کاربری ارائه نمی‌شود. با این حال، آن‌ها همچنان برای آزمایش در دسترس هستند.
 
-The command also supports searching through available images by providing a filter.
-This filter can be:
-- the name or an alias of the image,
-- its major version number,
-- a prefix of either its name or one of its aliases.
+این دستور همچنین با ارائه یک فیلتر، از جستجو در میان تصاویر موجود پشتیبانی می‌کند.
+این فیلتر می‌تواند موارد زیر باشد:
+- نام یا نام مستعار تصویر،
+- شماره نسخه اصلی (major version) آن،
+- پیشوندی از نام آن یا یکی از نام‌های مستعار آن.
 
-The matching is performed case-insensitively.
+تطابق به صورت حساس به بزرگ و کوچک بودن حروف (case-insensitively) انجام نمی‌شود.
 
-For example:
+برای مثال:
 
 ```{code-block} text
 $ multipass images res
@@ -74,8 +74,8 @@ Image             Aliases                     Version          Description
 22.10             kinetic                     20230716         Ubuntu 22.10
 ```
 
-To search images within a specific remote, `<remote>:` can be passed as parameter.
-For instance, `multipass images daily:` returns:
+برای جستجوی تصاویر در یک ریموت خاص، می‌توان `<remote>:` را به عنوان پارامتر ارسال کرد.
+برای نمونه، `multipass images daily:` این خروجی را برمی‌گرداند:
 
 ```{code-block} text
 Image             Aliases                     Version          Description
@@ -85,7 +85,7 @@ Image             Aliases                     Version          Description
 26.10             stonking,devel              20261006         Ubuntu 26.10
 ```
 
-If the user forgets to put the mandatory colon after the remote name, a hint advises them to retry their prompt with the missing colon.
+اگر کاربر فراموش کند دو نقطه (colon) اجباری را پس از نام ریموت قرار دهد، یک راهنمایی به او پیشنهاد می‌کند که دستور خود را با دو نقطه گمشده دوباره امتحان کند.
 
 ```{code-block} text
 $ multipass images core
@@ -93,7 +93,7 @@ No images found. To search a specific remote, use ‘multipass images core:’
 Run ‘multipass images --remotes’ to see all available remotes.
 ```
 
-To list all available remotes, use `multipass images --remotes`:
+برای فهرست کردن تمام ریموت‌های موجود، از `multipass images --remotes` استفاده کنید:
 
 ```{code-block} text
 Remote
@@ -103,15 +103,15 @@ release
 snapcraft
 ```
 
-Like [`list`](/reference/command-line-interface/list), `images` supports the `--format` option to get machine-readable output (`json`, `csv` or `yaml`).
+مشابه [`list`](/reference/command-line-interface/list)، دستور `images` از گزینه `--format` برای دریافت خروجی قابل خواندن توسط ماشین (`json`، `csv` یا `yaml`) پشتیبانی می‌کند.
 
 ```{note}
-The `json`, `csv` and `yaml` formats cover regular output only. Errors and log messages are printed to the standard error stream as plain text, with failures signaled by a non-zero exit status.
+فرمت‌های `json`، `csv` و `yaml` فقط خروجی معمولی را پوشش می‌دهند. خطاها و پیام‌های ثبت وقایع (log messages) به عنوان متن ساده به جریان خطای استاندارد چاپ می‌شوند و شکست‌ها با یک وضعیت خروجی غیرصفر اعلام می‌شوند.
 ```
 
 ---
 
-The full `multipass help images` output explains the available options:
+خروجی کامل `multipass help images` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass images [options] [<remote>:][<filter>]

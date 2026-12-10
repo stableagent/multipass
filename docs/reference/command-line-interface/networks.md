@@ -1,9 +1,9 @@
 (reference-command-line-interface-networks)=
-# networks
+# شبکه‌ها (networks)
 
-The `multipass networks` command lists network interfaces that multipass can connect instances to. The result depends both on the platform and the driver in use.
+دستور `multipass networks` رابط‌های شبکه‌ای را که مولتی‌پاس (Multipass) می‌تواند نمونه‌ها را به آن‌ها متصل کند، فهرست می‌کند. نتیجه هم به پلتفرم و هم به درایور در حال استفاده بستگی دارد.
 
-For example, on Windows with Hyper-V the `multipass networks` command returns:
+برای مثال، در سیستم‌عامل ویندوز با Hyper-V، دستور `multipass networks` خروجی زیر را برمی‌گرداند:
 
 ```{terminal}
 :prompt: ">"
@@ -17,17 +17,17 @@ InternalSwitch  switch  Virtual Switch with internal networking
 PrivSwitch      switch  Private virtual switch
 ```
 
-Like [`list`](reference-command-line-interface-list), `networks` supports the `--format` option.
+مشابه دستور [`list`](reference-command-line-interface-list)، دستور `networks` نیز از گزینه `--format` پشتیبانی می‌کند.
 
 ```{note}
-The `json`, `csv` and `yaml` formats cover regular output only. Errors and log messages are printed to the standard error stream as plain text, with failures signaled by a non-zero exit status.
+فرمت‌های `json`، `csv` و `yaml` فقط خروجی معمولی را پوشش می‌دهند. خطاها و پیام‌های لاگ به صورت متن ساده در جریان خطای استاندارد (standard error) چاپ می‌شوند و شکست‌ها با یک وضعیت خروجی غیرصفر اعلام می‌گردند.
 ```
 
-See [`launch`](reference-command-line-interface-launch) and {ref}`create-an-instance-with-multiple-network-interfaces` for instructions on how to use these.
+برای دستورالعمل‌های نحوه استفاده از آن‌ها، به [`launch`](reference-command-line-interface-launch) و {ref}`create-an-instance-with-multiple-network-interfaces` مراجعه کنید.
 
 ---
 
-The `multipass help networks` command explains the available options:
+دستور `multipass help networks` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass networks [options]
@@ -49,5 +49,5 @@ Options:
 ```
 
 ```{seealso}
-{ref}`How to set up the driver <how-to-guides-customise-multipass-set-up-the-driver>`, {ref}`Driver (backend) <explanation-driver>`
+{ref}`نحوه راه‌اندازی درایور <how-to-guides-customise-multipass-set-up-the-driver>`، {ref}`درایور (بک‌اند) <explanation-driver>`
 ```

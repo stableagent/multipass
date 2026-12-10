@@ -1,15 +1,15 @@
 (reference-command-line-interface-index)=
-# Command-line interface
+# رابط خط فرمان (CLI)
 
-> See also: [Instance](/explanation/instance), [Service](/explanation/service)
+> همچنین ببینید: [نمونه](/explanation/instance)، [سرویس](/explanation/service)
 
-The **`multipass`** CLI (command line interface) client is used to communicate with the Multipass service to create, manage, and interact with Multipass instances using various sub-commands.
+کلاینت رابط خط فرمان (CLI) **`multipass`** برای ارتباط با سرویس Multipass به منظور ایجاد، مدیریت و تعامل با نمونه‌های Multipass با استفاده از زیردستورات مختلف به کار می‌رود.
 
-The commands below follow the life of an instance, from launching it to working inside it and removing it, followed by the commands that configure Multipass itself. You can use `multipass help <command>` to display more information on the purpose and available options of each command.
+دستورات زیر چرخه عمر یک نمونه را دنبال می‌کنند؛ از راه‌اندازی آن گرفته تا کار کردن در داخل آن و حذف‌اش، و در ادامه دستوراتی که خودِ Multipass را پیکربندی می‌کنند. می‌توانید از `multipass help <command>` برای نمایش اطلاعات بیشتر درباره هدف و گزینه‌های موجود هر دستور استفاده کنید.
 
-## Instance creation and removal
+## ایجاد و حذف نمونه
 
-Every instance you work with starts with a launch or a clone. Deleting an instance removes it permanently, so it cannot be recovered.
+هر نمونه‌ای که با آن کار می‌کنید با یک راه‌اندازی (launch) یا شبیه‌سازی (clone) شروع می‌شود. حذف یک نمونه آن را به‌طور دائم پاک می‌کند، بنابراین قابل بازیابی نیست.
 
 - [`launch`](reference-command-line-interface-launch)
 - [`clone`](reference-command-line-interface-clone)
@@ -17,16 +17,16 @@ Every instance you work with starts with a launch or a clone. Deleting an instan
 - [`recover`](reference-command-line-interface-recover)
 - [`purge`](reference-command-line-interface-purge)
 
-## Command-line access
+## دسترسی از طریق خط فرمان
 
-You can work inside an instance interactively or run one command at a time from a script. See [Multipass exec and shells](explanation-multipass-exec-and-shells) for how your host shell affects the commands you pass.
+شما می‌توانید به‌صورت تعاملی در داخل یک نمونه کار کنید یا هر بار یک دستور را از یک اسکریپت اجرا کنید. برای اطلاع از اینکه پوسته (shell) میزبان شما چگونه بر دستوراتی که ارسال می‌کنید تأثیر می‌گذارد، به [exec و پوسته‌های Multipass](explanation-multipass-exec-and-shells) مراجعه کنید.
 
 - [`shell`](reference-command-line-interface-shell)
 - [`exec`](reference-command-line-interface-exec)
 
-## Discovery and inspection
+## کشف و بازرسی
 
-These commands report information without changing anything. Use them to choose an image before you launch, or to check an instance's IP address, disk usage, and memory usage.
+این دستورات بدون تغییر دادن هیچ‌چیز، اطلاعاتی را گزارش می‌دهند. از آن‌ها برای انتخاب یک ایمیج پیش از راه‌اندازی، یا برای بررسی آدرس IP، میزان مصرف دیسک و مصرف حافظه یک نمونه استفاده کنید.
 
 - [`images`](reference-command-line-interface-images)
 - [`list`](reference-command-line-interface-list)
@@ -34,57 +34,57 @@ These commands report information without changing anything. Use them to choose 
 - [`networks`](reference-command-line-interface-networks)
 - [`snapshots`](reference-command-line-interface-snapshots)
 
-## Instance state
+## وضعیت نمونه
 
-A stopped instance does not consume resources, while a suspended instance keeps its state and memory so it can resume where it left off. See [Instance states](reference-instance-states) for the full list of states.
+یک نمونه متوقف‌شده منابعی مصرف نمی‌کند، در حالی که یک نمونه معلق‌شده (suspended) وضعیت و حافظه خود را حفظ می‌کند تا بتواند از همان جایی که متوقف شده است از سر گرفته شود. برای مشاهده فهرست کامل وضعیت‌ها، به [وضعیت‌های نمونه](reference-instance-states) مراجعه کنید.
 
 - [`start`](reference-command-line-interface-start)
 - [`stop`](reference-command-line-interface-stop)
 - [`suspend`](reference-command-line-interface-suspend)
 - [`restart`](reference-command-line-interface-restart)
 
-## Snapshots
+## نماهای لحظه‌ای (Snapshots)
 
-A snapshot records an instance at a point in time, so you can experiment and roll back if something goes wrong. The instance must be stopped to take or restore a snapshot. See [Snapshot](explanation-snapshot) for what a snapshot records.
+یک نمای لحظه‌ای، وضعیت یک نمونه را در یک نقطه زمانی ثبت می‌کند تا بتوانید آزمایش کنید و در صورت بروز مشکل به عقب بازگردید. برای گرفتن یا بازیابی یک نمای لحظه‌ای، نمونه باید متوقف شده باشد. برای اطلاع از آنچه که یک نمای لحظه‌ای ثبت می‌کند، به [نمای لحظه‌ای](explanation-snapshot) مراجعه کنید.
 
 - [`snapshot`](reference-command-line-interface-snapshot)
 - [`restore`](reference-command-line-interface-restore)
 
-## File sharing
+## اشتراک‌گذاری فایل
 
-A mount shares a host folder with an instance, while a transfer copies files between the host and an instance without mounting anything. See [Mount](explanation-mount) for the different types of mount.
+یک اتصال (mount)، یک پوشه میزبان را با یک نمونه به اشتراک می‌گذارد، در حالی که یک انتقال (transfer)، فایل‌ها را بین میزبان و یک نمونه بدون اتصال هیچ پوشه‌ای کپی می‌کند. برای آشنایی با انواع مختلف اتصال، به [اتصال](explanation-mount) مراجعه کنید.
 
 - [`mount`](reference-command-line-interface-mount)
 - [`unmount`](reference-command-line-interface-unmount)
 - [`transfer`](reference-command-line-interface-transfer)
 
-## Aliases
+## نام‌های مستعار (Aliases)
 
-An alias lets you run a command inside an instance as if it were a command on your host. Aliases are grouped into contexts, so you can keep separate sets and switch between them. See [Alias](explanation-alias) for more.
+یک نام مستعار به شما امکان می‌دهد دستوری را در داخل یک نمونه اجرا کنید، گویی که آن دستور روی میزبان شما قرار دارد. نام‌های مستعار در قالب کانتکست‌ها (contexts) گروه‌بندی می‌شوند، بنابراین می‌توانید مجموعه‌های جداگانه‌ای نگه دارید و بین آن‌ها جابه‌جا شوید. برای اطلاعات بیشتر به [نام مستعار](explanation-alias) مراجعه کنید.
 
 - [`alias`](reference-command-line-interface-alias)
 - [`aliases`](reference-command-line-interface-aliases)
 - [`unalias`](reference-command-line-interface-unalias)
 - [`prefer`](reference-command-line-interface-prefer)
 
-## Availability zones
+## مناطق دسترسی (Availability zones)
 
-Availability zones group your instances the way a public cloud does, so you can simulate the loss of part of your infrastructure without affecting instances in other zones. See [Availability zone](explanation-availability-zone) for how instances are assigned to zones.
+مناطق دسترسی، نمونه‌های شما را دقیقاً مانند یک ابر عمومی (public cloud) گروه‌بندی می‌کنند، به‌طوری که می‌توانید قطعی بخشی از زیرساخت خود را بدون تأثیرگذاری روی نمونه‌های موجود در مناطق دیگر شبیه‌سازی کنید. برای اطلاع از نحوه تخصیص نمونه‌ها به مناطق، به [منطقه دسترسی](explanation-availability-zone) مراجعه کنید.
 
 - [`zones`](reference-command-line-interface-zones)
 - [`enable-zones`](reference-command-line-interface-enable-zones)
 - [`disable-zones`](reference-command-line-interface-disable-zones)
 
-## Configuration
+## پیکربندی
 
-Settings control how Multipass behaves, from the driver it uses to the resources assigned to each instance. See [Settings](reference-settings-index) for the full list of keys.
+تنظیمات، نحوه عملکرد Multipass را کنترل می‌کنند؛ از درایوری که استفاده می‌کند گرفته تا منابع اختصاص‌یافته به هر نمونه. برای مشاهده فهرست کامل کلیدها، به [تنظیمات](reference-settings-index) مراجعه کنید.
 
 - [`get`](reference-command-line-interface-get)
 - [`set`](reference-command-line-interface-set)
 
-## Service and client
+## سرویس و کلاینت
 
-These commands work with the Multipass service and client as a whole, rather than with a specific instance. Use them to give a user access to the service, to wait for the service to be ready in a script, or to get help and version details.
+این دستورات به جای کار با یک نمونه خاص، با سرویس و کلاینت Multipass به صورت یکجا کار می‌کنند. از آن‌ها برای اعطای دسترسی یک کاربر به سرویس، انتظار برای آماده شدن سرویس در یک اسکریپت، یا دریافت راهنما و جزئیات نسخه استفاده کنید.
 
 - [`authenticate`](reference-command-line-interface-authenticate)
 - [`wait-ready`](reference-command-line-interface-wait-ready)

@@ -2,12 +2,12 @@
 # purge
 
 ```{caution}
-The `purge` command is deprecated and will be removed in an upcoming release. Use `multipass delete <instance>` instead.
+دستور `purge` منسوخ شده است و در نسخه آینده حذف خواهد شد. به جای آن از `multipass delete <instance>` استفاده کنید.
 ```
 
-The `multipass purge` command will permanently remove all instances that are in the `Deleted` state. This will destroy all the traces of the instance, and cannot be undone.
+دستور `multipass purge` تمام نمونه‌هایی را که در وضعیت `Deleted` (حذف‌شده) قرار دارند، به‌طور دائم پاک می‌کند. این کار تمام آثار نمونه را نابود می‌کند و غیرقابل بازگشت است.
 
-For example:
+برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -21,7 +21,7 @@ Use `multipass delete <instance>` to permanently delete an instance.
 
 ---
 
-The full `multipass help purge` output explains the available options:
+خروجی کامل دستور `multipass help purge` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass purge [options]
@@ -35,5 +35,5 @@ Options:
 ```
 
 ```{seealso}
-{ref}`How to remove an instance <how-to-guides-manage-instances-remove-an-instance>`, [`delete`](/reference/command-line-interface/delete), [`recover`](/reference/command-line-interface/recover)
+{ref}`نحوه حذف یک نمونه <how-to-guides-manage-instances-remove-an-instance>`, [`delete`](/reference/command-line-interface/delete), [`recover`](/reference/command-line-interface/recover)
 ```

@@ -1,9 +1,9 @@
 (reference-command-line-interface-shell)=
-# shell
+# پوسته (shell)
 
-The `multipass shell` command will open a shell prompt on an instance. Without any arguments, it will open the shell prompt of the {ref}`primary-instance` (and also create it, if it doesn't exist). You can also pass the name of an existing instance. If the instance is not running, it will be started automatically.
+دستور `multipass shell` یک خط فرمان پوسته (shell prompt) روی یک نمونه باز می‌کند. بدون هیچ آرگومانی، خط فرمان پوسته {ref}`نمونه اصلی <primary-instance>` را باز می‌کند (و در صورت عدم وجود، آن را ایجاد هم می‌کند). شما همچنین می‌توانید نام یک نمونه موجود را ارسال کنید. اگر نمونه در حال اجرا نباشد، به‌طور خودکار روشن خواهد شد.
 
-If you run `multipass shell` you'll find yourself in the *primary* instance:
+اگر `multipass shell` را اجرا کنید، خود را در نمونه *اصلی* خواهید یافت:
 
 ```{terminal}
 :prompt: ">"
@@ -31,15 +31,15 @@ Enable ESM Apps to receive additional future security updates.
 See https://ubuntu.com/esm or run: sudo pro status
 ```
 
-To open a shell in an existing instance, run the command:
+برای باز کردن یک پوسته در یک نمونه موجود، دستور زیر را اجرا کنید:
 
 ```{code-block} text
-multipass shell <instance name>
+multipass shell <نام نمونه>
 ```
 
 ---
 
-The full `multipass help shell` output explains the available options:
+خروجی کامل `multipass help shell` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass shell [options] [<name>]
@@ -63,5 +63,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to use an instance <how-to-guides-manage-instances-use-an-instance>`, {ref}`Multipass exec and shells <explanation-multipass-exec-and-shells>`, [`exec`](reference-command-line-interface-exec)
+{ref}`نحوه استفاده از یک نمونه <how-to-guides-manage-instances-use-an-instance>`, {ref}`دستورات exec و پوسته‌های ماتی‌پاس <explanation-multipass-exec-and-shells>`, [`exec`](reference-command-line-interface-exec)
 ```

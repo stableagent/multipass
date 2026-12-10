@@ -1,13 +1,13 @@
 (reference-command-line-interface-restore)=
-# restore
+# بازیابی (restore)
 
 ```{caution}
-Snapshots are not supported on the Apple Virtualization framework driver, so this command finds no snapshots on that driver. See {ref}`driver-feature-disparities`.
+اسنپ‌شات‌ها روی درایور چارچوب مجازی‌سازی اپل (Apple Virtualization framework) پشتیبانی نمی‌شوند، بنابراین این دستور هیچ اسنپ‌شاتی را روی آن درایور پیدا نمی‌کند. نگاه کنید به {ref}`driver-feature-disparities`.
 ```
 
-The `multipass restore` command restores an instance to the state that it was in when the given snapshot was taken.
+دستور `multipass restore` یک نمونه (instance) را به حالتی که در زمان گرفته شدن اسنپ‌شات مشخص‌شده داشته است، بازمی‌گرداند.
 
-For example, when you run the command:
+برای مثال، وقتی دستور زیر را اجرا می‌کنید:
 
 ```{terminal}
 :prompt: ">"
@@ -19,9 +19,9 @@ Snapshot taken: relative-lion.snapshot3
 Snapshot restored: relative-lion.snapshot2
 ```
 
-As shown in the example, with no further options, the command will offer to take another snapshot. This automatic snapshot saves the instance's current state before it is thrown away. It will be named following the [`snapshot`](reference-command-line-interface-snapshot) command's default naming convention, and it will have an automatic comment to indicate its purpose.
+همان‌طور که در مثال نشان داده شده است، بدون هیچ گزینه اضافی، دستور پیشنهاد می‌کند که یک اسنپ‌شات دیگر بگیرید. این اسنپ‌شات خودکار، وضعیت فعلی نمونه را قبل از دور انداختن آن ذخیره می‌کند. نام‌گذاری آن مطابق با قرارداد نام‌گذاری پیش‌فرض دستور [`snapshot`](reference-command-line-interface-snapshot) خواهد بود و دارای یک توضیح خودکار برای نشان دادن هدف آن است.
 
-In our example, if you run:
+در مثال ما، اگر اجرا کنید:
 
 ```{terminal}
 :prompt: ">"
@@ -31,11 +31,11 @@ multipass info relative-lion.snapshot3 | grep Comment
 Comment:        Before restoring snapshot2
 ```
 
-You can use the `--destructive` (or `-d`) option to skip the question and discard the current state. If the command is run non-interactively (i.e. with either standard input or standard output being redirected), this flag is required, since there is no way to query the user for confirmation.
+می‌توانید از گزینه `--destructive` (یا `-d`) برای رد کردن سؤال و دور انداختن وضعیت فعلی استفاده کنید. اگر دستور به صورت غیرتعاملی اجرا شود (یعنی ورودی استاندارد یا خروجی استاندارد هدایت (redirect) شده باشد)، این پرچم الزامی است، زیرا هیچ راهی برای پرسیدن تایید از کاربر وجود ندارد.
 
 ---
 
-The full `multipass help restore` output explains the available options:
+خروجی کامل `multipass help restore` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass restore [options] <instance>.<snapshot>
@@ -55,5 +55,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`Snapshot <explanation-snapshot>`, [`snapshot`](reference-command-line-interface-snapshot), [`list`](reference-command-line-interface-list), [`info`](reference-command-line-interface-info), [`delete`](reference-command-line-interface-delete)
+{ref}`اسنپ‌شات <explanation-snapshot>`, [`snapshot`](reference-command-line-interface-snapshot), [`list`](reference-command-line-interface-list), [`info`](reference-command-line-interface-info), [`delete`](reference-command-line-interface-delete)
 ```

@@ -1,7 +1,7 @@
 (reference-command-line-interface-launch)=
-# launch
+# راه‌اندازی (launch)
 
-The `multipass launch` command without any argument will create and start a new instance based on the default image, using a random generated name; for example:
+دستور `multipass launch` بدون هیچ آرگومانی، یک نمونه جدید بر اساس تصویر پیش‌فرض و با استفاده از نامی که به طور تصادفی تولید شده است، ایجاد و راه‌اندازی می‌کند؛ برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -11,51 +11,51 @@ multipass launch
 Launched: relishing-lionfish in zone1
 ```
 
-You can then shell into an instance by its name:
+سپس می‌توانید با استفاده از نام نمونه، به آن از طریق پوسته (shell) متصل شوید:
 
 ```{code-block} text
 multipass shell relishing-lionfish
 ```
 
-## Image and resources
+## تصویر و منابع
 
-The only, optional, positional argument is the image to launch an instance from. See {ref}`images <reference-command-line-interface-images>` for how to find information on the available images.
+تنها آرگومان موقعیتی (optional positional argument) اختیاری، تصویری است که نمونه از روی آن راه‌اندازی می‌شود. برای اطلاع از نحوه یافتن اطلاعات درباره تصاویر موجود، به {ref}`تصاویر <reference-command-line-interface-images>` مراجعه کنید.
 
-It's also possible to provide a full URL to the image (use `file://` for an image available on the host running `multipassd`).
+همچنین امکان ارائه یک نشانی وب (URL) کامل به تصویر وجود دارد (برای تصویری که روی میزبانِ اجراکننده‌ی `multipassd` در دسترس است، از `file://` استفاده کنید).
 
-You can change the resources made available to the instance by passing the `--cpus`, `--disk` or `--memory` options, changing the allocated CPU cores, disk space or RAM, respectively.
+با ارسال گزینه‌های `--cpus`، `--disk` یا `--memory` می‌توانید به ترتیب با تغییر هسته‌های پردازنده (CPU) تخصیص‌یافته، فضای دیسک یا حافظه رم (RAM)، منابع در دسترسِ نمونه را تغییر دهید.
 
-If you want your instance to have a name of your choice, use the `--name` option. The instance name has to be unique and conform to a specific {ref}`instance name format <reference-instance-name-format>`.
+اگر می‌خواهید نمونه شما نام دلخواه خود را داشته باشد، از گزینه `--name` استفاده کنید. نام نمونه باید یکتا باشد و با {ref}`فرمت نام نمونه <reference-instance-name-format>` خاصی مطابقت داشته باشد.
 
-## Customisation and networking
+## سفارشی‌سازی و شبکه
 
-By passing a filename or an URL to `--cloud-init`, you can provide user data to [`cloud-init`](https://cloud-init.io/) to customise the instance on first boot. See [cloud-init documentation](https://cloudinit.readthedocs.io/en/latest/topics/examples.html) for examples.
+با ارسال یک نام فایل یا نشانی وب به `--cloud-init`، می‌توانید داده‌های کاربری را به [`cloud-init`](https://cloud-init.io/) ارائه دهید تا نمونه را در اولین بوت سفارشی‌سازی کنید. برای نمونه‌ها به [مستندات cloud-init](https://cloudinit.readthedocs.io/en/latest/topics/examples.html) مراجعه کنید.
 
-Use the `--network` option to {ref}`create-an-instance-with-multiple-network-interfaces`.
+برای {ref}`ایجاد یک نمونه با چندین رابط شبکه <create-an-instance-with-multiple-network-interfaces>` از گزینه `--network` استفاده کنید.
 
-Passing `--bridged` and `--network bridged` are shortcuts to `--network <name>`, where `<name>` is configured via `multipass set local.bridged-interface`.
+ارسال `--bridged` و `--network bridged` میانبرهایی برای `--network <name>` هستند که در آن `<name>` از طریق دستور `multipass set local.bridged-interface` پیکربندی می‌شود.
 
-By default, Multipass picks an {ref}`availability zone <explanation-availability-zone>` for the instance automatically, cycling through the available zones. Use the `--zone` option to launch the instance into a specific zone instead. See [`multipass zones`](reference-command-line-interface-zones) for a list of the zones known to Multipass and their availability.
+به طور پیش‌فرض، Multipass یک {ref}`منطقه دسترسی <explanation-availability-zone>` را به طور خودکار برای نمونه انتخاب می‌کند و در میان مناطق موجود می‌چرخد. برای راه‌اندازی نمونه در یک منطقه خاص، از گزینه `--zone` استفاده کنید. برای مشاهده فهرستی از مناطق شناخته‌شده برای Multipass و دسترسی آن‌ها، به [`multipass zones`](reference-command-line-interface-zones) مراجعه کنید.
 
-## Mounts
+## اتصالات (Mounts)
 
-You can also mount folders in the instance after it is launched using the  `--mount` option. It can be specified multiple times, with different mount paths. For the syntax and examples, see {ref}`How to share data with an instance <how-to-guides-manage-instances-share-data-with-an-instance>`.
+همچنین می‌توانید پس از راه‌اندازی نمونه، با استفاده از گزینه `--mount` پوشه‌ها را درون آن متصل کنید. این گزینه را می‌توان چندین بار با مسیرهای اتصال مختلف مشخص کرد. برای آشنایی با سینتکس و نمونه‌ها، به {ref}`نحوه اشتراک‌گذاری داده با یک نمونه <how-to-guides-manage-instances-share-data-with-an-instance>` مراجعه کنید.
 
-## Timeout
+## مهلت زمانی (Timeout)
 
-Use the `--timeout` option to change how long Multipass waits for the machine to boot and initialise.
+برای تغییر مدت زمانی که Multipass منتظر بوت شدن و مقداردهی اولیه دستگاه می‌ماند، از گزینه `--timeout` استفاده کنید.
 
-If the timeout expires, the command exits with status `75`. The instance may continue starting in the background. Run `multipass list` to find the instance and check its state. If Multipass timed out while waiting for the instance to initialise, check cloud-init with:
+اگر مهلت زمانی به پایان برسد، دستور با وضعیت `75` خارج می‌شود. ممکن است راه‌اندازی نمونه در پس‌زمینه ادامه یابد. برای یافتن نمونه و بررسی وضعیت آن، `multipass list` را اجرا کنید. اگر زمان Multipass در حین انتظار برای مقداردهی اولیه نمونه به پایان رسید، cloud-init را با دستور زیر بررسی کنید:
 
 ```{code-block} text
 multipass exec <vm-name> -- cloud-init status
 ```
 
-Mounts requested with `--mount` are applied only after the instance starts and initialises. If the timeout message reports that mounts were not performed, apply them manually with `multipass mount`.
+اتصالات درخواستی با `--mount` تنها پس از راه‌اندازی و مقداردهی اولیه نمونه اعمال می‌شوند. اگر پیام مهلت زمانی گزارش داد که اتصالات انجام نشده‌اند، آن‌ها را به صورت دستی با `multipass mount` اعمال کنید.
 
 ---
 
-The full `multipass help launch` output explains the available options:
+خروجی کامل دستور `multipass help launch` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass launch [options] [[<remote>:]<image> | <url>]
@@ -123,5 +123,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to create an instance <how-to-guides-manage-instances-create-an-instance>`, {ref}`Availability zone <explanation-availability-zone>`, {ref}`zones <reference-command-line-interface-zones>`
+{ref}`نحوه ایجاد یک نمونه <how-to-guides-manage-instances-create-an-instance>`، {ref}`منطقه دسترسی <explanation-availability-zone>`، {ref}`مناطق <reference-command-line-interface-zones>`
 ```

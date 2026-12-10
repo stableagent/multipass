@@ -2,10 +2,10 @@
 # snapshot
 
 ```{caution}
-The `snapshot` command is not supported on the Apple Virtualization framework driver. See {ref}`driver-feature-disparities`.
+دستور `snapshot` روی درایور فریم‌ورک مجازی‌سازی اپل (Apple Virtualization) پشتیبانی نمی‌شود. به {ref}`driver-feature-disparities` مراجعه کنید.
 ```
 
-The `multipass snapshot` command takes a snapshot of an instance; for example:
+دستور `multipass snapshot` از یک نمونه (instance) تصویر پشتیبان (snapshot) تهیه می‌کند؛ برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -15,33 +15,33 @@ multipass snapshot maximal-stag
 Snapshot 'snapshot1' of 'maximal-stag' created.
 ```
 
-The snapshot will record all the information that is required to later restore the instance to the same state.
+تصویر پشتیبان تمام اطلاعات لازم برای بازگردانی بعدی نمونه به همان وضعیت را ضبط خواهد کرد.
 
-## Running and suspended instances
+## نمونه‌های در حال اجرا و معلق
 
-If the instance is running when you take a snapshot, Multipass needs to stop it first. In an interactive terminal, you will be prompted for confirmation:
+اگر نمونه هنگام گرفتن تصویر پشتیبان در حال اجرا باشد،multipass باید ابتدا آن را متوقف کند. در یک ترمینال تعاملی، از شما درخواست تأیید می‌شود:
 
 ```{code-block} text
 Instance 'maximal-stag' is running. Would you like to stop it, take a snapshot, and restart the instance? (yes/No)
 ```
 
-If the instance is suspended instead, you will be prompted to resume it first:
+اگر در عوض نمونه معلق باشد، از شما خواسته می‌شود ابتدا آن را از حالت تعلیق خارج کنید:
 
 ```{code-block} text
 Instance 'maximal-stag' is suspended. Would you like to resume and stop it, take a snapshot, and then restart the instance? (yes/No)
 ```
 
-If you confirm, the instance is stopped (resuming it first if it was suspended), the snapshot is taken, and the instance is started again automatically. You can skip this prompt by passing the `--restart` (or `-r`) option, which stops, snapshots, and restarts the instance without asking. If the command is run non-interactively (i.e. with either standard input or standard output being redirected) and `--restart` is not given, the command fails, since there is no way to query the user for confirmation.
+اگر تأیید کنید، نمونه متوقف می‌شود (ابتدا اگر معلق بوده از حالت تعلیق خارج می‌شود)، تصویر پشتیبان گرفته می‌شود و نمونه دوباره به‌طور خودکار راه‌اندازی می‌شود. شما می‌توانید با ارسال گزینه `--restart` (یا `-r`) از این پرسش صرف‌نظر کنید؛ این گزینه بدون پرسش، نمونه را متوقف کرده، از آن تصویر پشتیبان می‌گیرد و دوباره راه‌اندازی می‌کند. اگر دستور به‌صورت غیرتعاملی اجرا شود (یعنی ورودی استاندارد یا خروجی استاندارد هدایت (redirect) شده باشد) و گزینه `--restart` داده نشده باشد، دستور با شکست مواجه می‌شود، زیرا هیچ راهی برای پرس‌وجو از کاربر جهت تأیید وجود ندارد.
 
-## `--name` and `--comment` options
+## گزینه‌های `--name` و `--comment`
 
-You have the option to specify a snapshot name using the `--name` option, following the same format as the {ref}`instance name format <reference-instance-name-format>`.
+شما این اختیار را دارید که با استفاده از گزینه `--name`، نامی برای تصویر پشتیبان مشخص کنید که از همان فرمت {ref}`فرمت نام نمونه <reference-instance-name-format>` پیروی می‌کند.
 
-If you don't specify a name, the snapshot will be named "snapshotN", where N is the total number of snapshots that were ever taken of that instance. You can also add an optional comment with `--comment`. Both of these properties can be later modified with the [`set`](reference-command-line-interface-set) command, via the snapshot settings keys documented in {ref}`Settings <reference-settings-index>`.
+اگر نامی مشخص نکنید، تصویر پشتیبان "snapshotN" نام‌گذاری خواهد شد که در آن N کل تعداد تصاویر پشتیبانی است که تاکنون از آن نمونه گرفته شده است. همچنین می‌توانید یک توضیحات اختیاری با `--comment` اضافه کنید. هر دوی این ویژگی‌ها را می‌توان بعداً با دستور [`set`](reference-command-line-interface-set)، از طریق کلیدهای تنظیمات تصویر پشتیبان که در {ref}`تنظیمات <reference-settings-index>` مستند شده‌اند، تغییر داد.
 
 ---
 
-The full `multipass help snapshot` output explains the available options:
+خروجی کامل دستور `multipass help snapshot` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass snapshot [options] instance
@@ -72,5 +72,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`Snapshot <explanation-snapshot>`, [`restore`](reference-command-line-interface-restore), [`snapshots`](reference-command-line-interface-snapshots), [`info`](reference-command-line-interface-info), [`delete`](reference-command-line-interface-delete)
+{ref}`تصویر پشتیبان <explanation-snapshot>`، [`restore`](reference-command-line-interface-restore)، [`snapshots`](reference-command-line-interface-snapshots)، [`info`](reference-command-line-interface-info)، [`delete`](reference-command-line-interface-delete)
 ```

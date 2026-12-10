@@ -1,15 +1,15 @@
 (reference-command-line-interface-aliases)=
 # aliases
 
-> See also: [How to use command aliases](/how-to-guides/manage-instances/use-instance-command-aliases)
+> همچنین ببینید: [نحوه استفاده از نام‌های مستعار دستور](/how-to-guides/manage-instances/use-instance-command-aliases)
 
-The `aliases` command shows the aliases defined for all the instances.
+دستور `aliases` نام‌های مستعار تعریف‌شده برای تمام نمونه‌ها را نمایش می‌دهد.
 
 ```{code-block} text
 multipass aliases
 ```
 
-The output will be similar to the following:
+خروجی چیزی مشابه زیر خواهد بود:
 
 ```{code-block} text
 Alias   Instance          Command   Context    Working directory   Context status
@@ -17,27 +17,27 @@ lsrm    rewarded-merlin   ls        default*   default             active
 topfp   flying-pig        top       default*   map                 active
 ```
 
-The `default` context is marked with an asterisk and has status `active`; its aliases remain usable. Non-default contexts have status `inactive`. Their definitions remain listed, but their aliases cannot be executed, including through context-qualified names or existing alias scripts.
+زمینه (context) `default` با یک ستاره مشخص شده و وضعیت آن `active` است؛ نام‌های مستعار آن قابل استفاده باقی می‌مانند. زمینه‌های غیرپیش‌فرض دارای وضعیت `inactive` هستند. تعاریف آن‌ها همچنان فهرست می‌شود، اما نام‌های مستعار آن‌ها قابل اجرا نیستند، از جمله از طریق نام‌های واجد شرایط زمینه یا اسکریپت‌های نام مستعار موجود.
 
-The `Working directory` column tells us the directory of the host where the alias will be run. The value `default` means that the alias will be run  in the instance's default working directory (normally, `/home/ubuntu`). The value `map` means that, if the host directory from which the user calls the alias is mounted on the instance, the alias will be run on the mounted directory on the instance.
+ستون `Working directory` (دایرکتوری کاری) دایرکتوری میزبان را که نام مستعار در آن اجرا خواهد شد، نشان می‌دهد. مقدار `default` به این معناست که نام مستعار در دایرکتوری کاری پیش‌فرض نمونه (به طور معمول، `/home/ubuntu`) اجرا خواهد شد. مقدار `map` به این معناست که اگر دایرکتوری میزبانی که کاربر نام مستعار را از آن فراخوانی می‌کند روی نمونه سوار (mount) شده باشد، نام مستعار روی دایرکتوری سوارشده روی نمونه اجرا خواهد شد.
 
 ```{note}
-The value will be `default` only if the alias was created with the `--no-map-working-directory` option.
+مقدار تنها در صورتی `default` خواهد بود که نام مستعار با گزینه `--no-map-working-directory` ایجاد شده باشد.
 ```
 
-The command can be used in conjunction with the `--format` or `-f` options to specify the desired output format: `csv`, `json`, `table` or `yaml`.
+این دستور را می‌توان همراه با گزینه‌های `--format` یا `-f` برای مشخص کردن فرمت خروجی دلخواه استفاده کرد: `csv`، `json`، `table` یا `yaml`.
 
-CSV output also includes a `Context status` column. JSON and YAML output include a mapping from context names to `active` or `inactive` in `context-status` and `context_status`, respectively. Existing definitions are preserved; the active context is always `default`.
+خروجی CSV همچنین شامل ستون `Context status` است. خروجی‌های JSON و YAML شامل نگاشتی از نام‌های زمینه به `active` یا `inactive` به ترتیب در `context-status` و `context_status` هستند. تعاریف موجود حفظ می‌شوند؛ زمینه فعال همیشه `default` است.
 
-To use an inactive alias, recreate its instance and command definition with `multipass alias <instance>:<command> <new-name>`. New aliases are created in `default`. Preserve `--no-map-working-directory` when recreating an alias whose working directory is `default`.
+برای استفاده از یک نام مستعار غیرفعال، نمونه و تعریف دستور آن را با `multipass alias <instance>:<command> <new-name>` دوباره ایجاد کنید. نام‌های مستعار جدید در `default` ایجاد می‌شوند. هنگام ایجاد مجدد نام مستعاری که دایرکتوری کاری آن `default` است، گزینه `--no-map-working-directory` را حفظ کنید.
 
 ```{note}
-The `json`, `csv` and `yaml` formats cover regular output only. Errors and log messages are printed to the standard error stream as plain text, with failures signaled by a non-zero exit status.
+فرمت‌های `json`، `csv` و `yaml` فقط خروجی معمولی را پوشش می‌دهند. خطاها و پیام‌های لاگ به عنوان متن ساده به جریان خطای استاندارد چاپ می‌شوند و شکست‌ها با وضعیت خروجی غیرصفر اعلام می‌شوند.
 ```
 
 ---
 
-The full `multipass help aliases` output explains the available options:
+خروجی کامل `multipass help aliases` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass aliases [options]

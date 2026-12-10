@@ -2,16 +2,16 @@
 # suspend
 
 ```{caution}
-The `suspend` command is not supported on the Apple Virtualization framework driver. See {ref}`driver-feature-disparities`.
+دستور `suspend` در درایور چارچوب مجازی‌سازی اپل (Apple Virtualization framework) پشتیبانی نمی‌شود. به {ref}`driver-feature-disparities` مراجعه کنید.
 ```
 
-The `multipass suspend` command without any argument will suspend the {ref}`primary-instance` (and fail, if it doesn’t exist). You can also pass one or more instance names or the `--all` option to suspend more instances at the same time.
+دستور `multipass suspend` بدون هیچ آرگومانی، {ref}`primary-instance` (نمونه اصلی) را به حالت تعلیق درمی‌آورد (و اگر وجود نداشته باشد، با خطا مواجه می‌شود). همچنین می‌توانید یک یا چند نام نمونه یا گزینه `--all` را ارسال کنید تا چندین نمونه به‌طور هم‌زمان به حالت تعلیق درآیند.
 
 ```{note}
-Only instances in `Running` status can be suspended.
+فقط نمونه‌هایی که در وضعیت `Running` (در حال اجرا) هستند را می‌توان به حالت تعلیق درآورد.
 ```
 
-For example:
+برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -22,7 +22,7 @@ multipass suspend boisterous-tortoise
 >
 ```
 
-If you check your instances with `multipass list`, you'll see that its status is now set to `Suspended`:
+اگر نمونه‌های خود را با دستور `multipass list` بررسی کنید، خواهید دید که وضعیت آن اکنون روی `Suspended` (معلق) تنظیم شده است:
 
 ```{terminal}
 :prompt: ">"
@@ -33,11 +33,11 @@ Name                  State       IPv4         Image              Mounts  Zone
 boisterous-tortoise   Suspended   --           Ubuntu 26.04 LTS   0       zone1
 ```
 
-Suspended instances can be resumed with the [`multipass start`](/reference/command-line-interface/start) command.
+نمونه‌های معلق را می‌توان با استفاده از دستور [`multipass start`](/reference/command-line-interface/start) دوباره راه‌اندازی (از سرگیری) کرد.
 
 ---
 
-The full `multipass help suspend` output explains the available options:
+خروجی کامل `multipass help suspend` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass suspend [options] [<name> ...]
@@ -57,5 +57,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to use an instance <how-to-guides-manage-instances-use-an-instance>`, [`start`](/reference/command-line-interface/start)
+{ref}`نحوه استفاده از یک نمونه <how-to-guides-manage-instances-use-an-instance>`, [`start`](/reference/command-line-interface/start)
 ```

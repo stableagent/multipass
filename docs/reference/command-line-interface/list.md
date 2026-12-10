@@ -1,7 +1,7 @@
 (reference-command-line-interface-list)=
 # list
 
-The `multipass list` command lists available instances. It presents a generic view of instances, with some of their properties, including the number of {ref}`mounts <reference-command-line-interface-mount>` each instance has and the {ref}`availability zone <explanation-availability-zone>` it is in; for example:
+دستور `multipass list` نمونه‌های موجود را فهرست می‌کند. این دستور یک نمای کلی از نمونه‌ها به همراه برخی از ویژگی‌های آن‌ها، از جمله تعداد {ref}`mountهای <reference-command-line-interface-mount>` هر نمونه و {ref}`منطقه دسترسی <explanation-availability-zone>` که در آن قرار دارد را ارائه می‌دهد؛ برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -13,15 +13,15 @@ primary          Suspended    --               Ubuntu 26.04 LTS   1       zone1
 calm-squirrel    Running      10.218.69.109    Ubuntu 26.04 LTS   0       zone2
 ```
 
-If an instance's zone has been disabled with [`multipass disable-zones`](reference-command-line-interface-disable-zones), `(n/a)` is appended to its zone in the table output, and its state shows as `Unavailable` (see {ref}`Instance states <reference-instance-states>`).
+اگر منطقه یک نمونه با استفاده از [`multipass disable-zones`](reference-command-line-interface-disable-zones) غیرفعال شده باشد، عبارت `(n/a)` به نام منطقه آن در خروجی جدول اضافه می‌شود و وضعیت آن به صورت `Unavailable` نمایش داده می‌شود (به {ref}`وضعیت‌های نمونه <reference-instance-states>` مراجعه کنید).
 
-You can also use the `--format` option to get machine-readable output (CSV, JSON, or YAML), which also includes each instance's mount count, zone name and availability.
+همچنین می‌توانید از گزینه `--format` برای دریافت خروجی قابل خواندن توسط ماشین (CSV، JSON یا YAML) استفاده کنید که شامل تعداد مونت‌ها، نام منطقه و دسترسی هر نمونه نیز می‌شود.
 
 ```{note}
-The `json`, `csv` and `yaml` formats cover regular output only. Errors and log messages are printed to the standard error stream as plain text, with failures signaled by a non-zero exit status.
+فرمت‌های `json`، `csv` و `yaml` فقط خروجی معمولی را پوشش می‌دهند. خطاها و پیام‌های گزارش (log) به صورت متن ساده در جریان خطای استاندارد چاپ می‌شوند و شکست‌ها با یک وضعیت خروج غیرصفر اعلام می‌شوند.
 ```
 
-For example, `multipass list --format yaml`:
+برای مثال، `multipass list --format yaml`:
 
 ```{terminal}
 :prompt: ">"
@@ -49,7 +49,7 @@ calm-squirrel:
 ```
 
 ---
-The full `multipass help list` output explains the available options:
+خروجی کامل دستور `multipass help list` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass list [options]
@@ -69,5 +69,5 @@ Options:
 ```
 
 ```{seealso}
-{ref}`Availability zone <explanation-availability-zone>`, {ref}`info <reference-command-line-interface-info>`, {ref}`launch <reference-command-line-interface-launch>`, {ref}`snapshot <reference-command-line-interface-snapshot>`
+{ref}`منطقه دسترسی <explanation-availability-zone>`، {ref}`info <reference-command-line-interface-info>`، {ref}`launch <reference-command-line-interface-launch>`، {ref}`snapshot <reference-command-line-interface-snapshot>`
 ```

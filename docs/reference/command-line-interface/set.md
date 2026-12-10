@@ -1,21 +1,21 @@
 (reference-command-line-interface-set)=
 # set
 
-> See also: [`get`](/reference/command-line-interface/get), [Settings](/reference/settings/index)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [تنظیمات](/reference/settings/index)
 
-The `multipass set` command takes an argument in the form `<key>=<value>` to configure a single setting. The *key* part is a dot-separated path identifying the setting in a hierarchical settings tree. The *value* part is what it should be set to:
+دستور `multipass set` آرگومانی به فرمت `<key>=<value>` را برای پیکربندی یک تنظیم منفرد دریافت می‌کند. بخش *کلید (key)* مسیری نقطه‌جداکننده است که تنظیم را در یک درخت تنظیمات سلسله‌مرباتی شناسایی می‌کند. بخش *مقدار (value)* نیز مقداری است که تنظیم باید روی آن قرار گیرد:
 
 ```{code-block} text
 multipass set client.gui.autostart=false
 ```
 
-To find what the configured value is at any moment, see [`get`](/reference/command-line-interface/get).
+برای آگاهی از مقدار پیکربندی‌شده در هر لحظه، به [`get`](/reference/command-line-interface/get) مراجعه کنید.
 
-You can read more about the available settings in the [Settings](/reference/settings/index) reference page.
+می‌توانید اطلاعات بیشتر درباره تنظیمات موجود را در صفحه مرجع [تنظیمات](/reference/settings/index) مطالعه کنید.
 
 ---
 
-The full `multipass help set` output explains the available options:
+خروجی کامل دستور `multipass help set` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass set [options] <key>[=<value>]

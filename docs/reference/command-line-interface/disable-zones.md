@@ -1,17 +1,17 @@
 (reference-command-line-interface-disable-zones)=
-# disable-zones
+# غیرفعال کردن مناطق (disable-zones)
 
-> See also: {ref}`Availability zone <explanation-availability-zone>`, {ref}`enable-zones <reference-command-line-interface-enable-zones>`, {ref}`zones <reference-command-line-interface-zones>`
+> همچنین ببینید: {ref}`منطقه دسترس‌پذیری <explanation-availability-zone>`، {ref}`enable-zones <reference-command-line-interface-enable-zones>`، {ref}`مناطق <reference-command-line-interface-zones>`
 
-The `multipass disable-zones` command makes one or more {ref}`availability zones <explanation-availability-zone>` unavailable, simulating a loss of availability on a cloud provider. Instances in the affected zones are forcefully switched off, and Multipass refuses to launch new instances into the zone, until it is re-enabled with [`multipass enable-zones`](reference-command-line-interface-enable-zones).
+دستور `multipass disable-zones` یک یا چند {ref}`منطقه دسترس‌پذیری <explanation-availability-zone>` را غیرقابل‌دسترس می‌کند و قطعی دسترس‌پذیری در یک ارائه‌دهنده ابری را شبیه‌سازی می‌کند. نمونه‌های موجود در مناطق تحت تأثیر به‌زور خاموش می‌شوند و تا زمانی که با دستور [`multipass enable-zones`](reference-command-line-interface-enable-zones) دوباره فعال نشده‌اند، مااتی‌پس (Multipass) از راه‌اندازی نمونه‌های جدید در آن منطقه خودداری می‌کند.
 
-Pass one or more zone names as arguments, or use `--all` to disable every zone at once:
+یک یا چند نام منطقه را به عنوان آرگومان ارسال کنید، یا برای غیرفعال کردن هم‌زمان همه مناطق از `--all` استفاده کنید:
 
 ```{code-block} text
 multipass disable-zones zone2
 ```
 
-Since this forcefully stops any running instances in the zone, Multipass asks for confirmation before proceeding:
+از آنجا که این دستور هرگونه نمونه در حال اجرایی را در منطقه به‌زور متوقف می‌کند، مااتی‌پس (Multipass) پیش از ادامه کار درخواست تأیید می‌کند:
 
 ```{code-block} text
 This operation will forcefully stop the VMs in zone2. Are you sure you want to continue? [Y/n]:
@@ -21,11 +21,11 @@ This operation will forcefully stop the VMs in zone2. Are you sure you want to c
 Zone disabled: zone2
 ```
 
-Use the `--force` option to skip the confirmation prompt. This is required if the command is run non-interactively (i.e. with either standard input or standard output being redirected), since there is no way to query the user for confirmation in that case.
+برای رد شدن از مرحله پرسش تأیید، از گزینه‌ی `--force` استفاده کنید. اگر دستور به‌صورت غیرتعاملی اجرا شود (یعنی ورودی استاندارد یا خروجی استاندارد هدایت مجدد شده باشند)، از آنجا که در آن حالت امکان پرس‌وجو از کاربر برای تأیید وجود ندارد، استفاده از این گزینه الزامی است.
 
 ---
 
-The full `multipass help disable-zones` output explains the available options:
+خروجی کامل دستور `multipass help disable-zones` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass disable-zones [options] <zone> [<zone> ...]

@@ -1,14 +1,13 @@
 (reference-command-line-interface-stop)=
 # stop
 
-The `multipass stop` command without any argument will stop the {ref}`primary-instance`
-(and fail, if it doesn't exist). You can also pass one or more instance names or the `--all` option to stop more instances at the same time.
+دستور `multipass stop` بدون هیچ آرگومانی، {ref}`primary-instance` را متوقف می‌کند (و اگر وجود نداشته باشد، با خطا مواجه می‌شود). همچنین می‌توانید یک یا چند نام نمونه یا گزینه `--all` را برای متوقف کردن هم‌زمان نمونه‌های بیشتر ارسال کنید.
 
 ```{note}
-Only instances in `Running` status can be stopped.
+فقط نمونه‌هایی که در وضعیت `Running` (در حال اجرا) هستند را می‌توان متوقف کرد.
 ```
 
-For example:
+برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -18,13 +17,13 @@ multipass stop boisterous-tortoise
 >
 ```
 
-`Stopped` instances can be started again with [`multipass start`](/reference/command-line-interface/start).
+نمونه‌های `Stopped` (متوقف‌شده) را می‌توان دوباره با [`multipass start`](/reference/command-line-interface/start) راه‌اندازی کرد.
 
-You can use the `--force` option (*available starting from Multipass version 1.14*) to stop the instance when it is in a non-responsive, unknown or suspended state. It can also be used with the `--all` option to stop all instances forcefully.
+می‌توانید از گزینه `--force` (*قابل دسترس از نسخه 1.14 مالتی‌پاس به بعد*) برای متوقف کردن نمونه هنگامی که در وضعیت غیرپاسخگو، ناشناخته یا معلق است استفاده کنید. همچنین می‌توان آن را به همراه گزینه `--all` برای متوقف کردن اجباری تمام نمونه‌ها به کار برد.
 
 ---
 
-The full `multipass help stop` output explains the available options:
+خروجی کامل دستور `multipass help stop` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass stop [options] [<name> ...]
@@ -51,5 +50,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to use an instance <how-to-guides-manage-instances-use-an-instance>`, [`start`](/reference/command-line-interface/start)
+{ref}`نحوه استفاده از یک نمونه <how-to-guides-manage-instances-use-an-instance>`, [`start`](/reference/command-line-interface/start)
 ```

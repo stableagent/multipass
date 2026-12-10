@@ -1,9 +1,9 @@
 (reference-command-line-interface-help)=
-# help
+# راهنما (help)
 
-The `multipass help` command without an argument will list all the available commands with a brief explanation. It accepts a `<command>` argument to get detailed help for the command in question.
+دستور `multipass help` بدون هیچ آرگومانی، تمام دستورات موجود را به همراه توضیحات مختصری فهرست می‌کند. این دستور یک آرگومان `<command>` را برای دریافت راهنمای تفصیلی درباره دستور مورد نظر می‌پذیرد.
 
-Sample output:
+خروجی نمونه:
 
 ```{code-block} text
 Usage: multipass [options] <command>
@@ -22,6 +22,6 @@ Available commands:
 ...
 ```
 
-See our [CLI reference](/reference/command-line-interface/index) for information on the available commands.
+برای کسب اطلاعات در مورد دستورات موجود، [مرجع رابط خط فرمان (CLI)](/reference/command-line-interface/index) ما را ببینید.
 
-The `--verbose` option will increase its output verbosity and you can repeat it (up to three times) to get even more output. By default, only errors will be displayed, with `-v` warnings would be added, `-vv` enables informational messages and `-vvv` will print out debugging information.
+گزینه `--verbose` میزان جزئیات خروجی را افزایش می‌دهد و می‌توانید آن را (تا سه بار) تکرار کنید تا خروجی‌های بیشتری دریافت کنید. به طور پیش‌فرض، فقط خطاها نمایش داده می‌شوند؛ با `-v` اخطارها اضافه می‌شوند، `-vv` پیام‌های اطلاعاتی را فعال می‌کند و `-vvv` اطلاعات عیب‌یابی را چاپ می‌کند.

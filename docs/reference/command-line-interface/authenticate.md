@@ -1,21 +1,21 @@
 (reference-command-line-interface-authenticate)=
 # authenticate
 
-> See also: [Authentication](/explanation/authentication), [How to authenticate users with the Multipass service](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service), [`local.passhprase`](/reference/settings/local-passphrase)
+> همچنین ببینید: [احراز هویت](/explanation/authentication)، [نحوه احراز هویت کاربران با سرویس ماتی‌پاس](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service)، [`local.passhprase`](/reference/settings/local-passphrase)
 
-The `authenticate` command is used to authenticate a user with the Multipass service. Once authenticated, the user can issue commands such as `list`, `launch`, etc.
+دستور `authenticate` برای احراز هویت یک کاربر در سرویس ماتی‌پاس استفاده می‌شود. پس از احراز هویت، کاربر می‌تواند دستوراتی مانند `list`، `launch` و غیره را اجرا کند.
 
-To help reduce the amount of typing for `authenticate`, one can also use `multipass auth` as an alias:
+برای کاهش میزان تایپ دستور `authenticate`، می‌توانید از `multipass auth` به عنوان یک نام مستعار (alias) استفاده کنید:
 
 ```{code-block} text
 multipass auth foo
 ```
 
-If no passphrase is specified in the `multipass authenticate` command line, you will be prompted to enter it.
+اگر هیچ عبارت عبوری (passphrase) در خط فرمان `multipass authenticate` مشخص نشده باشد، از شما خواسته می‌شود که آن را وارد کنید.
 
 ---
 
-The full `multipass help authenticate` output explains the available options:
+خروجی کامل دستور `multipass help authenticate` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass authenticate [options] [<passphrase>]

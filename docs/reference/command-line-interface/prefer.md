@@ -1,21 +1,21 @@
 (reference-command-line-interface-prefer)=
 # prefer
 
-> See also: [How to use command aliases](/how-to-guides/manage-instances/use-instance-command-aliases)
+> همچنین ببینید: [نحوه استفاده از نام‌های مستعار دستورات](/how-to-guides/manage-instances/use-instance-command-aliases)
 
 ```{caution}
-The `prefer` command is deprecated and will be removed in an upcoming release. Use unique alias names to avoid switching alias contexts.
+دستور `prefer` منسوخ شده است و در نسخه آینده حذف خواهد شد. برای جلوگیری از تغییر زمینه‌های نام مستعار، از نام‌های مستعار یکتا استفاده کنید.
 ```
 
-The `prefer` command previously switched alias contexts. It remains recognised during the deprecation period, but returns an error instead of creating or switching contexts.
+دستور `prefer` قبلاً زمینه‌های نام مستعار (alias contexts) را تغییر می‌داد. این دستور در طول دوره منسوخ شدن همچنان شناخته می‌شود، اما به جای ایجاد یا تغییر زمینه‌ها، یک خطا برمی‌گرداند.
 
-Only the `default` context is active. Its aliases continue to work. Existing non-default contexts are inactive: their definitions remain visible in [`aliases`](/reference/command-line-interface/aliases), but cannot be executed, even using a context-qualified name.
+فقط زمینه `default` فعال است. نام‌های مستعار آن به کار خود ادامه می‌دهند. زمینه‌های غیرپیش‌فرض موجود غیرفعال هستند: تعاریف آن‌ها در [`aliases`](/reference/command-line-interface/aliases) قابل مشاهده می‌ماند، اما حتی با استفاده از یک نام واجد شرایطِ زمینه نیز قابل اجرا نیستند.
 
-To use a definition from an inactive context, recreate it in `default` with [`alias`](/reference/command-line-interface/alias), choosing a unique name. See [Use instance command aliases](/how-to-guides/manage-instances/use-instance-command-aliases) for the migration steps.
+برای استفاده از یک تعریف از زمینه غیرفعال، آن را با استفاده از [`alias`](/reference/command-line-interface/alias) و با انتخاب یک نام یکتا در `default` دوباره ایجاد کنید. برای مراحل مهاجرت به [استفاده از نام‌های مستعار دستورات نمونه](/how-to-guides/manage-instances/use-instance-command-aliases) مراجعه کنید.
 
 ---
 
-The full `multipass help prefer` output explains the available options:
+خروجی کامل دستور `multipass help prefer` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass prefer [options] <name>

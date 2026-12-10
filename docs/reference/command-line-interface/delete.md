@@ -1,9 +1,9 @@
 (reference-command-line-interface-delete)=
 # delete
 
-The `multipass delete` command deletes the instances or snapshots that are specified as arguments.
+دستور `multipass delete` نمونه‌ها (instances) یا اسنپ‌شات‌های (snapshots) مشخص‌شده به‌عنوان آرگومان را حذف می‌کند.
 
-You can provide multiple arguments in the same delete command, including both instances and snapshots; for example:
+شما می‌توانید چندین آرگومان را در یک دستور حذف، از جمله هم نمونه‌ها و هم اسنپ‌شات‌ها، وارد کنید؛ برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -15,13 +15,13 @@ legal-takin is deleted.
 calm-squirrel.snapshot2 is deleted.
 ```
 
-Use the `--force` option to skip the confirmation, for example in scripts. When Multipass cannot ask for confirmation (for example, when the command is not run in an interactive terminal), the command fails unless `--force` is given.
+برای رد شدن از مرحله تأیید، مثلاً در اسکریپت‌ها، از گزینه `--force` استفاده کنید. زمانی که مولتی‌پاس (Multipass) نتواند درخواست تأیید کند (مثلاً وقتی دستور در یک ترمینال تعاملی اجرا نمی‌شود)، دستور با خطا مواجه خواهد شد مگر اینکه `--force` داده شود.
 
-The `--all` option will delete all instances and their snapshots. Take care if using this option.
+گزینه `--all` تمام نمونه‌ها و اسنپ‌شات‌های آن‌ها را حذف خواهد کرد. در هنگام استفاده از این گزینه دقت کنید.
 
 ---
 
-The output of `multipass help delete` explains the available options:
+خروجی دستور `multipass help delete` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass delete [options] <instance>[.snapshot] [<instance>[.snapshot] ...]
@@ -41,5 +41,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to remove an instance <how-to-guides-manage-instances-remove-an-instance>`
+{ref}`نحوه حذف یک نمونه <how-to-guides-manage-instances-remove-an-instance>`
 ```

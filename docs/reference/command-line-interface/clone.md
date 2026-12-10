@@ -1,15 +1,15 @@
 (reference-command-line-interface-clone)=
-# clone
+# clone (کلون کردن)
 
 ```{note}
-The `clone` command is available since Multipass version 1.15.0.
+دستور `clone` از نسخه ۱.۱۵.۰ به بعد در مالتی‌پاس (Multipass) در دسترس است.
 ```
 
-The `multipass clone` command creates a clone of an instance. A cloned instance is a standalone instance that is a replica of the original instance in terms of its configuration, installed software, and data at the time of cloning. Cloning an instance can be useful for backup or testing purposes, or to create identical VMs from a working template.
+دستور `multipass clone` یک کپی (کلون) از یک نمونه (instance) ایجاد می‌کند. نمونه کلون‌شده یک نمونه مستقل است که در زمان کلون‌سازی، از نظر پیکربندی، نرم‌افزارهای نصب‌شده و داده‌ها، رونوشتی از نمونه اصلی محسوب می‌شود. کلون کردن یک نمونه می‌تواند برای اهداف پشتیبان‌گیری، آزمایش یا ایجاد ماشین‌های مجازی (VM) یکسان از روی یک قالب کاری مفید باشد.
 
-Currently, only instances that are in the `Stopped` state can be cloned.
+در حال حاضر، فقط نمونه‌هایی که در وضعیت `Stopped` (متوقف‌شده) هستند را می‌توان کلون کرد.
 
-You can run the `clone` command on a source instance without any additional options. For example, `multipass clone natty-nilgai` will produce the following output:
+شما می‌توانید دستور `clone` را روی یک نمونه مبدأ بدون هیچ گزینه اضافی اجرا کنید. برای مثال، دستور `multipass clone natty-nilgai` خروجی زیر را تولید خواهد کرد:
 
 ```{terminal}
 :prompt: ">"
@@ -19,9 +19,9 @@ multipass clone natty-nilgai
 Cloned from natty-nilgai to natty-nilgai-clone1.
 ```
 
-By default, the `multipass clone` command automatically generates a name for the cloned instance using the format *<source_vm_name>-cloneN*, where *N* represents the number of instances cloned from that specific source instance, starting at 1. In the example, the name of the source VM is "natty-nilgai" and the automatically generated name for its clone is "natty-nilgai-clone1".
+به طور پیش‌فرض، دستور `multipass clone` به طور خودکار نامی را برای نمونه کلون‌شده با استفاده از قالب *<نام_مبدأ_ماشین_مجازی>-cloneN* تولید می‌کند که در آن *N* نشان‌دهنده تعداد نمونه‌های کلون‌شده از آن نمونه مبدأ خاص است که از ۱ شروع می‌شود. در این مثال، نام ماشین مجازی مبدأ "natty-nilgai" است و نام تولیدشده خودکار برای کلون آن "natty-nilgai-clone1" می‌باشد.
 
-Alternatively, you can specify a custom name for the cloned instance using `--name` option, following the [standard instance name format](/reference/instance-name-format). For example:
+همچنین می‌توانید با استفاده از گزینه `--name` و پیروی از [قالب استاندارد نام نمونه](/reference/instance-name-format)، یک نام دلخواه برای نمونه کلون‌شده مشخص کنید. برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -33,7 +33,7 @@ Cloned from natty-nilgai to custom-clone.
 
 ---
 
-The full `multipass help clone` output explains the available options:
+خروجی کامل دستور `multipass help clone` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass clone [options] <source_name>

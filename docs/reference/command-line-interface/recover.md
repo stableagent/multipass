@@ -1,13 +1,13 @@
 (reference-command-line-interface-recover)=
-# recover
+# بازیابی (recover)
 
 ```{caution}
-The `recover` command is deprecated and will be removed in an upcoming release. When removed, all `DELETED` instances will be automatically recovered.
+دستور `recover` منسوخ شده است و در نسخه آینده حذف خواهد شد. پس از حذف، تمام نمونه‌های `DELETED` به‌طور خودکار بازیابی خواهند شد.
 ```
 
-The `multipass recover` command will revive an instance that was marked as deleted by an earlier version of Multipass. Instances deleted with the current `multipass delete` are removed permanently and cannot be recovered.
+دستور `multipass recover` نمونه‌ای را که توسط نسخه قدیمی‌تری از Multipass به عنوان حذف‌شده علامت‌گذاری شده بود، احیا می‌کند. نمونه‌هایی که با دستور فعلی `multipass delete` حذف شده‌اند، به طور دائم پاک می‌شوند و قابل بازیابی نیستند.
 
-Use the `--all` option to recover all deleted instances at once:
+برای بازیابی هم‌زمان تمام نمونه‌های حذف‌شده، از گزینه `--all` استفاده کنید:
 
 ```{terminal}
 :prompt: ">"
@@ -19,7 +19,7 @@ multipass recover --all
 
 ---
 
-The full `multipass help recover` output explains the available options:
+خروجی کامل دستور `multipass help recover` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass recover [options] <name> [<name> ...]
@@ -37,5 +37,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to remove an instance <how-to-guides-manage-instances-remove-an-instance>`, [`delete`](/reference/command-line-interface/delete)
+{ref}`نحوه حذف یک نمونه <how-to-guides-manage-instances-remove-an-instance>`, [`delete`](/reference/command-line-interface/delete)
 ```

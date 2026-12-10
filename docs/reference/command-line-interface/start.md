@@ -1,9 +1,9 @@
 (reference-command-line-interface-start)=
-# start
+# شروع (start)
 
-The `multipass start` command without any argument will start the {ref}`primary-instance` (and also create it, if it doesn't exist). You can also pass one or more instance names or the `--all` option to start more instances at the same time.
+دستور `multipass start` بدون هیچ آرگومانی، {ref}`primary-instance` را روشن می‌کند (و اگر وجود نداشته باشد، آن را می‌سازد). همچنین می‌توانید یک یا چند نام نمونه یا گزینه `--all` را برای روشن کردن همزمان چندین نمونه ارسال کنید.
 
-For example, the command `multipass start` will produce the following output:
+برای مثال، دستور `multipass start` خروجی زیر را تولید می‌کند:
 
 ```{terminal}
 :prompt: ">"
@@ -16,11 +16,11 @@ Launched: primary in zone1
 ...
 ```
 
-Only instances in `Stopped` or `Suspended` status can be started. Running instances can be restarted with [`multipass restart`](reference-command-line-interface-restart), stopped with [`multipass stop`](reference-command-line-interface-stop), and suspended with [`multipass suspend`](reference-command-line-interface-suspend).
+فقط نمونه‌هایی با وضعیت `Stopped` (متوقف‌شده) یا `Suspended` (معلق) قابل روشن شدن هستند. نمونه‌های در حال اجرا را می‌توان با [`multipass restart`](reference-command-line-interface-restart) راه‌اندازی مجدد کرد، با [`multipass stop`](reference-command-line-interface-stop) متوقف کرد، و با [`multipass suspend`](reference-command-line-interface-suspend) به حالت تعلیق درآورد.
 
 ---
 
-The full `multipass help start` output explains the available options:
+خروجی کامل دستور `multipass help start` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass start [options] [<name> ...]
@@ -50,5 +50,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to use an instance <how-to-guides-manage-instances-use-an-instance>`
+{ref}`چگونگی استفاده از یک نمونه <how-to-guides-manage-instances-use-an-instance>`
 ```

@@ -1,11 +1,11 @@
 (reference-command-line-interface-enable-zones)=
 # enable-zones
 
-> See also: {ref}`Availability zone <explanation-availability-zone>`, {ref}`disable-zones <reference-command-line-interface-disable-zones>`, {ref}`zones <reference-command-line-interface-zones>`
+> همچنین ببینید: {ref}`منطقه دسترسی‌پذیری <explanation-availability-zone>`، {ref}`disable-zones <reference-command-line-interface-disable-zones>`، {ref}`zones <reference-command-line-interface-zones>`
 
-The `multipass enable-zones` command makes one or more {ref}`availability zones <explanation-availability-zone>` available again after they were disabled with [`multipass disable-zones`](reference-command-line-interface-disable-zones). Any instances that were running in the zone when it was disabled are started back up.
+دستور `multipass enable-zones` یک یا چند {ref}`منطقه دسترسی‌پذیری <explanation-availability-zone>` را پس از غیرفعال شدن با [`multipass disable-zones`](reference-command-line-interface-disable-zones) دوباره در دسترس قرار می‌دهد. هر نمونه‌ای که هنگام غیرفعال شدن منطقه در حال اجرا بوده است، مجدداً راه‌اندازی می‌شود.
 
-Pass one or more zone names as arguments, or use `--all` to enable every zone at once:
+نام یک یا چند منطقه را به عنوان آرگومان ارسال کنید، یا از `--all` برای فعال کردن همه مناطق به طور همزمان استفاده کنید:
 
 ```{code-block} text
 multipass enable-zones zone2 zone3
@@ -17,7 +17,7 @@ Zones enabled: zone2, zone3
 
 ---
 
-The full `multipass help enable-zones` output explains the available options:
+خروجی کامل دستور `multipass help enable-zones` گزینه‌های موجود را شرح می‌دهد:
 
 ```{code-block} text
 Usage: multipass enable-zones [options] <zone> [<zone> ...]

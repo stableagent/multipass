@@ -1,7 +1,7 @@
 (reference-command-line-interface-exec)=
 # exec
 
-The `exec` command runs the given commands inside the instance. The first argument is the instance to run the commands on, `--` optionally separates the `multipass` options from the rest - the command to run itself:
+دستور `exec` دستورات مشخص‌شده را در داخل نمونه اجرا می‌کند. اولین آرگومان، نمونه‌ای است که دستورات روی آن اجرا می‌شوند، و `––` به‌صورت اختیاری گزینه‌های `multipass` را از بقیه بخش‌ها — یعنی خود دستوری که باید اجرا شود — جدا می‌کند:
 
 ```{terminal}
 :prompt: ">"
@@ -11,7 +11,7 @@ multipass exec primary -- uname -r
 4.15.0-48-generic
 ```
 
-You can pipe standard input and output to/from the command; for example:
+می‌توانید ورودی و خروجی استاندارد را به دستور یا از آن پایپ (pipe) کنید؛ برای مثال:
 
 ```{terminal}
 :prompt: ">"
@@ -22,13 +22,13 @@ No LSB modules are available.
 Codename:       bionic
 ```
 
-The `--` separator is required if you want to pass options to the command being run. Options to the `exec` command itself must be specified before `--`.
+اگر می‌خواهید گزینه‌هایی را به دستوری که در حال اجراست ارسال کنید، استفاده از جداکننده `––` الزامی است. گزینه‌های مربوط به خود دستور `exec` باید قبل از `––` مشخص شوند.
 
-## Working directory
+## پوشه کاری (Working directory)
 
-You can specify on which instance directory the command must be run in three different ways.
+می‌توانید به سه روش مختلف مشخص کنید که دستور باید در چه پوشه‌ای از نمونه اجرا شود.
 
-1. `--working-directory <dir>` tells Multipass that the command must be run in the folder `<dir>`. For example:
+1. گزینه `--working-directory <dir>` به مولتی‌پاس می‌گوید که دستور باید در پوشه `<dir>` اجرا شود. برای مثال:
 
    ```{terminal}
    :prompt: ">"
@@ -38,15 +38,15 @@ You can specify on which instance directory the command must be run in three dif
    .  ..  ubuntu
    ```
 
-   The `ls -a` command shows the contents of the `/home` directory, because it was run from there.
+   دستور `ls -a` محتویات پوشه `/home` را نشان می‌دهد، زیرا از همان‌جا اجرا شده است.
 
-2. Look through the mounted folders first. In case we are running the alias on the host from a directory which is mounted on the instance, the command will be run on the instance from there. If the working directory is not mounted on the instance, the command will be run on the default directory on the instance. This is the default behaviour and no parameter must be specified for this mapping to happen.
+2. ابتدا پوشه‌های متصل‌شده (Mount شده) را بررسی کنید. در صورتی که در حال اجرای نام مستعار (alias) روی سیستم میزبان از پوشه‌ای باشیم که روی نمونه متصل شده است، دستور از همان‌جا روی نمونه اجرا خواهد شد. اگر پوشه کاری روی نمونه متصل نشده باشد، دستور در پوشه پیش‌فرض روی نمونه اجرا خواهد شد. این رفتار پیش‌فرض است و برای اعمال این نگاشت نیازی به مشخص کردن پارامتر خاصی نیست.
 
-3. Run the command directly in the default directory in the instance (usually, it is `/home/ubuntu`). The parameter to force this behaviour is `--no-map-working-directory`.
+3. دستور را مستقیماً در پوشه پیش‌فرض روی نمونه اجرا کنید (معمولاً `/home/ubuntu` است). پارامتری که این رفتار را اجبار می‌کند `--no-map-working-directory` است.
 
 ---
 
-The full `multipass help exec` output explains the available options:
+خروجی کامل دستور `multipass help exec` گزینه‌های موجود را توضیح می‌دهد:
 
 ```{code-block} text
 Usage: multipass exec [options] <name> [--] <command>
@@ -68,5 +68,5 @@ Arguments:
 ```
 
 ```{seealso}
-{ref}`How to use instance command aliases <how-to-guides-manage-instances-use-instance-command-aliases>`, [Multipass `exec` and shells](explanation-multipass-exec-and-shells), [`shell`](reference-command-line-interface-shell)
+{ref}`نحوه استفاده از نام‌های مستعار دستورات نمونه <how-to-guides-manage-instances-use-instance-command-aliases>`, [دستور `exec` و پوسته‌ها در مولتی‌پاس](explanation-multipass-exec-and-shells), [`shell`](reference-command-line-interface-shell)
 ```
