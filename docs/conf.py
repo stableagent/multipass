@@ -264,3 +264,7 @@ def _ulwazi_page_context(app, pagename, _templatename, context, _doctree):
 def setup(app):
     """Register local Sphinx hooks."""
     app.connect("html-page-context", _ulwazi_page_context, priority=900)
+
+language = 'fa'
+html_static_path = globals().get('html_static_path', []) + ['_static']
+html_css_files = globals().get('html_css_files', []) + ['custom_rtl.css']
