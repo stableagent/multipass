@@ -2,7 +2,12 @@
   "translated": [
     "docs/tutorial/availability-zones.md",
     "docs/tutorial/getting-started.md",
-    "docs/tutorial/index.md"
+    "docs/tutorial/index.md",
+    "docs/how-to-guides/customise-multipass/authenticate-users-with-the-multipass-service.md",
+    "docs/how-to-guides/customise-multipass/build-multipass-images-with-packer.md",
+    "docs/how-to-guides/customise-multipass/configure-multipass-default-logging-level.md"
   ],
-  "failed": []
+  "failed": [
+    "docs/index.md"
+  ]
 }

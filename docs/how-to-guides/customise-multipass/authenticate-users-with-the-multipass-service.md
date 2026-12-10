@@ -1,40 +1,40 @@
 (how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service)=
-# Authenticate users with the Multipass service
+# احراز هویت کاربران با سرویس مولتی‌پاس
 
-> See also: [`authenticate`](reference-command-line-interface-authenticate), [local.passphrase](reference-settings-local-passphrase), [Service](explanation-service)
+> همچنین ببینید: [`authenticate`](reference-command-line-interface-authenticate)، [local.passphrase](reference-settings-local-passphrase)، [سرویس](explanation-service)
 
-Multipass requires users to be authenticated with the service before allowing commands to complete. The installing user is automatically authenticated.
+مولتی‌پاس برای اجازه دادن به تکمیل دستورات، نیازمند این است که کاربران با سرویس احراز هویت شوند. کاربر نصب‌کننده به‌طور خودکار احراز هویت می‌شود.
 
-## Setting the passphrase
+## تنظیم عبارت عبور (Passphrase)
 
-The administrator needs to set a passphrase for users to authenticate with the Multipass service. The user setting the passphrase will need to already be authenticated.
+مدیر سیستم باید یک عبارت عبور برای احراز هویت کاربران با سرویس مولتی‌پاس تنظیم کند. کاربری که عبارت عبور را تنظیم می‌کند باید از قبل احراز هویت شده باشد.
 
-There are two ways to proceed:
+دو راه برای ادامه وجود دارد:
 
-* Set the passphrase with an echoless interactive entry, where the passphrase is hidden from view:
+* تنظیم عبارت عبور با ورود تعاملی بدون بازتاب (echoless)، که در آن عبارت عبور از دید پنهان است:
 
    ```{code-block} text
    multipass set local.passphrase
    ```
 
-   The system will then prompt you to enter a passphrase:
+   سپس سیستم از شما می‌خواهد که یک عبارت عبور وارد کنید:
 
    ```{code-block} text
    Please enter passphrase:
    Please re-enter passphrase:
    ```
 
-* Set the passphrase in the command line, where the passphrase is visible:
+* تنظیم عبارت عبور در خط فرمان، که در آن عبارت عبور قابل مشاهده است:
 
    ```{code-block} text
    multipass set local.passphrase=foo
    ```
 
-## Authenticating the user
+## احراز هویت کاربر
 
-A user that is not authorized to connect to the Multipass service will fail when running `multipass` commands. An error will be displayed when this happens.
+کاربری که مجاز به اتصال به سرویس مولتی‌پاس نباشد، هنگام اجرای دستورات `multipass` با خطا مواجه خواهد شد. با وقوع این امر، خطایی نمایش داده می‌شود.
 
-For example, if you try running the `multipass list` command:
+برای مثال، اگر سعی کنید دستور `multipass list` را اجرا کنید:
 
 ```{code-block} text
 list failed: The user is not authenticated with the Multipass service.
@@ -42,38 +42,35 @@ list failed: The user is not authenticated with the Multipass service.
 Please authenticate before proceeding (e.g. via 'multipass authenticate'). Note that you first need an authenticated user to set and provide you with a trusted passphrase (e.g. via 'multipass set local.passphrase').
 ```
 
-At this time, the user will need to provide the previously set passphrase. This can be accomplished in two ways:
+در این زمان، کاربر باید عبارت عبور تنظیم‌شده قبلی را ارائه دهد. این کار به دو روش قابل انجام است:
 
-* Authenticate with an echoless interactive entry, where the passphrase is hidden from view:
+* احراز هویت با ورود تعاملی بدون بازتاب، که در آن عبارت عبور از دید پنهان است:
 
     ```{code-block} text
     multipass authenticate
     ```
 
-    The system will prompt you to enter the passphrase:
+    سیستم از شما می‌خواهد که عبارت عبور را وارد کنید:
 
      ```{code-block} text
     Please enter passphrase:
     ```
 
-* Authenticate in the command line, where the passphrase is visible:
+* احراز هویت در خط فرمان، که در آن عبارت عبور قابل مشاهده است:
 
    ```{code-block} text
    multipass authenticate foo
    ```
 
-## Troubleshooting
+## عیب‌یابی
 
-Here you can find solutions and workarounds for common issues that may arise.
+در اینجا می‌توانید راه‌حل‌ها و روش‌های جایگزین را برای مشکلات رایجی که ممکن است پیش بیاید، پیدا کنید.
 
-### The user cannot be authorized and the passphrase cannot be set
+### کاربر نمی‌تواند مجاز شود و عبارت عبور قابل تنظیم نیست
 
-It is possible that another user that is privileged to connect to the Multipass socket will
-connect first and make it seemingly impossible to set the `local.passphrase` and also `authorize`
-the user with the service. This usually occurs when Multipass is installed as `root/admin` but
-the user is run as another user, or vice versa.
+این احتمال وجود دارد که کاربر دیگری که دسترسی ممتازی برای اتصال به سوکت مولتی‌پاس دارد، ابتدا متصل شود و تنظیم `local.passphrase` و همچنین `authorize` (مجاز کردن) کاربر با سرویس را ظاهراً غیرممکن سازد. این اتفاق معمولاً زمانی رخ می‌دهد که مولتی‌پاس به عنوان `root/admin` نصب شده باشد اما کاربر به عنوان کاربر دیگری اجرا شود، یا برعکس.
 
-If this is the case, you will see something like the following when you run:
+اگر چنین باشد، هنگام اجرا چیزی شبیه به موارد زیر را خواهید دید:
 
 * `multipass list`
 
@@ -102,9 +99,9 @@ If this is the case, you will see something like the following when you run:
   Please authenticate before proceeding (e.g. via 'multipass authenticate'). Note that you first need an authenticated user to set and provide you with a trusted passphrase (e.g. via 'multipass set local.passphrase').
   ```
 
-This may not even work when using `sudo`.
+حتی ممکن است هنگام استفاده از `sudo` نیز این کار پاسخگو نباشد.
 
-The following workaround should help get out of this situation:
+روش جایگزین زیر باید به خروج از این وضعیت کمک کند:
 
 ```bash
 cat ~/snap/multipass/current/data/multipass-client-certificate/multipass_cert.pem | sudo tee -a /var/snap/multipass/common/data/multipassd/authenticated-certs/multipass_client_certs.pem > /dev/null
@@ -112,6 +109,6 @@ cat ~/snap/multipass/current/data/multipass-client-certificate/multipass_cert.pe
 snap restart multipass
 ```
 
-You may need `sudo` with this last command: `sudo snap restart multipass`.
+ممکن است در آخرین دستور به `sudo` نیاز داشته باشید: `sudo snap restart multipass`.
 
-At this point, your user should be authenticated with the Multipass service.
+در این مرحله، کاربر شما باید با سرویس مولتی‌پاس احراز هویت شده باشد.

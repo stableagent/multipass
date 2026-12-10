@@ -1,15 +1,15 @@
 (how-to-guides-customise-multipass-build-multipass-images-with-packer)=
-# Build Multipass images with Packer
+# ساخت ایمیج‌های ماوتی‌پَس با Packer
 
 ```{note}
-Custom images are only supported on Linux.
+ایمیج‌های سفارشی فقط روی لینوکس پشتیبانی می‌شوند.
 ```
 
-[Packer](https://developer.hashicorp.com/packer) is a utility that lets you (re)build images to run in a variety of environments. Multipass can run those images too, provided some requirements are met (namely, the image has to boot on the hypervisor in use, and [cloud-init](https://cloudinit.readthedocs.io/en/latest/) needs to be available).
+[Packer](https://developer.hashicorp.com/packer) ابزاری است که به شما امکان می‌دهد ایمیج‌ها را برای اجرا در محیط‌های مختلف (دوباره) بسازید. ماوتی‌پَس نیز می‌تواند این ایمیج‌ها را اجرا کند، به شرطی که برخی الزامات رعایت شوند (یعنی ایمیج باید روی هایپروایزر در حال استفاده بوت شود و [cloud-init](https://cloudinit.readthedocs.io/en/latest/) در دسترس باشد).
 
-## Setting up the build directory
+## راه‌اندازی پوشه ساخت
 
-The easiest way is to start from an existing [Ubuntu Cloud Image](https://cloud-images.ubuntu.com/), and the base project setup follows (you can click on the filenames to see their contents, `meta-data` is empty on purpose):
+ساده‌ترین راه این است که از یک [ایمیج ابری اوبونتو](https://cloud-images.ubuntu.com/) موجود شروع کنید. ساختار پایه پروژه به صورت زیر است (می‌توانید روی نام فایل‌ها کلیک کنید تا محتویات آن‌ها را ببینید، فایل `meta-data` به صورت عمده خالی است):
 
 ```{code-block} text
 ├── cloud-data
@@ -20,26 +20,26 @@ The easiest way is to start from an existing [Ubuntu Cloud Image](https://cloud-
 1 directory, 3 files
 ```
 
-To specify a different image or image type, modify the `iso_checksum` and `iso_url` fields within `template.json`
+برای مشخص کردن یک ایمیج یا نوع ایمیج متفاوت، فیلدهای `iso_checksum` و `iso_url` را در فایل `template.json` تغییر دهید.
 
-## Building the image
+## ساخت ایمیج
 
-You will need to install QEMU and Packer (e.g. `sudo apt install qemu packer`), and from there you can run the following commands:
+شما باید QEMU و Packer را نصب کنید (مثلاً با دستور `sudo apt install qemu packer`)، و از آنجا می‌توانید دستورات زیر را اجرا کنید:
 
 ```{code-block} text
 packer build template.json
 multipass launch file://$PWD/output-qemu/packer-qemu --disk 5G
 ```
 
-Now, shell into the new instance that was created, for example:
+اکنون، وارد نمونه (instance) جدید ایجاد شده شوید، برای مثال:
 
 ```{code-block} text
 multipass shell tolerant-hammerhead
 ```
 
-## Customising the image
+## سفارشی‌سازی ایمیج
 
-Now the above works for you, delete the test instance with `multipass delete tolerant-hammerhead` and edit the following section in the `template.json` file:
+اکنون که مراحل بالا برای شما کار می‌کند، نمونه تستی را با دستور `multipass delete tolerant-hammerhead` حذف کنید و بخش زیر را در فایل `template.json` ویرایش نمایید:
 
 ```json
         {
@@ -48,14 +48,14 @@ Now the above works for you, delete the test instance with `multipass delete tol
         },
 ```
 
-Anything you do here will be reflected in the resulting image. You can install packages, configure services, anything you can do on a running system. You'll need `sudo` (passwordless) for anything requiring admin privileges, or you could add this to the above provisioner to run the whole script privileged:
+هر کاری که اینجا انجام دهید در ایمیج نهایی منعکس خواهد شد. شما می‌توانید بسته‌ها را نصب کنید، سرویس‌ها را پیکربندی کنید، یا هر کار دیگری که روی یک سیستم در حال اجرا امکان‌پذیر است را انجام دهید. برای هر چیزی که نیاز به دسترسی‌های مدیریتی دارد به `sudo` (بدون نیاز به رمز عبور) احتیاج خواهید داشت، یا می‌توانید خط زیر را به پروویژنر بالا اضافه کنید تا کل اسکریپت با سطح دسترسی ممتاز اجرا شود:
 
 ```json
             "execute_command": "sudo sh -c '{{ .Vars }} {{ .Path }}'",
 ```
 
-## Next steps
+## گام‌های بعدی
 
-Go to [Packer's documentation](https://developer.hashicorp.com/packer/docs) to learn about the QEMU builder, other provisioners and their configurations as well as everything else that might come in handy. Alternatively, you could extend `user-data` with other `cloud-init` [modules](https://cloudinit.readthedocs.io/en/latest/reference/modules.html) to provision your image.
+برای کسب اطلاعات درباره سازنده QEMU، سایر پروویژنرها و پیکربندی‌های آن‌ها و همچنین هر چیز دیگری که ممکن است مفید باشد، به [مستندات Packer](https://developer.hashicorp.com/packer/docs) مراجعه کنید. همچنین می‌توانید `user-data` را با سایر [ماژول‌های](https://cloudinit.readthedocs.io/en/latest/reference/modules.html) `cloud-init` گسترش دهید تا ایمیج خود را پروویژن کنید.
 
-Join the discussion on the [Multipass forum](https://discourse.ubuntu.com/c/project/multipass/21/) and let us know about your images!
+به گفتگو در [انجمن ماوتی‌پَس](https://discourse.ubuntu.com/c/project/multipass/21/) بپیوندید و درباره ایمیج‌های خود به ما بگویید!

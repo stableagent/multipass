@@ -1,23 +1,23 @@
 (how-to-guides-customise-multipass-configure-multipass-default-logging-level)=
-# Configure Multipass’s default logging level
+# پیکربندی سطح ثبت وقایع پیش‌فرض مالتی‌پاس (Multipass)
 
-> See also: [Logging levels](reference-logging-levels)
+> همچنین ببینید: [سطوح ثبت وقایع](reference-logging-levels)
 
-This document demonstrates how to configure the default logging level of the Multipass service. Changing the logging level can be useful, for example, if you want to decrease the size of logging files or get more detailed information about what the daemon is doing. Logging levels can be set to one of the following: `error`, `warning`, `info`, `debug`, or `trace`, with case sensitivity.
+این سند نحوه پیکربندی سطح ثبت وقایع (logging level) پیش‌فرض سرویس مالتی‌پاس را نشان می‌دهد. تغییر سطح ثبت وقایع می‌تواند مفید باشد؛ برای مثال، اگر بخواهید اندازه فایل‌های ثبت وقایع را کاهش دهید یا اطلاعات دقیق‌تری درباره کارهایی که دمون (daemon) انجام می‌دهد به دست آورید. سطوح ثبت وقایع را می‌توان روی یکی از مقادیر زیر تنظیم کرد: `error` (خطا)، `warning` (هشدار)، `info` (اطلاعات)، `debug` (اشکال‌زدایی) یا `trace` (ردیابی)، که به بزرگی و کوچکی حروف (case sensitivity) حساس هستند.
 
-## Changing the default logging level
+## تغییر سطح ثبت وقایع پیش‌فرض
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 
-First, stop the Multipass daemon:
+ابتدا دمون مالتی‌پاس را متوقف کنید:
 
 ```{code-block} text
 sudo snap stop multipass
 ```
 
-After that, create the override config file, replacing `<level>` with your desired logging level:
+پس از آن، فایل پیکربندی بازنویسی (override) را ایجاد کنید و `<level>` را با سطح ثبت وقایع دلخواه خود جایگزین نمایید:
 
 ```{code-block} text
 sudo mkdir /etc/systemd/system/snap.multipass.multipassd.service.d/
@@ -29,7 +29,7 @@ EOF
 sudo systemctl daemon-reload
 ```
 
-Finally, start the Multipass daemon:
+در نهایت، دمون مالتی‌پاس را راه‌اندازی کنید:
 
 ```{code-block} text
 sudo snap start multipass
@@ -37,23 +37,23 @@ sudo snap start multipass
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس (macOS)
 
-First, become `root`:
+ابتدا به کاربر `root` تبدیل شوید:
 
 ```{code-block} text
 sudo su
 ```
 
-Stop the Multipass daemon:
+دمون مالتی‌پاس را متوقف کنید:
 
 ```{code-block} text
 launchctl unload /Library/LaunchDaemons/com.canonical.multipassd.plist
 ```
 
-Then, open `/Library/LaunchDaemons/com.canonical.multipassd.plist` in your favourite [text editor](https://www.google.com/search?q=vi) and edit the path `/dict/array/string[2]` from `debug` to the logging level of your choice.
+سپس، فایل `/Library/LaunchDaemons/com.canonical.multipassd.plist` را در [ویرایشگر متن](https://www.google.com/search?q=vi) دلخواه خود باز کنید و مسیر `/dict/array/string[2]` را از `debug` به سطح ثبت وقایع مورد نظر خود ویرایش کنید.
 
-Finally, start the Multipass daemon:
+در نهایت، دمون مالتی‌پاس را راه‌اندازی کنید:
 
 ```{code-block} text
 launchctl load /Library/LaunchDaemons/com.canonical.multipassd.plist
@@ -61,25 +61,25 @@ launchctl load /Library/LaunchDaemons/com.canonical.multipassd.plist
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 
-First, open an administrator privileged PowerShell prompt.
+ابتدا یک خط فرمان PowerShell با دسترسی مدیریتی (Administrator) باز کنید.
 
-Stop the Multipass service:
+سرویس مالتی‌پاس را متوقف کنید:
 
 ```{code-block} powershell
 Stop-Service Multipass
 ```
 
-Then, edit the Multipass service registry key with the following command:
+سپس، کلید رجیستری سرویس مالتی‌پاس را با دستور زیر ویرایش کنید:
 
 ```{code-block} powershell
 Set-ItemProperty -path HKLM:\System\CurrentControlSet\Services\Multipass -Name ImagePath -Value "'C:\Program Files\Multipass\bin\multipassd.exe' /svc --verbosity <level>"
 ```
 
-Replacing `<level>` with your desired logging level.
+و `<level>` را با سطح ثبت وقایع دلخواه خود جایگزین نمایید.
 
-Finally, start the Multipass service:
+در نهایت، سرویس مالتی‌پاس را راه‌اندازی کنید:
 
 ```{code-block} powershell
 Start-Service Multipass
