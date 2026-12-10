@@ -1,41 +1,41 @@
 (explanation-about-performance)=
-# About performance
+# درباره کارایی
 
-When considering performance with Multipass, there are two aspects that need to be accounted for:
+هنگام بررسی کارایی در مولتی‌پاس (Multipass)، دو جنبه وجود دارد که باید در نظر گرفته شوند:
 
-* the [Multipass instance](/explanation/instance)
-* the host machine
+* [نمونه (Instance) مولتی‌پاس](/explanation/instance)
+* ماشین میزبان
 
-There are many factors that can affect the performance of the instance and the host. To ensure the best performance of both areas, careful consideration should be given.
+عوامل زیادی می‌توانند بر کارایی نمونه و میزبان تأثیر بگذارند. برای اطمینان از بهترین کارایی در هر دو بخش، باید بررسی‌های دقیقی انجام شود.
 
-## Host system
+## سیستم میزبان
 
-Here you'll find some considerations and recommendations on allocating host system resources.
+در اینجا ملاحظات و توصیه‌هایی را درباره تخصیص منابع سیستم میزبان مشاهده می‌کنید.
 
-### CPUs/cores/threads
+### پردازنده‌ها / هسته‌ها / رشته‌ها
 
-When provisioning a Multipass instance, you should take into account the host's CPU speed and the number of cores and threads. You should also consider the number of instances that will be running simultaneously.
+هنگام راه‌اندازی یک نمونه مولتی‌پاس، باید سرعت پردازنده میزبان و تعداد هسته‌ها و رشته‌ها را در نظر بگیرید. همچنین باید تعداد نمونه‌هایی را که به‌طور هم‌زمان اجرا خواهند شد، لحاظ کنید.
 
-The number of cores allocated to an instance and the number of running instances will greatly impact processes running on the host machine itself. As general guidance, you should reserve at least two threads, that will not be allocated to running instances.
+تعداد هسته‌های تخصیص‌یافته به یک نمونه و تعداد نمونه‌های در حال اجرا تأثیر زیادی بر فرآیندهای در حال اجرا روی خود ماشین میزبان خواهد داشت. به عنوان یک راهنمای کلی، باید حداقل دو رشته را رزرو کنید که به نمونه‌های در حال اجرا اختصاص نیابند.
 
-Of course, there may be other factors in different host machines that can greatly affect how well they perform when running Multipass instances.
+البته ممکن است عوامل دیگری در ماشین‌های میزبان مختلف وجود داشته باشند که به‌طور چشمگیری بر عملکرد آن‌ها هنگام اجرای نمونه‌های مولتی‌پاس تأثیر بگذارند.
 
-### Memory usage
+### مصرف حافظه
 
-The amount of memory allocated to instances can also greatly impact the host system.
+مقدار حافظه تخصیص‌یافته به نمونه‌ها نیز می‌تواند تأثیر زیادی بر سیستم میزبان داشته باشد.
 
-You should not overallocate memory for running Multipass instances, as this can cause the host to appear slower than normal or become unresponsive.
+نباید حافظه را بیش از حد برای نمونه‌های در حال اجرای مولتی‌پاس تخصیص دهید، زیرا این کار می‌تواند باعث شود میزبان کندتر از حد معمول به نظر برسد یا پاسخگو نباشد.
 
-We recommend that you reserve at least 4GB of memory for the host, but this also depends on the workload of the host itself, so more memory may be needed.
+ما توصیه می‌کنیم حداقل ۴ گیگابایت حافظه برای میزبان رزرو کنید، اما این موضوع به بار کاری خود میزبان نیز بستگی دارد، بنابراین ممکن است به حافظه بیشتری نیاز باشد.
 
-## Multipass instances
+## نمونه‌های مولتی‌پاس
 
-Here you'll find some considerations and recommendations on allocating resources to your instances.
+در اینجا ملاحظات و توصیه‌هایی را درباره تخصیص منابع به نمونه‌های خود مشاهده می‌کنید.
 
-### CPUs
+### پردازنده‌ها
 
-The number of CPUs allocated to a Multipass instance has a direct impact on the performance of the instance itself. Generally, the more CPUs allocated, the more potential for better performance in the instance. This depends heavily on the workload intended for instance.
+تعداد پردازنده‌های تخصیص‌یافته به یک نمونه مولتی‌پاس تأثیر مستقیمی بر کارایی خود نمونه دارد. به‌طور کلی، هرچه پردازنده‌های بیشتری تخصیص داده شوند، پتانسیل کارایی بهتری در نمونه وجود خواهد داشت. این امر به شدت به بار کاری مورد نظر برای نمونه بستگی دارد.
 
-### Memory
+### حافظه
 
-As with cores, the amount of memory allocated to a Multipass instance will also have a direct on its performance. This is also dependent on the intended workload of instances. Naturally, more memory intensive workloads provide much larger gains in performance if more memory is allocated to the instance.
+همانند هسته‌ها، مقدار حافظه تخصیص‌یافته به یک نمونه مولتی‌پاس نیز تأثیر مستقیمی بر کارایی آن خواهد داشت. این موضوع نیز به بار کاری مورد نظر نمونه‌ها بستگی دارد. طبیعتاً، اگر حافظه بیشتری به نمونه اختصاص داده شود، بارهای کاری فشرده‌تر از نظر حافظه، بهبودهای بسیار چشمگیرتری در کارایی خواهند داشت.

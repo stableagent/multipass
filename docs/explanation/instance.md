@@ -1,27 +1,27 @@
 (explanation-instance)=
-# Instance
+# نمونه
 
-> See also: [How to manage instances](/how-to-guides/manage-instances/index), [Instance states](/reference/instance-states), [Mount](/explanation/mount)
+> همچنین ببینید: [نحوه مدیریت نمونه‌ها](/how-to-guides/manage-instances/index)، [وضعیت‌های نمونه](/reference/instance-states)، [متصل کردن (Mount)](/explanation/mount)
 
-An **instance** is a virtual machine created and managed by Multipass.
+یک **نمونه** (instance) یک ماشین مجازی است که توسط مولتی‌پاس (Multipass) ایجاد و مدیریت می‌شود.
 
-> For more information on the naming convention, see [Instance name format](/reference/instance-name-format).
+> برای اطلاعات بیشتر درباره قرارداد نام‌گذاری، به [فرمت نام نمونه](/reference/instance-name-format) مراجعه کنید.
 
 (primary-instance)=
-## Primary instance
+## نمونه اصلی
 
-The Multipass [Command-line interface](/reference/command-line-interface/index) (CLI) provides a few shortcuts using a special instance, called *primary* instance. By default, this is the instance named `primary`.
+[رابط خط فرمان](/reference/command-line-interface/index) (CLI) مولتی‌پاس میانبرهای معدودی را با استفاده از یک نمونه خاص به نام نمونه *اصلی* (primary) ارائه می‌دهد. به‌طور پیش‌فرض، این نمونه `primary` نام دارد.
 
-When invoked without positional arguments, state transition commands — [`start`](/reference/command-line-interface/start), [`restart`](/reference/command-line-interface/restart), [`stop`](/reference/command-line-interface/stop), and [`suspend`](/reference/command-line-interface/suspend) — operate on this special instance. So does the [`shell`](/reference/command-line-interface/shell) command. Furthermore, `start` and `shell` create the primary instance if it does not yet exist.
+هنگامی که دستورات تغییر وضعیت — [`start`](/reference/command-line-interface/start)، [`restart`](/reference/command-line-interface/restart)، [`stop`](/reference/command-line-interface/stop) و [`suspend`](/reference/command-line-interface/suspend) — بدون آرگومان‌های موقعیتی فراخوانی شوند، روی این نمونه خاص عمل می‌کنند. دستور [`shell`](/reference/command-line-interface/shell) نیز همین‌طور است. علاوه بر این، `start` و `shell` در صورت وجود نداشتن نمونه اصلی، آن را ایجاد می‌کنند.
 
-When creating the primary instance, the Multipass CLI client automatically mounts the user's home directory into it. As with any other mount, it can be unmounted with `multipass unmount`. For instance, the command `multipass unmount primary` will unmount all mounts made by Multipass inside the `primary` instance, including the auto-mounted `Home`.
+هنگام ایجاد نمونه اصلی، کلاینت خط فرمان مولتی‌پاس به‌طور خودکار دایرکتوری خانگی (home) کاربر را روی آن متصل (mount) می‌کند. درست مانند هر اتصال (mount) دیگری، این اتصال را می‌توان با `multipass unmount` جدا کرد. برای نمونه، دستور `multipass unmount primary` تمام اتصالات انجام‌شده توسط مولتی‌پاس را در داخل نمونه `primary`، از جمله پوشه خانگی خودکار (`Home`)، جدا خواهد کرد.
 
 ```{note}
-On Windows, mounts are disabled by default for security reasons. For more details, see {ref}`security-considerations-mount`.
+در سیستم‌عامل ویندوز، اتصالات به‌دلایل امنیتی به‌طور پیش‌فرض غیرفعال هستند. برای جزئیات بیشتر، {ref}`security-considerations-mount` را ببینید.
 ```
 
-In all other respects, the primary instance is the same as any other instance. Its properties are the same as if it had been launched manually with `multipass launch --name primary`.
+از تمام جنبه‌های دیگر، نمونه اصلی هیچ فرقی با سایر نمونه‌ها ندارد. ویژگی‌های آن دقیقاً همانند زمانی است که به‌صورت دستی با دستور `multipass launch --name primary` راه‌اندازی شده باشد.
 
-### Selecting the primary instance
+### انتخاب نمونه اصلی
 
-The name of the instance that the Multipass CLI treats as primary can be modified with the setting [`client.primary-name`](/reference/settings/client-primary-name). This setting determines the name of the instance that Multipass creates and operates as primary, providing a mechanism to turn any existing instance into the primary instance, as well as disabling the primary feature.
+نام نمونه‌ای که خط فرمان مولتی‌پاس آن را به‌عنوان نمونه اصلی در نظر می‌گیرد، با تنظیم [`client.primary-name`](/reference/settings/client-primary-name) قابل تغییر است. این تنظیم، نام نمونه‌ای را که مولتی‌پاس به عنوان نمونه اصلی ایجاد کرده و روی آن عمل می‌کند، مشخص می‌نماید و مکانیزمی را فراهم می‌کند تا بتوان هر نمونه موجودی را به نمونه اصلی تبدیل کرد یا قابلیت نمونه اصلی را غیرفعال نمود.

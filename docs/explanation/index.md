@@ -1,72 +1,72 @@
 ---
 myst:
   html_meta:
-    description: "Explanation of the key Multipass concepts: its reference architecture, service and driver, virtual machine instances, images, snapshots, mounts and security."
+    description: "توضیح مفاهیم کلیدی مالتی‌پاس: معماری مرجع، سرویس و درایور، نمونه‌های ماشین مجازی، تصاویر، نماهای لحظه‌ای، اتصال پوشه‌ها و امنیت."
 ---
 
 (explanation-index)=
-# Explanation
+# توضیحات
 
-The following guides provide conceptual context and clarification on the key topics related to using and configuring Multipass.
+راهنماهای زیر زمینه مفهومی و شفاف‌سازی را در مورد موضوعات کلیدی مربوط به استفاده و پیکربندی مالتی‌پاس ارائه می‌دهند.
 
-## Architecture
+## معماری
 
-These topics cover the foundations of how Multipass operates on your machine, providing a high-level overview of its structure and components.
+این موضوعات پایه‌های نحوه عملکرد مالتی‌پاس روی ماشین شما را پوشش می‌دهند و یک نمای کلی از ساختار و اجزای آن ارائه می‌کنند.
 
-- [Reference architecture](explanation-reference-architecture): A high-level overview of how Multipass is structured, including its clients, daemon, storage, instances, and networking.
-- [Host](explanation-host)
-- [Platform](explanation-platform)
-- [Service](explanation-service)
-- [Driver](explanation-driver)
+- [معماری مرجع](explanation-reference-architecture): یک نمای کلی از نحوه ساختاردهی مالتی‌پاس، از جمله کلاینت‌ها، دیمون، فضای ذخیره‌سازی، نمونه‌ها و شبکه‌سازی.
+- [میزبان (Host)](explanation-host)
+- [پلتفرم](explanation-platform)
+- [سرویس](explanation-service)
+- [درایور](explanation-driver)
 
 
 
-## Instances
+## نمونه‌ها
 
-These guides explain the lifecycle, identity, and resources of the virtual machines you create.
+این راهنماها چرخه عمر، هویت و منابع ماشین‌های مجازی که ایجاد می‌کنید را توضیح می‌دهند.
 
-- [Instance](explanation-instance)
-- {ref}`Availability zone <explanation-availability-zone>`
-- [Image](explanation-image)
-- [Settings keys and values](explanation-settings-keys-values)
+- [نمونه (Instance)](explanation-instance)
+- {ref}`منطقه دسترسی (Availability zone) <explanation-availability-zone>`
+- [تصویر (Image)](explanation-image)
+- [کلیدها و مقادیر تنظیمات](explanation-settings-keys-values)
 
-## Using Multipass
+## استفاده از مالتی‌پاس
 
-Concepts related to interacting and extending the functionality of your instances.
+مفاهیم مربوط به تعامل و گسترش قابلیت‌های نمونه‌های شما.
 
-- [Multipass exec and shells](explanation-multipass-exec-and-shells)
-- [Mount](explanation-mount)
-- [Alias](explanation-alias)
-- [Snapshot](explanation-snapshot)
+- [اجرای فرمان و پوسته‌ها در مالتی‌پاس](explanation-multipass-exec-and-shells)
+- [اتصال پوشه (Mount)](explanation-mount)
+- [نام مستعار (Alias)](explanation-alias)
+- [نمای لحظه‌ای (Snapshot)](explanation-snapshot)
 
-In Multipass, an **alias** is a shortcut for a command that runs inside a given instance.
+در مالتی‌پاس، یک **نام مستعار (alias)** میانبری برای فرمانی است که در داخل یک نمونه مشخص اجرا می‌شود.
 
-## Security and performance
+## امنیت و کارایی
 
-Technical background on protecting your environment and ensuring it runs efficiently.
+پیشینه فنی در مورد محافظت از محیط خود و اطمینان از اجرای کارآمد آن.
 
-- [Security](explanation-security-index)
-- [Authentication](explanation-authentication)
-- [ID mapping](explanation-id-mapping)
-- [About performance](explanation-about-performance)
+- [امنیت](explanation-security-index)
+- [احراز هویت](explanation-authentication)
+- [نگاشت شناسه‌ها (ID mapping)](explanation-id-mapping)
+- [درباره کارایی](explanation-about-performance)
 
 ---
 
-## Glossary
+## واژه‌نامه
 
 (explanation-alias)=
-### Alias
+### نام مستعار (Alias)
 
 ``` {seealso}
-See also: [`alias`](/reference/command-line-interface/alias), [How to use command aliases](/how-to-guides/manage-instances/use-instance-command-aliases).
+همچنین ببینید: [`alias`](/reference/command-line-interface/alias)، [نحوه استفاده از نام‌های مستعار فرمان](/how-to-guides/manage-instances/use-instance-command-aliases).
 ```
-In Multipass, an **alias** is a shortcut for a command that runs inside a given instance.
+در مالتی‌پاس، یک **نام مستعار (alias)** میانبری برای فرمانی است که در داخل یک نمونه مشخص اجرا می‌شود.
 
 
 (explanation-host)=
-### Host
+### میزبان (Host)
 
-In Multipass, **host** refers the actual physical machine on which Multipass is running.
+در مالتی‌پاس، **میزبان (host)** به ماشین فیزیکی واقعی اشاره دارد که مالتی‌پاس روی آن در حال اجراست.
 
 
 ```{toctree}

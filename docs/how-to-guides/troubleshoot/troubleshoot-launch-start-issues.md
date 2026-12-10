@@ -1,208 +1,208 @@
 (how-to-guides-troubleshoot-troubleshoot-launch-start-issues)=
-# Troubleshoot launch/start issues
+# عیب‌یابی مشکلات راه‌اندازی/اجرا
 
 <!-- this topic originates from Ricardo's suggestions here: https://github.com/canonical/multipass/discussions/3660#discussioncomment-10548808 -->
 
-This topic addresses common issues when launching or starting instances, such as *timeouts or "unknown state" errors*.
+این مبحث به مشکلات رایج هنگام راه‌اندازی یا اجرای نمونه‌ها (Instances)، مانند *خطاهای زمان‌پایان (Timeouts) یا «وضعیت ناشناخته» (unknown state)* می‌پردازد.
 
-These problems can occur for a few different reasons. Since Multipass relies on instances having an IP address on the default interface to establish an SSH connection, they are often (but not always) linked to IP assignment or connectivity issues.
+این مشکلات ممکن است به چند دلیل مختلف رخ دهند. از آنجا که مالتی‌پاس برای برقراری اتصال SSH به نمونه‌ها متکی بر داشتن یک آدرس IP روی رابط پیش‌فرض است، این مشکلات اغلب (اما نه همیشه) با تخصیص IP یا مشکلات اتصال مرتبط هستند.
 
-The possible reasons that can lead the `launch` or `start` commands to fail are:
+دلایل احتمالی که می‌توانند باعث شکست خوردن دستورهای `launch` یا `start` شوند عبارتند از:
 
-1. When you launch a new instance, it fails to load the required image due to stale network cache.
-2. The VM didn't manage to boot properly and didn't get to the point where it requests an IP address.
-3. The VM requested an IP address, but didn't obtain one.
-4. The VM obtained an IP address, but:
-    1. Multipass can't find it.
-    2. Multipass finds an IP that doesn't match the one that was assigned to the instance.
-5. SSH doesn't function properly in the VM, or Multipass is blocked from accessing it.
-6. When you launch a new instance, it times out waiting for initialisation to complete.
+1. هنگامی که یک نمونه جدید را راه‌اندازی می‌کنید، به دلیل کش شبکه منسوخ، بارگذاری ایمیج مورد نیاز با شکست مواجه می‌شود.
+2. ماشین مجازی (VM) به1 درستی بوت نشده و به مرحله‌ای نرسیده است که درخواست آدرس IP کند.
+3. ماشین مجازی درخواست آدرس IP کرده، اما آن را دریافت نکرده است.
+4. ماشین مجازی یک آدرس IP دریافت کرده است، اما:
+    1. مالتی‌پاس نمی‌تواند آن را پیدا کند.
+    2. مالتی‌پاس آدرس IPای را پیدا می‌کند که با آدرس تخصیص‌یافته به نمونه مطابقت ندارد.
+5. SSH به درستی در ماشین مجازی کار نمی‌کند، یا دسترسی مالتی‌پاس به آن مسدود شده است.
+6. هنگامی که یک نمونه جدید را راه‌اندازی می‌کنید، زمان انتظار برای تکمیل مقداردهی اولیه (Initialisation) به پایان می‌رسد (Timeout).
 
-## Diagnose your issue
+## عیب‌یابی مشکل خود
 
-Follow these steps to diagnose your issue and identify the most likely scenario:
+برای عیب‌یابی مشکل خود و شناسایی محتمل‌ترین سناریو، مراحل زیر را دنبال کنید:
 
-1. If the `multipass launch` command fails with the message "Downloaded image hash does not match", see {ref}`launch-start-issues-stale-network-cache`.
+1. اگر دستور `multipass launch` با پیام "Downloaded image hash does not match" با خطا مواجه شد، به بخش {ref}`launch-start-issues-stale-network-cache` مراجعه کنید.
 
-2. *(Windows, Hyper-V driver)* Inspect the file `C:\WINDOWS\System32\drivers\etc\hosts.ics` and see if there is more than one entry with your instance name in it. If that's the case, see {ref}`launch-start-issues-stale-sharing-lease`.
+2. *(ویندوز، درایور Hyper-V)* فایل `C:\WINDOWS\System32\drivers\etc\hosts.ics` را بررسی کنید و ببینید آیا بیش از یک ورودی با نام نمونه شما در آن وجود دارد یا خیر. اگر چنین است، به بخش {ref}`launch-start-issues-stale-sharing-lease` مراجعه کنید.
 
-3. *(Linux/macOS, QEMU driver)* Inspect the Multipass logs and look for a message mentioning `NIC_RX_FILTER_CHANGED`. This message indicates that the network interface has been initialised.
-    * If you don't find it, it means that the VM didn't manage to bring up the interface; see {ref}`launch-start-issues-vm-boot-failure`.
-    * If the message is present, proceed to check DHCP traffic in the next step.
+3. *(لینوکس/مک‌او‌اس، درایور QEMU)* لاگ‌های مالتی‌پاس را بررسی کرده و به دنبال پیامی بگردید که به `NIC_RX_FILTER_CHANGED` اشاره دارد. این پیام نشان می‌دهد که رابط شبکه مقداردهی اولیه شده است.
+    * اگر آن را پیدا نکردید، به این معناست که ماشین مجازی نتوانسته رابط شبکه را بالا بیاورد؛ به بخش {ref}`launch-start-issues-vm-boot-failure` مراجعه کنید.
+    * اگر پیام موجود بود، برای بررسی ترافیک DHCP به مرحله بعد بروید.
 
-4. *(Linux/macOS, QEMU driver)* Check DHCP traffic from your host to the instance, to find out if there are requests and replies. Adapt and run the following command *right after starting/launching* the instance:
+4. *(لینوکس/مک‌او‌اس، درایور QEMU)* ترافیک DHCP از میزبان (Host) به ماشین مجازی را بررسی کنید تا متوجه شوید آیا درخواست‌ها و پاسخ‌هایی وجود دارند یا خیر. دستور زیر را *بلافاصله پس از شروع/راه‌اندازی* ماشین مجازی تنظیم و اجرا کنید:
 
     ```{code-block} text
     sudo tcpdump -i <bridge> udp port 67 and port 68
     ```
 
-    You will need to replace `<bridge>` with `mpqemubr0` on Linux and with `bridge100` on macOS.
+    باید `<bridge>` را در لینوکس با `mpqemubr0` و در مک‌او‌اس با `bridge100` جایگزین کنید.
 
     ```{note}
-    Note that, on macOS, `bridge100` is a virtual network interface that only appears when at least a VM is running.
+    توجه داشته باشید که در مک‌او‌اس، `bridge100` یک رابط شبکه مجازی است که تنها زمانی ظاهر می‌شود که حداقل یک ماشین مجازی در حال اجرا باشد.
     ```
 
-    * If you see `NIC_RX_FILTER_CHANGED`, you should also see DHCP requests. If you don't, see {ref}`launch-start-issues-vm-boot-failure` and please [let us know](https://github.com/canonical/multipass/issues/new/choose).
-    * If you see a DHCP request, but no reply, it means that the VM is still waiting for an IP address to be assigned; see {ref}`launch-start-issues-no-ip-assigned`.
-    * If you see DHCP requests and replies, continue to the next step.
+    * اگر `NIC_RX_FILTER_CHANGED` را مشاهده کردید، باید درخواست‌های DHCP را نیز ببینید. اگر آن‌ها را نمی‌بینید، به {ref}`launch-start-issues-vm-boot-failure` مراجعه کرده و لطفاً [به ما اطلاع دهید](https://github.com/canonical/multipass/issues/new/choose).
+    * اگر یک درخواست DHCP مشاهده کردید اما پاسخی دریافت نکردید، به این معناست که ماشین مجازی همچنان منتظر تخصیص آدرس IP است؛ به {ref}`launch-start-issues-no-ip-assigned` مراجعه کنید.
+    * اگر درخواست‌ها و پاسخ‌های DHCP را مشاهده کردید، به مرحله بعد ادامه دهید.
 
-5. Look for messages regarding SSH in Multipass's logs. The instance may have obtained an IP and/or be properly connected, but still refuse Multipass when it tries to SSH into it.
+5. به دنبال پیام‌های مربوط به SSH در لاگ‌های مالتی‌پاس بگردید. ممکن است نمونه دارای IP شده و/یا به درستی متصل شده باشد، اما همچنان هنگام تلاش مالتی‌پاس برای اتصال SSH، ارتباط را رد کند.
 
-6. Look for the message in the CLI or GUI spinner. Once it reads "Waiting for initialisation to complete", Multipass will have succeeded SSH-ing into the instance but remain waiting for cloud-init to finish.
+6. به دنبال پیام موجود در چرخانک (Spinner) رابط خط فرمان یا گرافیکی بگردید. هنگامی که عبارت "Waiting for initialisation to complete" نمایش داده شود، یعنی مالتی‌پاس توانسته است با موفقیت به ماشین مجازی SSH بزند، اما همچنان منتظر اتمام کار cloud-init است.
 
-## Troubleshooting steps
+## مراحل عیب‌یابی
 
 (launch-start-issues-vm-boot-failure)=
-### VM boot failure
+### خرابی بوت ماشین مجازی
 
-To find out if something is failing during boot, you'd need to attach to the VM's console/serial and observe the output and try to find out where the VM is getting stuck. Here is how you can do that, depending on the driver:
+برای اینکه بفهمید آیا در طول فرآیند بوت مشکلی رخ می‌دهد یا خیر، باید به کنسول/سریال ماشین مجازی متصل شوید، خروجی را مشاهده کنید و سعی کنید بفهمید ماشین مجازی کجا متوقف (Stuck) می‌شود. بسته به درایور خود، می‌توانید این کار را به روش زیر انجام دهید:
 
-- *(Linux/macOS, QEMU driver)* Relaunch QEMU manually:
-    1. Look for the `qemu-system-*` command line corresponding to the failing VM in Multipass logs.
-    2. Copy it to an editor and modify it:
-        1. Remove `-serial chardev:char0 -nographic`.
-        2. Escape any spaces in paths (e.g. `Application Support` should become `Application\ Support`).
-    3. Run the edited line in a terminal, with `sudo`. Here is an example:
+- *(لینوکس/مک‌او‌اس، درایور QEMU)* اجرای مجدد دستی QEMU:
+    1. خط فرمان `qemu-system-*` مربوط به ماشین مجازی دارای خطا را در لاگ‌های مالتی‌پاس پیدا کنید.
+    2. آن را در یک ویرایشگر کپی کرده و تغییر دهید:
+        1. عبارت `-serial chardev:char0 -nographic` را حذف کنید.
+        2. تمام فاصله‌ها در مسیرها را با اسلش معکوس بپوشانید (برای مثال `Application Support` باید به `Application\ Support` تبدیل شود).
+    3. خط ویرایش‌شده را در ترمینال با `sudo` اجرا کنید. در اینجا یک نمونه آورده شده است:
     ```{code-block} text
     /Library/Application\ Support/com.canonical.multipass/bin/qemu-system-aarch64 -machine virt,gic-version=3 -accel hvf -drive file=/Library/Application\ Support/com.canonical.multipass/bin/../Resources/qemu/edk2-aarch64-code.fd,if=pflash,format=raw,readonly=on -cpu host -nic vmnet-shared,model=virtio-net-pci,mac=52:54:00:e2:30:dd -device virtio-scsi-pci,id=scsi0 -drive file=/var/root/Library/Application\ Support/multipassd/qemu/vault/instances/superior-chihuahua/ubuntu-22.04-server-cloudimg-arm64.img,if=none,format=qcow2,discard=unmap,id=hda -device scsi-hd,drive=hda,bus=scsi0.0 -smp 2 -m 4096M -qmp stdio -cdrom /var/root/Library/Application\ Support/multipassd/qemu/vault/instances/superior-chihuahua/cloud-init-config.iso
     ```
-    This will open a QEMU window where you can see the boot output. You may need to select the correct display output (Serial or VGA) from the QEMU menu.
+    این کار پنجره‌ای از QEMU را باز می‌کند که در آن می‌توانید خروجی بوت را ببینید. ممکن است لازم باشد خروجی نمایشگر صحیح (Serial یا VGA) را از منوی QEMU انتخاب کنید.
 
-- *(Windows, Hyper-V driver)*
-    1. Open the Hyper-V Manager GUI (look for it in your Start menu).
-    2. Start or launch the instance with `multipass start|launch`.
-    2. Select the VM in Hyper-V manager and click "Connect" on the Actions pane, at the right-hand side. Observe the boot output.
+- *(ویندوز، درایور Hyper-V)*
+    1. رابط گرافیکی مدیریت Hyper-V (Hyper-V Manager) را باز کنید (آن را در منوی Start خود جستجو کنید).
+    2. نمونه را با دستور `multipass start|launch` اجرا یا راه‌اندازی کنید.
+    3. ماشین مجازی را در مدیریت Hyper-V انتخاب کرده و در پنل Actions در سمت راست، روی "Connect" کلیک کنید. خروجی بوت را مشاهده کنید.
 
-#### VM image corruption
+#### خرابی ایمیج ماشین مجازی
 
-Boot failures are often caused by VM image corruption, which can happen when the VM is killed without a proper shutdown.
+خطاهای بوت اغلب به دلیل خرابی ایمیج ماشین مجازی ایجاد می‌شوند که می‌توانند زمانی رخ دهند که ماشین مجازی بدون خاموش شدن صحیح (Shutdown) متوقف یا کششته شود.
 
-Here are some options to attempt recovery:
+در اینجا چند گزینه برای تلاش جهت بازیابی آورده شده است:
 
-- If you took a [snapshot](/explanation/snapshot) before incurring this issue, you could try to restore it. However, snapshots are typically stored layers against an original image file, so they may not be enough.
-- **Run [`fsck`](https://manpages.ubuntu.com/manpages/stonking/en/man8/fsck.8.html) in the Serial Console:**
+- اگر قبل از بروز این مشکل یک [نقطه‌بازگشت (Snapshot)](/explanation/snapshot) تهیه کرده‌اید، می‌توانید سعی کنید آن را بازیابی کنید. با این حال، نقطه‌بازگشت‌ها معمولاً به صورت لایه‌هایی روی یک فایل ایمیج اصلی ذخیره می‌شوند، بنابراین ممکن است کافی نباشند.
+- **اجرای [`fsck`](https://manpages.ubuntu.com/manpages/stonking/en/man8/fsck.8.html) در کنسول سریال:**
 
-  The `fsck` tool (short for "file system consistency check") is used to scan the file system for errors and attempt repairs.
+  ابزار `fsck` (مخفف "file system consistency check" یا بررسی سازگاری سیستم فایل) برای اسکن سیستم فایل به منظور یافتن خطاها و تلاش برای تعمیر آن‌ها استفاده می‌شود.
 
-  **To use it, access the VM’s console as described above and follow these steps:**
+  **برای استفاده از آن، طبق توضیحات بالا به کنسول ماشین مجازی دسترسی پیدا کرده و این مراحل را دنبال کنید:**
 
-  1. **Access the VM's Console**
+  1. **دسترسی به کنسول ماشین مجازی**
 
-     - Use the method appropriate for your driver to access the VM's console, as described in the {ref}`launch-start-issues-vm-boot-failure` section.
+     - همان‌طور که در بخش {ref}`launch-start-issues-vm-boot-failure` توضیح داده شد، از روش مناسب درایور خود برای دسترسی به کنسول ماشین مجازی استفاده کنید.
 
-  2. **Interrupt the Boot Process**
+  2. **متوقف کردن روند بوت**
 
-     - As the VM starts booting, interrupt the boot process to access the GRUB menu:
-       - Press the `Esc` key repeatedly during the VM's startup until the GRUB menu appears.
-       - On some systems, you might need to hold down the `Shift` key instead.
-       - The key needs to be pressed at just the right time, after UEFI loading (to avoid getting into the UEFI screen), but before Ubuntu starts booting (to trigger GRUB)
+     - با شروع بوت شدن ماشین مجازی، روند بوت را متوقف کنید تا به منوی GRUB دسترسی پیدا کنید:
+       - در طول راه‌اندازی ماشین مجازی، کلید `Esc` را به طور مکرر فشار دهید تا منوی GRUB ظاهر شود.
+       - در برخی سیستم‌ها، ممکن است لازم به جای آن کلید `Shift` را نگه دارید.
+       - این کلید باید دقیقا در زمان مناسب فشار داده شود؛ پس از بارگذاری UEFI (برای جلوگیری از ورود به صفحه UEFI)، اما قبل از شروع بوت شدن اوبونتو (برای فعال کردن GRUB).
 
-  3. **Enter Recovery Mode**
+  3. **ورود به حالت بازیابی (Recovery Mode)**
 
-     - In the GRUB menu:
-       - Use the arrow keys to select **Advanced options for Ubuntu** (or your distribution's equivalent) and press `Enter`.
-       - Select a kernel version with `(recovery mode)` appended and press `Enter`.
+     - در منوی GRUB:
+       - از کلیدهای جهت‌نما برای انتخاب **Advanced options for Ubuntu** (یا معادل آن در توزیع خود) استفاده کرده و `Enter` را فشار دهید.
+       - نسخه هسته‌ای را که عبارت `(recovery mode)` به آن اضافه شده است انتخاب کرده و `Enter` را فشار دهید.
 
-  4. **Run `fsck` from Recovery Menu**
+  4. **اجرای `fsck` از منوی بازیابی**
 
-     - Once in the recovery menu:
-       - Use the arrow keys to highlight **`fsck`** and press `Enter`.
-       - You will be prompted to remount the filesystem in read/write mode. Select **Yes**.
-       - The system will run `fsck` and attempt to repair any detected issues.
+     - پس از ورود به منوی بازیابی:
+       - از کلیدهای جهت‌نما برای برجسته کردن گزینه **`fsck`** استفاده کرده و `Enter` را فشار دهید.
+       - از شما خواسته می‌شود که سیستم فایل را در حالت خواندن/نوشتن (read/write) بازنشانی (Remount) کنید. گزینه **Yes** را انتخاب کنید.
+       - سیستم `fsck` را اجرا کرده و تلاش خواهد کرد تا هرگونه مشکل شناسایی‌شده را تعمیر کند.
 
-  5. **Alternatively, Drop to a Root Shell**
+  5. **یا به عنوان جایگزین، ورود به پوسته ریشه (Root Shell)**
 
-     - If you prefer to run `fsck` manually:
-       - From the recovery menu, select **`root`** to drop to a root shell prompt.
-       - At the prompt, run the following commands:
+     - اگر ترجیح می‌دهید `fsck` را به صورت دستی اجرا کنید:
+       - از منوی بازیابی، گزینه **`root`** را انتخاب کنید تا به خط فرمان پوسته ریشه منتقل شوید.
+       - در خط فرمان، دستورات زیر را اجرا کنید:
 
          ```{code-block} text
          mount -o remount,ro /
          fsck -f /
          ```
 
-       - After `fsck` completes, remount the filesystem in read/write mode:
+       - پس از اتمام کار `fsck`، سیستم فایل را مجدداً در حالت خواندن/نوشتن سوار کنید:
 
          ```{code-block} text
          mount -o remount,rw /
          ```
 
-       - Type `exit` to return to the recovery menu.
+       - عبارت `exit` را تایپ کنید تا به منوی بازیابی بازگردید.
 
-  6. **Resume Normal Boot**
+  6. **از سرگیری بوت عادی**
 
-     - In the recovery menu, select **`resume`** to continue with the normal boot process.
-     - The system should now boot normally if `fsck` was able to repair the filesystem.
+     - در منوی بازیابی، گزینه **`resume`** را انتخاب کنید تا روند بوت عادی ادامه یابد.
+     - اگر `fsck` توانسته باشد سیستم فایل را تعمیر کند، اکنون سیستم باید به طور عادی بوت شود.
 
-- *(Linux/macOS)* Alternatively, run `fsck` over a mounted image on the host (see {ref}`launch-start-issues-reading-data-from-an-image`).
-- Run `qemu-img check -r` on the image.
-    * `qemu-img`, shipped with Multipass, can also be used to check and repair disk images.
-    * See {ref}`launch-start-issues-locate-multipass-binaries` below.
-    * See {ref}`launch-start-issues-locate-multipass-images` below.
-    * For example:
+- *(لینوکس/مک‌او‌اس)* به عنوان جایگزین، `fsck` را روی یک ایمیج سوارشده روی میزبان اجرا کنید (به {ref}`launch-start-issues-reading-data-from-an-image` مراجعه کنید).
+- دستور `qemu-img check -r` را روی ایمیج اجرا کنید.
+    * ابزار `qemu-img` که همراه با مالتی‌پاس عرضه می‌شود، می‌تواند برای بررسی و تعمیر ایمیج‌های دیسک نیز استفاده شود.
+    * به {ref}`launch-start-issues-locate-multipass-binaries` در ادامه مراجعه کنید.
+    * به {ref}`launch-start-issues-locate-multipass-images` در ادامه مراجعه کنید.
+    * برای نمونه:
     ```{code-block} text
     /Library/Application\ Support/com.canonical.multipass/bin/qemu-img check -r /var/root/Library/Application\ Support/multipassd/qemu/vault/instances/<instance>/<img>
     ```
-- If none of the above works, you can still try to mount the image manually to recover data (see {ref}`launch-start-issues-reading-data-from-an-image`).
+- اگر هیچ‌کدام از موارد بالا کارساز نبود، باز هم می‌توانید برای بازیابی داده‌ها سعی کنید ایمیج را به صورت دستی سوار (Mount) کنید (به {ref}`launch-start-issues-reading-data-from-an-image` مراجعه کنید).
 
 (launch-start-issues-no-ip-assigned)=
-### No IP assigned
+### هیچ آدرس IP اختصاص نیافته است
 
-Sometimes VMs request an IP address, but don't obtain one. That can happen because of interference from other software, VPNs, network misconfiguration and, firewall settings.
+گاهی اوقات ماشین‌های مجازی درخواست آدرس IP می‌کنند، اما آن را دریافت نمی‌کنند. این اتفاق می‌تواند به دلیل تداخل سایر نرم‌افزارها، شبکه‌های خصوصی مجازی (VPNها)، پیکربندی نادرست شبکه و تنظیمات فایروال رخ دهد.
 
-#### [macOS, QEMU driver] Firewall blocks `bootp`
+#### [مک‌او‌اس، درایور QEMU] فایروال دستور `bootp` را مسدود می‌کند
 
-The macOS firewall is known to cause `vmnet` to malfunction, because it blocks Apple's own `bootp` from giving out IPs. The effect of this problem on Multipass is tracked in [this issue](https://github.com/canonical/multipass/issues/2387), which we internally call the *dreaded firewall issue*.
+فایروال مک‌او‌اس به دلیل مسدود کردن دستور `bootp` اختصاصی اپل برای تخصیص IP، باعث اختلال در عملکرد `vmnet` می‌شود. تأثیر این مشکل روی مالتی‌پاس در [این مسئله](https://github.com/canonical/multipass/issues/2387) پیگیری می‌شود که ما در داخل تیم به آن *مشکل وحشتناک فایروال* می‌گوییم.
 
-You may be able to work around it by disabling the firewall entirely, or executing
+ممکن است بتوانید با غیرفعال کردن کامل فایروال یا اجرای دستورات زیر، این مشکل را دور بزنید:
 
 ```{code-block} text
 /usr/libexec/ApplicationFirewall/socketfilterfw --add /usr/libexec/bootpd
 /usr/libexec/ApplicationFirewall/socketfilterfw --unblock /usr/libexec/bootpd
 ```
 
-We are aware that this requires administrative privileges, which managed Macs won't have. We unfortunately don't have a better fix for those cases. We continue hoping that Apple will eventually fix the problem which, to the best of our knowledge, affects all products using `vmnet`. Chances of that happening will probably increase if enough people [report it to them](https://developer.apple.com/bug-reporting/).
+ما آگاهیم که این کار نیازمند دسترسی‌های مدیریتی است که مک‌های تحت مدیریت سازمان‌ها ندارند. متأسفانه راه‌حل بهتری برای آن موارد نداریم. ما همچنان امیدواریم که اپل در نهایت این مشکلی را که به بهترین اطلاع ما، تمامی محصولات استفاده‌کننده از `vmnet` را تحت تأثیر قرار می‌دهد، برطرف کند. احتمال وقوع این امر احتمالاً با [گزارش کردن آن توسط افراد کافی به شرکت اپل](https://developer.apple.com/bug-reporting/) افزایش خواهد یافت.
 
-> See also: [How to troubleshoot networking](/how-to-guides/troubleshoot/troubleshoot-networking).
+جویا شوید: [نحوه عیب‌یابی شبکه](/how-to-guides/troubleshoot/troubleshoot-networking).
 >
-#### [macOS, QEMU driver] `bootp` not coming up
+#### [مک‌او‌اس، درایور QEMU] سرویس `bootp` بالا نمی‌آید
 
-The DHCP server should be launched automatically when there is a request, but you can also launch it manually if needed. To do so, run:
+سرور DHCP باید به طور خودکار هنگام وجود درخواست راه‌اندازی شود، اما در صورت نیاز می‌توانید آن را به صورت دستی نیز راه‌اندازی کنید. برای این کار، اجرا کنید:
 
 ```{code-block} text
 sudo launchctl start com.apple.bootpd
 ```
 
-If that doesn't work for you, try :
+اگر این روش برای شما کار نکرد، امتحان کنید:
 
 ```{code-block} text
 sudo launchctl load -w /System/Library/LaunchDaemons/bootps.plist
 ```
 (launch-start-issues-stale-sharing-lease)=
-### [Windows, with Hyper-V] Stale internet connection sharing lease
+### [ویندوز، با Hyper-V] لیسه (Lease) اشتراک‌گذاری اتصال اینترنت منسوخ
 
-Another possible reason for instance timeouts is a problem with the `Internet Connection Sharing` hosts file. This file sometimes gets corrupted, with jumbled or incomplete text. Other times, it contains duplicate or stale IP addresses.
+دلیل احتمالی دیگر برای زمان‌پایان نمونه‌ها، مشکلی در فایل میزبان‌های اشتراک‌گذاری اتصال اینترنت (`Internet Connection Sharing` hosts file) است. این فایل گاهی اوقات با متن‌های درهم یا ناقص خراب می‌شود. در موارد دیگر، حاوی آدرس‌های IP تکراری یا منسوخ است.
 
-Using Administrator privileges, edit the file `C:\WINDOWS\System32\drivers\etc\hosts.ics` and look for any corruption or entries that have your instance name in it. If there is more than one entry, remove any of them except for the first one listed. Save the file and try again. If that does not work, stop any running instances, delete the file, and reboot.
+با استفاده از دسترسی‌های مدیر (Administrator)، فایل `C:\WINDOWS\System32\drivers\etc\hosts.ics` را ویرایش کنید و به دنبال هرگونه خرابی یا ورودی‌هایی باشید که نام نمونه شما در آن‌ها وجود دارد. اگر بیش از یک ورودی وجود دارد، همه آن‌ها را به جز اولین مورد فهرست‌شده حذف کنید. فایل را ذخیره کرده و دوباره امتحان کنید. اگر این کار جواب نداد، هر نمونه در حال اجرایی را متوقف کنید، فایل را حذف کرده و سیستم را راه‌اندازی مجدد (Reboot) کنید.
 
-### SSH issues
+### مشکلات SSH
 
-If SSH doesn't function properly in the VM, or Multipass is blocked from accessing it, your instance may need to be reconfigured or repaired.
+اگر SSH به درستی در ماشین مجازی کار نکند یا دسترسی مالتی‌پاس به آن مسدود شده باشد، ممکن است نمونه شما نیاز به پیکربندی مجدد یا تعمیر داشته باشد.
 
-* If the default user is not `ubuntu`, Multipass cannot connect. If you used a custom cloud-init config file, make sure that the default user is `ubuntu`.
+* اگر کاربر پیش‌فرض `ubuntu` نباشد، مالتی‌پاس نمی‌تواند متصل شود. اگر از یک فایل پیکربندی cloud-init سفارشی استفاده کرده‌اید، مطمئن شوید که کاربر پیش‌فرض `ubuntu` است.
 
-* if SSH keys are missing or incorrect, you will have to add your public SSH key from `~/.ssh/id_rsa.pub` on the host to `~/.ssh/authorized_keys` in the instance. To do so you may need to gain access to the instance through a method besides SSH.
+* اگر کلیدهای SSH مفقود یا نادرست هستند، باید کلید عمومی SSH خود را از مسیر `~/.ssh/id_rsa.pub` روی میزبان به `~/.ssh/authorized_keys` در داخل نمونه اضافه کنید. برای این کار ممکن است لازم باشد از طریق روشی غیر از SSH به نمونه دسترسی پیدا کنید.
 
-To gain access to an instance without SSH you can try the following methods.
+برای دستیابی به یک نمونه بدون SSH، می‌توانید روش‌های زیر را امتحان کنید:
 
-* Mount the instance's image file on your host (see {ref}`launch-start-issues-reading-data-from-an-image`) and make necessary changes through the filesystem.
+* فایل ایمیج نمونه را روی میزبان خود سوار کنید (به {ref}`launch-start-issues-reading-data-from-an-image` مراجعه کنید) و تغییرات لازم را از طریق سیستم فایل اعمال کنید.
 
-* Run the instance VM directly. This will require a username and password to log in. The username is the default user, `ubuntu`, and the password is what was set in cloud-init if you used a custom cloud-init config. If you do not have a password you can modify the instance's `cloud-init-config.iso` file to change it. One way to do so is as follows.
-  1. Back up your existing `cloud-init-config.iso`.
-  2. Make a new instance by running `multipass launch --cloud-init config.yaml`, the contents `config.yaml` are shown below.
-  3. Replace your existing `cloud-init-config.iso` with the newly generated `cloud-init-config.iso`.
-  4. Restart the VM and use the password `ubuntu`. The instance's password will remain `ubuntu` unless it is changed again
-  5. Make necessary changes.
+* ماشین مجازی نمونه را مستقیماً اجرا کنید. این کار نیازمند نام کاربری و رمز عبور برای ورود است. نام کاربری همان کاربر پیش‌فرض یعنی `ubuntu` است و رمز عبور همان چیزی است که در صورت استفاده از تنظیمات سفارشی cloud-init در آن تعیین کرده‌اید. اگر رمز عبوری ندارید، می‌توانید فایل `cloud-init-config.iso` نمونه را برای تغییر آن ویرایش کنید. یکی از راه‌ها به شرح زیر است:
+  1. از فایل `cloud-init-config.iso` موجود خود پشتیبان بگیرید.
+  2. با اجرای دستور `multipass launch --cloud-init config.yaml` یک نمونه جدید بسازید؛ محتوای `config.yaml` در زیر نشان داده شده است.
+  3. فایل `cloud-init-config.iso` تازه تولیدشده را جایگزین `cloud-init-config.iso` موجود خود کنید.
+  4. ماشین مجازی را راه‌اندازی مجدد کرده و از رمز عبور `ubuntu` استفاده کنید. رمز عبور نمونه تا زمانی که دوباره تغییر نکند، `ubuntu` باقی خواهد ماند.
+  5. تغییرات لازم را اعمال کنید.
 
 ```{code-block} text
 #cloud-config
@@ -210,73 +210,73 @@ password: ubuntu
 chpasswd: { expire: false }
 ```
 
-### Cloud-init tarries during an instance launch
+### معطلی Cloud-init در طول راه‌اندازی نمونه
 
-- When launching a new instance, once Multipass obtains an SSH session to the instance, it will wait for cloud-init to complete. During this phase, the CLI/GUI spinner reads "Waiting for initialisation to complete".
+- هنگام راه‌اندازی یک نمونه جدید، به محض اینکه مالتی‌پاس یک نشست SSH به نمونه به دست آورد، منتظر اتمام کار cloud-init می‌ماند. در طول این فاز، چرخانک (Spinner) رابط خط فرمان یا گرافیکی عبارت "Waiting for initialisation to complete" را نمایش می‌دهد.
 
-- At this point, the initialisation continues in the background, even if you interrupt the launch command or if it times out.
+- در این نقطه، مقداردهی اولیه در پس‌زمینه ادامه می‌یابد، حتی اگر دستور راه‌اندازی را متوقف کنید یا زمان‌پایان (Timeout) آن فرا برسد.
 
-- Run `multipass list` or `multipass info <vm-name>` to find the instance and check its state. You can check cloud-init's status with `multipass exec <vm-name> -- cloud-init status`.
+- برای یافتن نمونه و بررسی وضعیت آن، دستور `multipass list` یا `multipass info <vm-name>` را اجرا کنید. می‌توانید وضعیت cloud-init را با دستور `multipass exec <vm-name> -- cloud-init status` بررسی کنید.
 
-- If you wait for a little while longer, your instance may eventually finish setting up. When it does, it will have this file: `/var/lib/cloud/instance/boot-finished`.
-    * Consider passing a longer timeout to the `launch` command. For example, `multipass launch --timeout 1000` sets the launch timeout to 1000 seconds.
+- اگر کمی بیشتر صبر کنید، ممکن است راه‌اندازی نمونه شما در نهایت به پایان برسد. وقتی این اتفاق بیفتد، این فایل وجود خواهد داشت: `/var/lib/cloud/instance/boot-finished`.
+    * در نظر داشته باشید که زمان‌پایان طولانی‌تری را به دستور `launch` بدهید. برای مثال، `multipass launch --timeout 1000` زمان‌پایان راه‌اندازی را روی ۱۰۰۰ ثانیه تنظیم می‌کند.
 
-* You can use `multipass shell` to get a shell in the instance when Multipass is waiting for cloud-init to finish. To diagnose problems, inspect cloud-init's logs in `/var/log/cloud-init*log`.
+- هنگامی که مالتی‌پاس منتظر اتمام کار cloud-init است، می‌توانید از `multipass shell` برای دستیابی به یک پوسته در داخل نمونه استفاده کنید. برای عیب‌یابی مشکلات، لاگ‌های cloud-init را در مسیر `/var/log/cloud-init*log` بررسی کنید.
 
 (launch-start-issues-stale-network-cache)=
-### Stale network cache
+### کش شبکه منسوخ
 
-This can be caused by a known Qt bug (see issue [#1714](https://github.com/canonical/multipass/issues/1714) on our GitHub).
+این مشکل می‌تواند توسط یک باگ شناخته‌شده در Qt ایجاد شود (به مسئله شماره [#1714](https://github.com/canonical/multipass/issues/1714) در گیت‌هاب ما مراجعه کنید).
 
-A workaround to resolve this issue is to run the command `multipass images --force-update`, which forces downloading the image information from the network. As a result, if the download is successful, the `network-cache` will be overwritten.
+یک راه حل موقت برای رفع این مشکل، اجرای دستور `multipass images --force-update` است که دانلود اطلاعات ایمیج از شبکه را اجباری می‌کند. در نتیجه، اگر دانلود موفقیت‌آمیز باشد، `network-cache` بازنویسی (Overwritten) خواهد شد.
 
-Alternatively, try deleting the `network-cache` folder and restart the Multipass service:
+به عنوان جایگزین، سعی کنید پوشه `network-cache` را حذف کرده و سرویس مالتی‌پاس را مجدداً راه‌اندازی کنید:
 
-* *(on Linux)*
+* *(در لینوکس)*
    ```{code-block} text
    sudo snap stop multipass
    sudo rm -rf /var/snap/multipass/common/cache/multipassd/network-cache/
    sudo snap start multipass
    ```
-* *(on macOS)*
+* *(در مک‌او‌اس)*
    ```{code-block} text
    sudo launchctl unload /Library/LaunchDaemons/com.canonical.multipassd.plist
    sudo rm -rf /System/Volumes/Data/private/var/root/Library/Caches/multipassd/network-cache
    sudo launchctl load /Library/LaunchDaemons/com.canonical.multipassd.plist
    ```
-* *(on Windows)*
-   Remove `C:\ProgramData\Multipass\cache\network-cache` and restart the Multipass service.
+* *(در ویندوز)*
+   مسیر `C:\ProgramData\Multipass\cache\network-cache` را حذف کرده و سرویس مالتی‌پاس را مجدداً راه‌اندازی کنید.
 
 (launch-start-issues-reading-data-from-an-image)=
-### Reading data from a QCOW2 image
+### خواندن داده‌ها از یک ایمیج QCOW2
 
-The images that Multipass uses with the QEMU driver follow a standard format — QCOW2 — which other tools can read.
+ایمیج‌هایی که مالتی‌پاس با درایور QEMU استفاده می‌کند از یک قالب استاندارد به نام QCOW2 پیروی می‌کنند که سایر ابزارها می‌توانند آن را بخوانند.
 
-One example is [`qemu-nbd`](https://manpages.ubuntu.com/manpages/stonking/en/man8/qemu-nbd.8.html), which allows mounting the image. This tool is not shipped with Multipass, so you would need to install it manually.
+یک نمونه [`qemu-nbd`](https://manpages.ubuntu.com/manpages/stonking/en/man8/qemu-nbd.8.html) است که امکان سوار کردن (Mount) ایمیج را فراهم می‌کند. این ابزار همراه با مالتی‌پاس عرضه نمی‌شود، بنابراین باید آن را به صورت دستی نصب کنید.
 
-Once you have it, you can search the web for recipes to mount a QCOW2 image. For example, here is a [a recipe](https://askubuntu.com/a/4404).
+هنگامی که آن را نصب کردید، می‌توانید دستورالعمل‌های مربوط به سوار کردن یک ایمیج QCOW2 را در وب جستجو کنید. برای نمونه، در اینجا یک [دستورالعمل](https://askubuntu.com/a/4404) آورده شده است.
 
 (launch-start-issues-locate-multipass-binaries)=
-### Locating Multipass binaries
-You may need to locate where Multipass is installed. There are several ways to do so, depending on your platform:
-* *(on Linux)*
-  * Run the command `which multipass` or `whereis multipass`.
-  * By default, Multipass is installed in the `/snap/bin` folder.
+### پیدا کردن فایل‌های اجرایی مالتی‌پاس
+ممکن است لازم باشد محل نصب مالتی‌پاس را پیدا کنید. بسته به پلتفرم خود، چندین روش برای این کار وجود دارد:
+* *(در لینوکس)*
+  * دستور `which multipass` یا `whereis multipass` را اجرا کنید.
+  * به طور پیش‌فرض، مالتی‌پاس در پوشه `/snap/bin` نصب می‌شود.
 
-* *(on Windows)*
-  * Run the command `where.exe multipass`.
-  * Right-click a shortcut to Multipass in your files or Start menu and select "Open file location".
-  * By default, Multipass is installed in the `C:\Program Files\Multipass\bin` folder.
+* *(در ویندوز)*
+  * دستور `where.exe multipass` را اجرا کنید.
+  * روی میانبر مالتی‌پاس در فایل‌ها یا منوی Start خود راست‌کلیک کرده و گزینه "Open file location" را انتخاب کنید.
+  * به طور پیش‌فرض، مالتی‌پاس در پوشه `C:\Program Files\Multipass\bin` نصب می‌شود.
 
-* *(on macOS)*
-  * Run the command `readlink -f $(which multipass)`
-  * By default, Multipass is installed in the `/Library/Application\ Support/com.canonical.multipass/bin/` folder.
+* *(در مک‌او‌اس)*
+  * دستور `readlink -f $(which multipass)` را اجرا کنید.
+  * به طور پیش‌فرض، مالتی‌پاس در پوشه `/Library/Application\ Support/com.canonical.multipass/bin/` نصب می‌شود.
 
 (launch-start-issues-locate-multipass-images)=
-### Locating Multipass images
-You may need to locate where Multipass is storing instances. The location changes depending on your platform:
-* *(Linux)* `/root/.local/share/multipassd/vault/instances/<instance/<img>`
+### پیدا کردن ایمیج‌های مالتی‌پاس
+ممکن است لازم باشد محل ذخیره‌سازی نمونه‌ها توسط مالتی‌پاس را پیدا کنید. این محل بسته به پلتفرم شما تغییر می‌کند:
+* *(لینوکس)* `/root/.local/share/multipassd/vault/instances/<instance/<img>`
 
-* *(Windows)* `C:\ProgramData\Multipass\data\vault\instances\<instance>\<img>`
+* *(ویندوز)* `C:\ProgramData\Multipass\data\vault\instances\<instance>\<img>`
 
-* *(macOS)* `/var/root/Library/Application\ Support/multipassd/qemu/vault/instances/<instance>/<img>`
+* *(مک‌او‌اس)* `/var/root/Library/Application\ Support/multipassd/qemu/vault/instances/<instance>/<img>`

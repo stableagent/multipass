@@ -1,88 +1,88 @@
 (how-to-guides-manage-instances-share-data-with-an-instance)=
-# Share data with an instance
+# اشتراک‌گذاری داده‌ها با یک نمونه
 
 ``` {seealso}
-[Instance](explanation-instance), [Mount](explanation-mount), [ID mapping](explanation-id-mapping), [`launch`](reference-command-line-interface-launch), [`mount`](reference-command-line-interface-mount), [`unmount`](reference-command-line-interface-unmount), [`transfer`](reference-command-line-interface-transfer)
+[نمونه](explanation-instance)، [ماینت](explanation-mount)، [نگاشت شناسه](explanation-id-mapping)، [`launch`](reference-command-line-interface-launch)، [`mount`](reference-command-line-interface-mount)، [`unmount`](reference-command-line-interface-unmount)، [`transfer`](reference-command-line-interface-transfer)
 ```
 
-This guide explains how to share data between your host and an instance. There are two ways to accomplish this:
-* the `mount` command, that maps a local folder to a new or existing folder in the instance's filesystem
-* the `transfer` command, that copies files to and from an instance
+این راهنما نحوه اشتراک‌گذاری داده‌ها بین میزبان و یک نمونه را توضیح می‌دهد. برای انجام این کار دو روش وجود دارد:
+* دستور `mount` که یک پوشه محلی را به یک پوشه جدید یا موجود در سیستم‌فایل نمونه نگاشت (Mount) می‌کند.
+* دستور `transfer` که فایل‌ها را به داخل و خارج از یک نمونه کپی می‌کند.
 
-## Using `mount`
+## استفاده از `mount`
 
-You can use the [`mount`](reference-command-line-interface-mount) command to share data between your host and an instance, by making specific folders in your host's filesystem available in your instance's filesystem, with read and write permissions. Mounted paths are persistent, meaning that they will remain available until they are explicitly unmounted.
+می‌توانید از دستور [`mount`](reference-command-line-interface-mount) برای اشتراک‌گذاری داده‌ها بین میزبان و یک نمونه استفاده کنید؛ این کار با در دسترس قرار دادن پوشه‌های خاصی از سیستم‌فایل میزبان در سیستم‌فایل نمونه، با دسترسی‌های خواندن و نوشتن انجام می‌شود. مسیرهای ماینت‌شده ماندگار هستند، به این معنی که تا زمانی که به‌طور صریح از حالت ماینت خارج (Unmount) نشوند، در دسترس باقی خواهند ماند.
 
-The basic syntax of the `mount` command is:
+سینتکس پایه دستور `mount` به شکل زیر است:
 
 ```{code-block} text
 multipass mount <local path> <instance name>
 ```
 
-For example, to map your local home directory on a Linux system (identified as $HOME) into the `keen-yak` instance, run this command:
+به عنوان مثال، برای نگاشت دایرکتوری خانگی محلی خود در یک سیستم لینوکسی (که با `$HOME` شناخته می‌شود) به نمونه `keen-yak`، این دستور را اجرا کنید:
 
 ```{code-block} text
 multipass mount $HOME keen-yak
 ```
 
-You can check the result running `multipass info keen-yak`:
+می‌توانید نتیجه را با اجرای `multipass info keen-yak` بررسی کنید:
 
 ```{code-block} text
 ...
 Mounts:         /home/michal => /home/michal
 ```
 
-From this point the local home directory `/home/michal` will be available inside the instance.
+از این به بعد، دایرکتوری خانگی محلی `/home/michal` در داخل نمونه در دسترس خواهد بود.
 
-The instance also lists its mounts when you [`shell`](reference-command-line-interface-shell) into it (see {ref}`explanation-mount-in-instance`).
+هنگامی که با دستور [`shell`](reference-command-line-interface-shell) وارد نمونه می‌شوید، نمونه نیز ماینت‌های خود را فهرست می‌کند (به {ref}`explanation-mount-in-instance` مراجعه کنید).
 
-If you want to mount a local directory to a different path in your instance, you can specify the target path as follows:
+اگر می‌خواهید یک دایرکتوری محلی را به مسیر متفاوتی در نمونه خود ماینت کنید، می‌توانید مسیر مقصد را به صورت زیر مشخص کنید:
 
 ```{code-block} text
 multipass mount $HOME keen-yak:/some/path
 ```
 
 ```{caution}
-If the `/some/path` directory already exists in the instance's filesystem, its contents will be temporarily hidden ("overlaid") by the mounted directory, but not overwritten. The original folder remains intact and will be revealed if you unmount.
+اگر دایرکتوری `/some/path` از قبل در سیستم‌فایل نمونه وجود داشته باشد، محتویات آن به طور موقت توسط دایرکتوری ماینت‌شده پنهان ("پوشانده") می‌شوند، اما بازنویسی نمی‌شوند. پوشه اصلی دست‌نخورده باقی می‌ماند و اگر آن را از حالت ماینت خارج کنید، دوباره نمایان خواهد شد.
 
-For this reason, it is not possible to mount an external folder path over the instance's $HOME directory, because it also contains the SSH keys required to access the instance: by hiding them, you would no longer be able to shell into the instance.
+به همین دلیل، امکان ماینت کردن مسیر یک پوشه خارجی روی دایرکتوری `$HOME` نمونه وجود ندارد، زیرا این دایرکتوری همچنین شامل کلیدهای SSH مورد نیاز برای دسترسی به نمونه است: با پنهان کردن آن‌ها، دیگر نمی‌توانید از طریق شل (Shell) به نمونه متصل شوید.
 ```
 
-You can also define mounts when you create an instance, using the [`launch`](reference-command-line-interface-launch) command with the `--mount` option:
+همچنین می‌توانید هنگام ایجاد یک نمونه، با استفاده از دستور [`launch`](reference-command-line-interface-launch) و گزینه `--mount`، ماینت‌ها را تعریف کنید:
 
 ```{code-block} text
 multipass launch --mount /local/path:/instance/path
 ```
 
-### Unmounting shared directories
+### خارج کردن دایرکتوری‌های اشتراکی از حالت ماینت (Unmounting)
 
-To unmount previously mounted paths, use the [`unmount`](reference-command-line-interface-unmount) command.
+برای خارج کردن مسیرهای ماینت‌شده قبلی از حالت ماینت، از دستور [`unmount`](reference-command-line-interface-unmount) استفاده کنید.
 
-You can specify the folder path to unmount:
+می‌توانید مسیر پوشه را برای لغو ماینت مشخص کنید:
 
 ```{code-block} text
 multipass unmount keen-yak:/home/michal
 ```
 
-or, if you don't specify any paths, unmount all shared folders at once:
+یا اگر هیچ مسیری را مشخص نکنید، تمام پوشه‌های اشتراکی را به یکباره از حالت ماینت خارج کنید:
 
 ```{code-block} text
 multipass unmount keen-yak
 ```
 
-## Using `transfer`
+## استفاده از `transfer`
 
-You can also use the [`transfer`](reference-command-line-interface-transfer) command to copy files from your local filesystem to the instance's filesystem, and vice versa.
+همچنین می‌توانید از دستور [`transfer`](reference-command-line-interface-transfer) برای کپی کردن فایل‌ها از سیستم‌فایل محلی خود به سیستم‌فایل نمونه و بالعکس استفاده کنید.
 
-To indicate that a file is inside an instance, prefix its path with `<instance name>:`.
+برای نشان دادن اینکه یک فایل در داخل یک نمونه قرار دارد، پیشوند `<instance name>:` را به مسیر آن اضافه کنید.
 
-For example, to copy the `crontab` and `fstab` files from the `/etc` directory on the `keen-yak` instance to the `/home/michal` folder in the host's filesystem:
+به عنوان مثال، برای کپی کردن فایل‌های `crontab` و `fstab` از دایرکتوری `/etc` در نمونه `keen-yak` به پوشه `/home/michal` در سیستم‌فایل میزبان:
 
 ```{code-block} text
 multipass transfer keen-yak:/etc/crontab keen-yak:/etc/fstab /home/michal
 ```
 
-The files will be copied with the correct user mapping, as you'll see running the `ls -l /home/michal` command:
+فایل‌ها با نگاشت صحیح کاربر کپی خواهند شد، همانطور که با اجرای دستور `ls -l /home/michal` خواهید دید:
 
 ```{code-block} text
 ...
@@ -91,13 +91,13 @@ The files will be copied with the correct user mapping, as you'll see running th
 ...
 ```
 
-The other way around, if you want to copy these files from your local filesystem into the instance, run the command:
+برعکس، اگر می‌خواهید این فایل‌ها را از سیستم‌فایل محلی خود به داخل نمونه کپی کنید، این دستور را اجرا کنید:
 
 ```{code-block} text
 multipass transfer /etc/crontab /etc/fstab keen-yak:/home/michal
 ```
 
-In this case, the output of the `ls -l /home/michal` command on the instance will be:
+در این صورت، خروجی دستور `ls -l /home/michal` بر روی نمونه به شکل زیر خواهد بود:
 ```{code-block} text
 ...
 -rw-rw-r-- 1 ubuntu ubuntu 722 Oct 18 12:14 crontab
@@ -105,7 +105,7 @@ In this case, the output of the `ls -l /home/michal` command on the instance wil
 ...
 ```
 
-See also [ID mapping](explanation-id-mapping) for more information on how the mount command maps user and group IDs between the host and the instance.
+برای اطلاعات بیشتر در مورد نحوه نگاشت شناسه‌های کاربر و گروه بین میزبان و نمونه توسط دستور mount، به [نگاشت شناسه](explanation-id-mapping) نیز مراجعه کنید.
 
 <!-- Discourse contributors
 <small>**Contributors:** @saviq, @nhart, @andreitoterman, @ricab, @gzanchi </small>

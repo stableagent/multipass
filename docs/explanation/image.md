@@ -1,18 +1,18 @@
 (explanation-image)=
-# Image
+# تصویر
 
-> See also: [`images`](/reference/command-line-interface/images), [`launch`](/reference/command-line-interface/launch)
+> همچنین ببینید: [`images`](/reference/command-line-interface/images)، [`launch`](/reference/command-line-interface/launch)
 
-Multipass uses **images** (short for [disk images](https://en.wikipedia.org/wiki/Disk_image) or [system images](https://en.wikipedia.org/wiki/System_image)) tuned for cloud usage to spin up VMs.
+مولی‌پاس از **تصاویر** (کوتاه‌شده‌ی [تصاویر دیسک](https://en.wikipedia.org/wiki/Disk_image) یا [تصاویر سیستم](https://en.wikipedia.org/wiki/System_image)) که برای استفاده در ابر بهینه‌سازی شده‌اند، برای راه‌اندازی ماشین‌های مجازی استفاده می‌کند.
 
-You can use `multipass images` to view a list of the available images. These images are obtained from different sources, such as:
-* Ubuntu Cloud Images: https://cloud-images.ubuntu.com/
-* Ubuntu CD Images: https://cdimages.ubuntu.com/
+می‌توانید از دستور `multipass images` برای مشاهده‌ی فهرست تصاویر موجود استفاده کنید. این تصاویر از منابع مختلفی دریافت می‌شوند، از جمله:
+* تصاویر ابری اوبونتو: https://cloud-images.ubuntu.com/
+* تصاویر سی‌دی اوبونتو: https://cdimages.ubuntu.com/
 
-and more.
+و موارد دیگر.
 
-You can also launch images from a file or URL, as long as they provide the tools required to deploy a cloud. The key requirements are:
+همچنین می‌توانید تصاویر را از یک فایل یا نشانی وب (URL) راه‌اندازی کنید، به شرطی که ابزارهای مورد نیاز برای استقرار ابری را فراهم کنند. الزامات کلیدی عبارتند از:
 * cloud-init
 * SSH
 
-For more information on the system requirements for a particular image, refer to official documentation (for example: [Ubuntu Core system requirements](https://ubuntu.com/core/docs/system-requirements)).
+برای اطلاعات بیشتر درباره‌ی الزامات سیستم برای یک تصویر خاص، به مستندات رسمی مراجعه کنید (برای مثال: [الزامات سیستم اوبونتو کور](https://ubuntu.com/core/docs/system-requirements)).

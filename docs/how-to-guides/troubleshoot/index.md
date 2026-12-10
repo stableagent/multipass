@@ -1,12 +1,12 @@
 (how-to-guides-troubleshoot-index)=
-# Troubleshoot
+# عیب‌یابی
 
-The following guides provide step-by-step instructions on how to troubleshoot issues with your Multipass installation, beginning by inspecting the logs. <!--- This line added by @nielsenjared -->
+راهنمای‌های زیر دستورالعمل‌های گام‌به‌گام برای عیب‌یابی مشکلات مربوط به نصب چندگذر (Multipass) را ارائه می‌دهند که با بررسی لاگ‌ها شروع می‌شود. <!--- This line added by @nielsenjared -->
 
-- [Access logs](access-logs)
-- [Mount an encrypted home folder](mount-an-encrypted-home-folder)
-- [Troubleshoot launch/start issues](troubleshoot-launch-start-issues)
-- [Troubleshoot networking](troubleshoot-networking)
+- [دسترسی به لاگ‌ها](access-logs)
+- [اتصال یک پوشه خانگی رمزگذاری شده](mount-an-encrypted-home-folder)
+- [عیب‌یابی مشکلات راه‌اندازی/شروع](troubleshoot-launch-start-issues)
+- [عیب‌یابی شبکه](troubleshoot-networking)
 
 ```{toctree}
 :hidden:

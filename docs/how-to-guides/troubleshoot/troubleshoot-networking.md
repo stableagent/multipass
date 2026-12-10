@@ -1,129 +1,129 @@
 (how-to-guides-troubleshoot-troubleshoot-networking)=
-# Troubleshoot networking
+# عیب‌یابی شبکه
 
-This guide helps you troubleshoot known Multipass networking issues on macOS and Windows.
+این راهنما به شما کمک می‌کند تا مشکلات شناخته‌شده شبکه در Multipass روی سیستم‌عامل‌های مک‌اواس (macOS) و ویندوز را عیب‌یابی کنید.
 
 
-## Before you start
+## پیش از شروع
 
-Before troubleshooting a specific symptom, review these quick checks:
+پیش از عیب‌یابی یک علامت خاص، این موارد سریع را بررسی کنید:
 
-- {ref}`Apps that commonly interfere with Multipass <networking-interfering-apps>`.
-- {ref}`How Multipass networking works <networking-background>`, if you need more context.
+- {ref}`برنامه‌هایی که معمولاً با Multipass تداخل دارند <networking-interfering-apps>`.
+- {ref}`نحوه کارکرد شبکه در Multipass <networking-background>`، اگر به زمینه بیشتری نیاز دارید.
 
-## Which problem do you have?
+## چه مشکلی دارید؟
 
-The following scenarios describe commonly encountered Multipass networking problems. Choose the one that matches what you see.
+سناریوهای زیر مشکلات رایج شبکه در Multipass را توصیف می‌کنند. گزینه‌ای را انتخاب کنید که با وضعیت شما مطابقت دارد.
 
-### macOS
+### مک‌اواس (macOS)
 
-- {ref}`An instance won't start, and you see "Unable to determine IP address" <networking-macos-launch>`.
-- {ref}`multipass shell doesn't respond or fails to connect <networking-macos-routing>`.
-- {ref}`Your instance can reach IP addresses, but not domain names <networking-macos-dns>`.
-- {ref}`Extra IP addresses aren't reachable between instances <networking-macos-extra-ips>`.
-- {ref}`Networking stopped working right after a macOS update <networking-macos-update>`.
+- {ref}`یک نمونه شروع به کار نمی‌کند و خطای "Unable to determine IP address" را می‌بینید <networking-macos-launch>`.
+- {ref}`دستور multipass shell پاسخ نمی‌دهد یا در اتصال ناموفق است <networking-macos-routing>`.
+- {ref}`نمونه شما می‌تواند به آدرس‌های IP دسترسی پیدا کند، اما به نام دامنه خیر <networking-macos-dns>`.
+- {ref}`آدرس‌های IP اضافی بین نمونه‌ها قابل دسترس نیستند <networking-macos-extra-ips>`.
+- {ref}`شبکه دقیقاً پس از به‌روزرسانی مک‌اواس از کار افتاده است <networking-macos-update>`.
 
-### Windows
+### ویندوز
 
-- [Connectivity is unreliable and you run anti-virus or security software](#networking-windows-security-software).
-- [Upload speeds over Wi-Fi are very slow](#networking-windows-wifi).
+- [اتصال ناپایدار است و شما نرم‌افزار ضد ویروس یا امنیتی اجرا می‌کنید](#networking-windows-security-software).
+- [سرعت آپلود روی وای‌فای بسیار کند است](#networking-windows-wifi).
 
 
 (networking-interfering-apps)=
-## Apps that commonly interfere with Multipass
+## برنامه‌هایی که معمولاً با Multipass تداخل دارند
 
-Before troubleshooting a specific symptom, check whether you're running any of the following tools known to interfere with Multipass networking:
+پیش از عیب‌یابی یک علامت خاص، بررسی کنید که آیا در حال اجرای هر یک از ابزارهای زیر هستید که تداخل آن‌ها با شبکه Multipass شناخته شده است:
 
-- **VPN software** may route the subnets used by Multipass through the VPN interface instead of keeping it locally available. Possible culprits include OpenVPN, F5, Dell SonicWall, Cisco AnyConnect, Citrix/Netscaler Gateway, and Juniper Junos Pulse / Pulse Secure. (`Tunnelblick` is known not to cause this problem.)
-- **Cisco Umbrella Roaming Client** can bind to localhost port 53, which clashes with Internet Sharing and breaks your instance's DNS.
-- **dnscrypt-proxy, dnscrypt-wrapper, or cloudflared-proxy** can also bind to localhost port 53 by default.
-- **Another `dnsmasq` process** bound to localhost port 53 can clash with Internet Sharing.
-- **A custom DHCP server** bound to port 67 can also clash. On macOS, check what is using the DHCP port with `sudo lsof -iUDP:67 -n -P`; you should only see `launchd` and `bootpd`.
+- **نرم‌افزار VPN** ممکن است زیرشبکه‌های مورد استفاده توسط Multipass را از طریق رابط VPN هدایت کند به‌جای اینکه آن‌ها را به‌صورت محلی در دسترس نگه دارد. مقصران احتمالی عبارتند از OpenVPN، F5، Dell SonicWall، Cisco AnyConnect، Citrix/Netscaler Gateway و Juniper Junos Pulse / Pulse Secure. (شناخته شده است که `Tunnelblick` باعث بروز این مشکل نمی‌شود).
+- **Cisco Umbrella Roaming Client** می‌تواند به پورت ۵۳ لوکال‌هاست (localhost) متصل شود، که با اشتراک‌گذاری اینترنت (Internet Sharing) تداخل پیدا کرده و DNS نمونه شما را خراب می‌کند.
+- **dnscrypt-proxy، dnscrypt-wrapper یا cloudflared-proxy** نیز می‌توانند به‌طور پیش‌فرض به پورت ۵۳ لوکال‌هاست متصل شوند.
+- **یک فرآیند دیگر `dnsmasq`** که به پورت ۵۳ لوکال‌هاست متصل است می‌تواند با اشتراک‌گذاری اینترنت تداخل داشته باشد.
+- **یک سرور DHCP سفارشی** متصل به پورت ۶۷ نیز می‌تواند تداخل ایجاد کند. در مک‌اواس، بررسی کنید چه چیزی از پورت DHCP استفاده می‌کند با دستور `sudo lsof -iUDP:67 -n -P`؛ شما فقط باید `launchd` و `bootpd` را ببینید.
 
-If you use any of these, try quitting it and reproducing your problem before going further.
+اگر از هر یک از این موارد استفاده می‌کنید، سعی کنید قبل از ادامه کار، آن را ببندید و مشکل خود را مجدداً ایجاد کنید.
 
 
-## On macOS
+## در مک‌اواس (macOS)
 
 (networking-macos-launch)=
-### An instance won't start on macOS
+### یک نمونه در مک‌اواس شروع به کار نمی‌کند
 
-> I try running `multipass launch` and it fails. The error mentions it can't determine an IP address.
+> من سعی می‌کنم `multipass launch` را اجرا کنم و با شکست مواجه می‌شود. خطا به عدم توانایی در تعیین آدرس IP اشاره می‌کند.
 
-**What you'll see**
+**آنچه خواهید دید**
 
-A launch that fails with a message containing:
+یک راه‌اندازی ناموفق با پیامی حاوی:
 
 ```{code-block} text
 Unable to determine IP address
 ```
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-This usually means some networking configuration is incompatible, or there is interference from a firewall or VPN.
+این معمولاً به این معناست که برخی از پیکربندی‌های شبکه ناسازگار هستند، یا تداخلی از سوی فایروال یا VPN وجود دارد.
 
 ```{seealso}
-[How to troubleshoot launch/start issues](/how-to-guides/troubleshoot/troubleshoot-launch-start-issues).
+[نحوه عیب‌یابی مشکلات راه‌اندازی/شروع](/how-to-guides/troubleshoot/troubleshoot-launch-start-issues).
 ```
 
-**How to fix it**
+**نحوه رفع آن**
 
-Work through these one at a time, trying to launch again after each:
+این موارد را یک‌به‌یک انجام دهید و سعی کنید پس از هر بار، دوباره راه‌اندازی را امتحان کنید:
 
-1. **Check your firewall.** In your macOS Firewall settings, ensure it is **not** set to "Block all incoming connections", which stops the local service that gives your instance an address. (It is fine to block incoming connections specifically to `multipassd`.)
-2. **Check your VPN.** If you use a VPN, disconnect it and try again. See [Apps that commonly interfere with Multipass](#networking-interfering-apps).
-3. **Check Little Snitch** (or any similar per-app firewall). Its defaults are usually fine, but make sure it allows `mDNSResponder` and `bootpd`. If image downloads fail or you see `Unknown error` when running `multipass launch -vvv`, Little Snitch may be blocking `multipassd`'s network access (see [issue #1169](https://github.com/canonical/multipass/issues/1169)).
+1. **فایروال خود را بررسی کنید.** در تنظیمات فایروال مک‌اواس، مطمئن شوید که روی گزینه "Block all incoming connections" (مسدود کردن تمام اتصالات ورودی) تنظیم **نشده** باشد، زیرا این کار سرویس محلی که به نمونه شما آدرس می‌دهد را متوقف می‌کند. (مسدود کردن اتصالات ورودی به‌طور خاص برای `multipassd` مشکلی ندارد).
+2. **VPN خود را بررسی کنید.** اگر از VPN استفاده می‌کنید، آن را قطع کرده و دوباره امتحان کنید. به بخش [برنامه‌هایی که معمولاً با Multipass تداخل دارند](#networking-interfering-apps) مراجعه کنید.
+3. **Little Snitch** (یا هر فایروال مشابه به ازای هر برنامه) را بررسی کنید. تنظیمات پیش‌فرض آن معمولاً خوب هستند، اما مطمئن شوید که به `mDNSResponder` و `bootpd` اجازه می‌دهد. اگر دانلودهای تصویر با شکست مواجه شوند یا هنگام اجرای `multipass launch -vvv` خطای `Unknown error` را مشاهده کنید، ممکن است Little Snitch دسترسی شبکه `multipassd` را مسدود کرده باشد (به [موضوع شماره 1169](https://github.com/canonical/multipass/issues/1169) مراجعه کنید).
 
 (networking-macos-routing)=
-### You can't open a shell in your instance
+### نمی‌توانید یک شل (shell) در نمونه خود باز کنید
 
-> The instance is running, but `multipass shell` doesn't respond or won't connect.
+> نمونه در حال اجرا است، اما `multipass shell` پاسخ نمی‌دهد یا متصل نمی‌شود.
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-Your computer can't route traffic to the instance's network. This is most often caused by VPN software that takes control of the routing table.
+کامپیوتر شما نمی‌تواند ترافیک را به شبکه نمونه هدایت کند. این مشکل بیشتر اوقات توسط نرم‌افزار VPN ایجاد می‌شود که کنترل جدول مسیریابی (routing table) را به دست می‌گیرد.
 
-**How to fix it**
+**نحوه رفع آن**
 
-1. Add a route to the instance network by hand:
+1. یک مسیر به شبکه نمونه به‌صورت دستی اضافه کنید:
 
     ```{code-block} text
     sudo route -nv add -net 192.168.64.0/24 -interface bridge100
     ```
 
-2. If you get a `File exists` error, delete the existing route first and add it again:
+2. اگر خطای `File exists` دریافت کردید، ابتدا مسیر موجود را حذف کرده و دوباره آن را اضافه کنید:
 
     ```{code-block} text
     sudo route -nv delete -net 192.168.64.0/24
     sudo route -nv add -net 192.168.64.0/24 -interface bridge100
     ```
 
-If you use **Cisco AnyConnect**, it actively monitors the routing table and may undo your changes. Two options:
+اگر از **Cisco AnyConnect** استفاده می‌کنید، این برنامه به‌طور فعال جدول مسیریابی را مانیتور می‌کند و ممکن است تغییرات شما را خنثی کند. دو گزینه وجود دارد:
 
-- Use **OpenConnect** instead (`brew install openconnect`), which interferes with routes far less. Check with your IT department first, as your company policy may not allow it. There is also a [non-standard workaround](https://unix.stackexchange.com/questions/106304/route-add-no-longer-works-when-i-connected-to-vpn-via-cisco-anyconnect-client/501094#501094) if you must stay on AnyConnect.
-- Ask whether your VPN offers a **split tunnel** option, where your VPN administrator can mark a range of addresses to be excluded from the VPN. Cisco and Pulse Secure / Juniper Junos Pulse both support this.
+- به‌جای آن از **OpenConnect** استفاده کنید (`brew install openconnect`) که تداخل بسیار کمتری با مسیرها دارد. ابتدا با بخش فناوری اطلاعات (IT) خود مشورت کنید، زیرا ممکن است خط‌مشی شرکت شما اجازه ندهد. همچنین اگر حتماً باید از AnyConnect استفاده کنید، یک [راه‌حل غیر استاندارد](https://unix.stackexchange.com/questions/106304/route-add-no-longer-works-when-i-connected-to-vpn-via-cisco-anyconnect-client/501094#501094) وجود دارد.
+- بپرسید آیا VPN شما گزینه **اسپلیت تونل (split tunnel)** را ارائه می‌دهد یا خیر؛ در این صورت مدیر VPN شما می‌تواند محدوده‌ای از آدرس‌ها را برای مستثنی شدن از VPN علامت‌گذاری کند. Cisco و Pulse Secure / Juniper Junos Pulse هر دو از این قابلیت پشتیبانی می‌کنند.
 
-#### A workaround for VPN conflicts
+#### یک راه حل موقت برای تداخل‌های VPN
 
-This was reported in [issue #495](https://github.com/canonical/multipass/issues/495#issuecomment-448461250). Add the following line to `/etc/pf.conf`, after the `nat ...` line if there is one, otherwise at the end:
+این مورد در [موضوع شماره 495](https://github.com/canonical/multipass/issues/495#issuecomment-448461250) گزارش شده است. خط زیر را به فایل `/etc/pf.conf`، پس از خط `nat ...` (در صورت وجود) یا در غیر این صورت در انتهای فایل اضافه کنید:
 
 ```{code-block} text
 nat on utun1 from bridge100:network to any -> (utun1)
 ```
 
-Then reload the firewall rules:
+سپس قوانین فایروال را مجدداً بارگیری کنید:
 
 ```{code-block} text
 sudo pfctl -f /etc/pf.conf
 ```
 
-#### Use a different subnet
+#### استفاده از یک زیرشبکه متفاوت
 
-Since Multipass 1.17, each availability zone gets its own subnet from the `192.168.252.0/16` range. Multipass chooses these automatically and avoids ranges already in use, so conflicts are uncommon. If a zone's subnet does clash with your network, you can set a different one in the zone's configuration file.
+از Multipass نسخه 1.17 به بعد، هر منطقه دسترسی (availability zone) زیرشبکه خاص خود را از محدوده `192.168.252.0/16` دریافت می‌کند. Multipass این موارد را به‌طور خودکار انتخاب کرده و از محدوده‌هایی که قبلاً استفاده شده‌اند اجتناب می‌کند، بنابراین تداخل‌ها غیرمعمول هستند. اگر زیرشبکه یک منطقه با شبکه شما تداخل پیدا کرد، می‌توانید یک زیرشبکه دیگر را در فایل پیکربندی آن منطقه تنظیم کنید.
 
-To change a zone's subnet:
+برای تغییر زیرشبکه یک منطقه:
 
-1. List the current subnets to find the zone you want to change:
+1. زیرشبکه‌های فعلی را فهرست کنید تا منطقه‌ای را که می‌خواهید تغییر دهید پیدا کنید:
 
     ```{code-block} text
     multipass zones
@@ -134,28 +134,28 @@ To change a zone's subnet:
     zone3   Available     192.168.254.0/24
     ```
 
-2. Stop the Multipass daemon.
+2. دیمن Multipass را متوقف کنید.
 
-3. In the {ref}`Multipass data directory <how-to-guides-customise-multipass-configure-where-multipass-stores-external-data>`, open the zone's file under `zones/` (for example, `zones/zone1.json`) and set its `subnet` value to a free range.
+3. در {ref}`دایرکتوری داده Multipass <how-to-guides-customise-multipass-configure-where-multipass-stores-external-data>`، فایل مربوط به منطقه را در زیر مسیر `zones/` (مثلاً `zones/zone1.json`) باز کنید و مقدار `subnet` آن را روی یک محدوده آزاد تنظیم کنید.
 
-4. Start the Multipass daemon again.
+4. دیمن Multipass را دوباره راه‌اندازی کنید.
 
-Multipass reads these files at startup, so the new subnet takes effect once the daemon restarts. Note the original value before you change it, in case you want to revert.
+Multipass این فایل‌ها را در زمان راه‌اندازی می‌خواند، بنابراین پس از راه‌اندازی مجدد دیمن، زیرشبکه جدید اعمال می‌شود. مقدار اصلی را پیش از تغییر یادداشت کنید تا در صورت نیاز به بازنشانی، از آن استفاده کنید.
 
 (networking-macos-dns)=
-### Your instance can reach IP addresses, but not domain names
+### نمونه شما می‌تواند به آدرس‌های IP دسترسی پیدا کند، اما به نام دامنه خیر
 
-> I can open a shell in my instance, but commands that use domain names don't connect.
+> من می‌توانم یک شل در نمونه خود باز کنم، اما دستوراتی که از نام‌های دامنه استفاده می‌کنند متصل نمی‌شوند.
 
-**Step 1: Can the instance reach an IP address?**
+**مرحله ۱: آیا نمونه می‌تواند به یک آدرس IP دسترسی پیدا کند؟**
 
-Inside the instance, try to reach an address by its numbers:
+در داخل نمونه، سعی کنید با استفاده از اعداد به یک آدرس دسترسی پیدا کنید:
 
 ```{code-block} text
 ping 1.1.1.1
 ```
 
-If there's no connection, you'll see every packet lost:
+اگر ارتباطی وجود نداشته باشد، مشاهده خواهید کرد که تمام بسته‌ها از دست رفته‌اند:
 
 ```{code-block} text
 PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
@@ -165,7 +165,7 @@ PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
 ```
 
 ```{note}
-The macOS firewall can block the test messages that `ping` uses, which makes this test misleading. Just for this test, turn off **Stealth Mode** in **System Preferences > Security & Privacy > Firewall**.
+فایروال مک‌اواس می‌تواند پیام‌های تستی که `ping` استفاده می‌کند را مسدود کند، که این امر باعث گمراه‌کننده شدن این تست می‌شود. فقط برای همین تست، گزینه **Stealth Mode** را در مسیر **System Preferences > Security & Privacy > Firewall** خاموش کنید.
 ```
 
 ```{figure} /images/multipass-security-privacy.jpg
@@ -173,7 +173,7 @@ The macOS firewall can block the test messages that `ping` uses, which makes thi
    :alt: Security & Privacy
 ```
 
-With Stealth Mode off, a working IP connection looks like this:
+با خاموش بودن حالت Stealth Mode، یک اتصال IP کاری به این شکل خواهد بود:
 
 ```{code-block} text
 PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
@@ -185,19 +185,19 @@ PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
 3 packets transmitted, 3 received, 0% packet loss, time 2143ms
 ```
 
-If the test still fails, stop here: the DNS checks below apply only when the instance can reach an IP address.
+اگر تست همچنان با شکست مواجه شد، در اینجا متوقف شوید: بررسی‌های DNS زیر تنها زمانی اعمال می‌شوند که نمونه بتواند به یک آدرس IP دسترسی پیدا کند.
 
-If this works, the instance can reach IP addresses, but **DNS resolution** is broken. Continue below.
+اگر این کار کرد، نمونه می‌تواند به آدرس‌های IP برسد، اما **وضوح DNS (نام‌گشایی)** خراب است. ادامه مطلب را بخوانید.
 
-**Step 2: Is name resolution broken?**
+**مرحله ۲: آیا نام‌گشایی خراب است؟**
 
-Still inside the instance, ask the zone gateway (for example, `192.168.252.1` for `zone1`) to look up a name:
+همچنان در داخل نمونه، از دروازه (gateway) منطقه (برای مثال، `192.168.252.1` برای `zone1`) بخواهید که یک نام را جستجو کند:
 
 ```{code-block} text
 dig @192.168.252.1 google.ie
 ```
 
-If it's broken, the request times out:
+اگر خراب باشد، درخواست به پایان زمان (timeout) می‌رسد:
 
 ```{code-block} text
 ; <<>> DiG 9.10.3-P4-Ubuntu <<>> google.ie
@@ -205,28 +205,28 @@ If it's broken, the request times out:
 ;; connection timed out; no servers could be reached
 ```
 
-To confirm the problem is the built-in resolver and not the wider internet, ask a public resolver directly:
+برای تأیید اینکه مشکل از حل‌کننده (resolver) داخلی است و نه اینترنت کلی، مستقیماً از یک حل‌کننده عمومی بپرسید:
 
 ```{code-block} text
 dig @1.1.1.1 google.ie
 ```
 
-If that one succeeds (you get an `ANSWER SECTION` with an address), then your instance's connection is fine and the macOS **Internet Sharing** name resolver is the culprit.
+اگر آن درخواست موفقیت‌آمیز بود (یک بخش `ANSWER SECTION` با یک آدرس دریافت کردید)، پس اتصال نمونه شما مشکلی ندارد و مقصر اصلی حل‌کننده نام **اشتراک‌گذاری اینترنت (Internet Sharing)** در مک‌اواس است.
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-The built-in resolver, `mDNSResponder`, listens on port 53. If another program has taken that port, name resolution inside your instance breaks.
+حل‌کننده داخلی، یعنی `mDNSResponder`، روی پورت ۵۳ گوش می‌دهد. اگر برنامه‌ی دیگری آن پورت را اشغال کرده باشد، نام‌گشایی در داخل نمونه شما خراب می‌شود.
 
-**How to fix it**
+**نحوه رفع آن**
 
-1. If you use Little Snitch or a similar per-app firewall, make sure `mDNSResponder` is allowed to make outgoing connections. The built-in macOS firewall should not block it.
-2. Check what is using port 53 on your computer:
+1. اگر از Little Snitch یا یک فایروال مشابه به ازای هر برنامه استفاده می‌کنید، مطمئن شوید که به `mDNSResponder` اجازه برقراری اتصالات خروجی داده شده است. فایروال داخلی مک‌اواس نباید آن را مسدود کند.
+2. بررسی کنید چه چیزی از پورت ۵۳ روی کامپیوتر شما استفاده می‌کند:
 
     ```{code-block} text
     sudo lsof -iTCP:53 -iUDP:53 -n -P
     ```
 
-    While an instance is running, you should see **only** `mDNSResponder`:
+    در حالی که یک نمونه در حال اجرا است، شما باید **فقط** `mDNSResponder` را ببینید:
 
     ```{code-block} text
     COMMAND   PID       	USER   FD   TYPE         	DEVICE SIZE/OFF NODE NAME
@@ -236,109 +236,109 @@ The built-in resolver, `mDNSResponder`, listens on port 53. If another program h
     mDNSRespo 191 _mdnsresponder   55u  IPv6 0xa89d451b9e2e200f  	0t0  TCP *:53 (LISTEN)
     ```
 
-    If no instance is running and Internet Sharing is off, the command returns nothing. **Any other program in this list** is conflicting with Internet Sharing and breaking your instance's DNS; quit it. See [Apps that commonly interfere with Multipass](#networking-interfering-apps).
+    اگر هیچ نمونه‌ای در حال اجرا نباشد و اشتراک‌گذاری اینترنت خاموش باشد، دستور چیزی برنمی‌گرداند. **هر برنامه دیگری در این فهرست** با اشتراک‌گذاری اینترنت تداخل دارد و DNS نمونه شما را خراب می‌کند؛ آن را ببندید. به بخش [برنامه‌هایی که معمولاً با Multipass تداخل دارند](#networking-interfering-apps) مراجعه کنید.
 
-**If you can't remove the conflicting program**
+**اگر نمی‌توانید برنامه تداخل‌کننده را حذف کنید**
 
-You can point the instance at a public resolver instead:
+می‌توانید نمونه را به جای آن به یک حل‌کننده عمومی هدایت کنید:
 
-1. Inside the instance, add this line to `/etc/resolv.conf`:
+1. در داخل نمونه، این خط را به `/etc/resolv.conf` اضافه کنید:
 
     ```{code-block} text
     nameserver 1.1.1.1
     ```
 
-    (`1.1.1.1` is a free resolver from Cloudflare; use any you prefer.)
-2. To make this automatic on every new instance, use a [custom cloud-init file that sets `/etc/resolv.conf`](https://cloudinit.readthedocs.io/en/latest/reference/yaml_examples/resolv_conf.html) at first boot.
+    (`1.1.1.1` یک حل‌کننده رایگان از Cloudflare است؛ از هر کدام که ترجیح می‌دهید استفاده کنید.)
+2. برای خودکار کردن این کار در هر نمونه جدید، از یک [فایل cloud-init سفارشی که `/etc/resolv.conf` را تنظیم می‌کند](https://cloudinit.readthedocs.io/en/latest/reference/yaml_examples/resolv_conf.html) در اولین بوت استفاده کنید.
 
 (networking-macos-extra-ips)=
-### Extra IP addresses aren't reachable
+### آدرس‌های IP اضافی قابل دسترس نیستند
 
-> I added an extra IP address to my instance, but nothing on the network can reach it.
+> من یک آدرس IP اضافی به نمونه خود اضافه کردم، اما هیچ‌چیز در شبکه نمی‌تواند به آن دسترسی پیدا کند.
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-On macOS, the Multipass network only allows through the single IP address it originally assigned to each instance. If you add another address (an "IP alias"), requests for it get out but the replies are filtered, so the address never answers.
+در مک‌اواس، شبکه Multipass فقط اجازه عبور به تک آدرس IP که در ابتدا به هر نمونه اختصاص داده است را می‌دهد. اگر آدرس دیگری (یک "نام مستعار IP" یا IP alias) اضافه کنید، درخواست‌های مربوط به آن خارج می‌شوند اما پاسخ‌ها فیلتر می‌شوند، بنابراین آدرس هرگز پاسخ نمی‌دهد.
 
-This means tools that depend on extra IP addresses, such as [MetalLB](https://metallb.universe.tf/) under [MicroK8s](https://microk8s.io/), won't work on macOS.
+این بدان معناست که ابزارهایی که به آدرس‌های IP اضافی وابسته‌اند، مانند [MetalLB](https://metallb.universe.tf/) تحت [MicroK8s](https://microk8s.io/)، روی مک‌اواس کار نخواهند کرد.
 
-**What to do**
+**چه باید کرد**
 
-There is no documented Multipass fix for additional IP addresses on macOS. Avoid relying on additional IP addresses for macOS instances.
+هیچ راه‌حل مستندی از سوی Multipass برای آدرس‌های IP اضافی در مک‌اواس وجود ندارد. از اتکا به آدرس‌های IP اضافی برای نمونه‌های مک‌اواس خودداری کنید.
 
 (networking-macos-update)=
-### Networking stopped after a macOS update
+### شبکه پس از به‌روزرسانی مک‌اواس متوقف شد
 
-> Everything worked before. I updated macOS, and now my instances can't connect.
+> همه چیز قبلاً کار می‌کرد. من مک‌اواس را به‌روزرسانی کردم و اکنون نمونه‌های من نمی‌توانند متصل شوند.
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-A macOS update (this was first seen with 12.4, but can happen on other versions too) changes the firewall. If instances were still running during the update, the firewall can end up blocking them: Apple's `bootpd` service appears to stop answering address requests.
+یک به‌روزرسانی مک‌اواس (این مورد اولین بار در نسخه 12.4 مشاهده شد، اما می‌تواند در نسخه‌های دیگر نیز رخ دهد) فایروال را تغییر می‌دهد. اگر نمونه‌ها در طول به‌روزرسانی همچنان در حال اجرا بودند، فایروال ممکن است در نهایت آن‌ها را مسدود کند: سرویس `bootpd` اپل به نظر می‌رسد پاسخگویی به درخواست‌های آدرس را متوقف می‌کند.
 
-**How to fix it**
+**نحوه رفع آن**
 
-Try these in order (see [issue #2387](https://github.com/canonical/multipass/issues/2387) for the full discussion):
+این موارد را به‌ترتیب امتحان کنید (برای بحث کامل به [موضوع شماره 2387](https://github.com/canonical/multipass/issues/2387) مراجعه کنید):
 
-1. Restart your computer.
-2. Turn Internet Sharing and/or the firewall off and then on again.
-3. In the firewall settings, allow incoming connections for the driver (QEMU) and for Multipass.
+1. کامپیوتر خود را مجدداً راه‌اندازی کنید.
+2. اشتراک‌گذاری اینترنت (Internet Sharing) و/یا فایروال را خاموش و دوباره روشن کنید.
+3. در تنظیمات فایروال، اتصالات ورودی را برای درایور (QEMU) و برای Multipass مجاز کنید.
 
 ---
 
-## On Windows
+## در ویندوز
 
 (networking-windows-security-software)=
-### Your security software is blocking instances
+### نرم‌افزار امنیتی شما نمونه‌ها را مسدود می‌کند
 
-> My connectivity is unreliable, and I run anti-virus or network security software.
+> اتصال من ناپایدار است و من نرم‌افزار ضد ویروس یا امنیت شبکه را اجرا می‌کنم.
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-Anti-virus and network security tools aren't always aware of virtual machines and can block their traffic. Known examples include Symantec, ESET, Kaspersky, and Malwarebytes.
+ابزارهای ضد ویروس و امنیت شبکه همیشه از ماشین‌های مجازی آگاه نیستند و می‌توانند ترافیک آن‌ها را مسدود کنند. نمونه‌های شناخته‌شده شامل Symantec، ESET، Kaspersky و Malwarebytes هستند.
 
-**How to fix it**
+**نحوه رفع آن**
 
-If you're having connectivity issues, temporarily disabling this software to test can result in a positive outcome.
+اگر با مشکلات اتصال مواجه هستید، غیرفعال کردن موقت این نرم‌افزار برای تست می‌تواند نتیجه مثبتی به همراه داشته باشد.
 
 (networking-windows-wifi)=
-### Slow Wi-Fi upload speeds
+### سرعت آپلود کند وای‌فای
 
-> I created an External Switch on my Wi-Fi adapter in Hyper-V, and now my upload speed has dropped to around 1 Mbit/s.
+> من یک سوییچ خارجی (External Switch) روی آابتور وای‌فای خود در Hyper-V ایجاد کردم و اکنون سرعت آپلود من به حدود ۱ مگابیت بر ثانیه کاهش یافته است.
 
-**What's happening**
+**چه اتفاقی در حال رخ دادن است**
 
-This is a long-standing Windows networking limitation: certain network "offload" features interfere with Hyper-V's virtual networking and cripple upload speed. The fix is to switch off those features for the virtual adapter.
+این یک محدودیت قدیمی در شبکه ویندوز است: برخی از ویژگی‌های "offload" شبکه با شبکه مجازی Hyper-V تداخل پیدا کرده و سرعت آپلود را مختل می‌کنند. راه‌حل این است که آن ویژگی‌ها را برای آداپتور مجازی خاموش کنید.
 
-**How to fix it**
+**نحوه رفع آن**
 
-1. Open **Device Manager**.
-2. Expand **Network Adapters**.
-3. Find **Hyper-V Virtual Ethernet Adapter #N** (where *N* is the one connected to Wi-Fi).
-4. Right-click it and choose **Properties**.
-5. Go to the **Advanced** tab.
-6. Find and disable both of these:
+1. **Device Manager** را باز کنید.
+2. بخش **Network Adapters** را باز کنید.
+3. گزینه **Hyper-V Virtual Ethernet Adapter #N** (که در آن *N* همان آداپتور متصل به وای‌فای است) را پیدا کنید.
+4. روی آن راست‌کلیک کرده و **Properties** را انتخاب کنید.
+5. به تب **Advanced** بروید.
+6. هر دو مورد زیر را پیدا کرده و غیرفعال کنید:
    - **Large Send Offload v2 (IPv4)**
    - **Large Send Offload v2 (IPv6)**
-7. Click **OK**, then restart your networking or your machine if needed.
+7. روی **OK** کلیک کنید، سپس در صورت نیاز شبکه یا سیستم خود را مجدداً راه‌اندازی کنید.
 
 ---
 
 (networking-background)=
-## How Multipass networking works
+## نحوه کارکرد شبکه در Multipass
 
-This background information can help if you need to understand why the previous troubleshooting steps mention specific host services, address ranges, or switches.
+این اطلاعات پس‌زمینه می‌تواند کمک کند اگر نیاز دارید بفهمید چرا مراحل عیب‌یابی قبلی به سرویس‌های خاص میزبان، محدوده‌های آدرس یا سوییچ‌ها اشاره می‌کنند.
 
 (networking-macos-background)=
-### macOS
+### مک‌اواس (macOS)
 
-On macOS, Multipass uses Apple's built-in **Internet Sharing** feature to give your instances a network. When you create an instance, macOS:
+در مک‌اواس، Multipass از ویژگی داخلی **اشتراک‌گذاری اینترنت (Internet Sharing)** اپل استفاده می‌کند تا به نمونه‌های شما شبکه بدهد. وقتی یک نمونه ایجاد می‌کنید، مک‌اواس:
 
-1. Creates a private network and connects each instance to it. Multipass draws addresses from the `192.168.252.0/16` range, assigning a `/24` subnet to each availability zone: `192.168.252.0/24` for `zone1`, `192.168.253.0/24` for `zone2`, and `192.168.254.0/24` for `zone3`.
-2. Hands out IP addresses and resolves names on that network from the first address of the zone's subnet (for example, `192.168.252.1` for `zone1`), using Apple's own `bootpd` and `mDNSResponder` services.
+1. یک شبکه خصوصی ایجاد کرده و هر نمونه را به آن متصل می‌کند. Multipass آدرس‌ها را از محدوده `192.168.252.0/16` برمی‌دارد و یک زیرشبکه `/24` به هر منطقه دسترسی اختصاص می‌دهد: `192.168.252.0/24` برای `zone1`، `192.168.253.0/24` برای `zone2` و `192.168.254.0/24` برای `zone3`.
+2. آدرس‌های IP را توزیع کرده و نام‌ها را در آن شبکه از اولین آدرس زیرشبکه منطقه (برای مثال، `192.168.252.1` برای `zone1`) با استفاده از سرویس‌های اختصاصی `bootpd` و `mDNSResponder` اپل حل‌وفصل می‌کند.
 
-In **System Preferences > Sharing**, **Internet Sharing** may appear switched off. That's normal; it still runs in the background for your instances.
+در **System Preferences > Sharing**، ممکن است گزینه **Internet Sharing** خاموش به نظر برسد. این طبیعی است؛ آن همچنان در پس‌زمینه برای نمونه‌های شما در حال اجرا است.
 
 (networking-windows-background)=
-### Windows
+### ویندوز
 
-On Windows, Multipass uses the built-in **Hyper-V** virtualization platform and its **Default Switch**. That switch uses Windows **Internet Sharing** to give your instances their IP addresses and name resolution.
+در ویندوز، Multipass از پلتفرم مجازی‌سازی داخلی **Hyper-V** و **Default Switch** آن استفاده می‌کند. آن سوییچ از **اشتراک‌گذاری اینترنت (Internet Sharing)** ویندوز برای دادن آدرس‌های IP و نام‌گشایی به نمونه‌های شما استفاده می‌کند.

@@ -1,57 +1,57 @@
 (how-to-guides-manage-instances-use-instance-command-aliases)=
-# Use instance command aliases
+# استفاده از نام‌های مستعار دستورهای نمونه
 
-> See also: [Instance](explanation-instance).
+> همچنین ببینید: [نمونه](explanation-instance).
 
-This guide demonstrates how to create, list, run and remove aliases for commands running inside an instance.
+این راهنما نحوه ایجاد، فهرست‌کردن، اجرا و حذف نام‌های مستعار (alias) برای دستورهایی که در یک نمونه اجرا می‌شوند را نشان می‌دهد.
 
-## Create an alias
+## ایجاد یک نام مستعار
 
-> See also: [`alias`](reference-command-line-interface-alias)
+> همچنین ببینید: [`alias`](reference-command-line-interface-alias)
 
-To create an alias that runs a command on a given instance, use the [`alias`](reference-command-line-interface-alias) command. The code below uses this command to create an alias `lscc` that will run the command `ls` inside an instance `crazy-cat`:
+برای ایجاد یک نام مستعار که دستوری را روی یک نمونه مشخص اجرا می‌کند، از دستور [`alias`](reference-command-line-interface-alias) استفاده کنید. کد زیر از این دستور برای ایجاد نام مستعار `lscc` استفاده می‌کند که دستور `ls` را در داخل نمونه `crazy-cat` اجرا خواهد کرد:
 
 ```{code-block} text
 multipass alias crazy-cat:ls lscc
 ```
 
-After running this command, the alias `lscc` is defined as running the command `ls` on the instance `crazy-cat`. If the alias name `lscc` is omitted, the alias name defaults to the name of the command to run (`ls` in this case).
+پس از اجرای این دستور، نام مستعار `lscc` به گونه‌ای تعریف می‌شود که دستور `ls` را روی نمونه `crazy-cat` اجرا کند. اگر نام مستعار `lscc` ذکر نشود، نام مستعار به‌طور پیش‌فرض همان نام دستوری خواهد شد که باید اجرا شود (در اینجا `ls`).
 
-### Working directory mapping
+### نگاشت دایرکتوری کاری
 
-By default, if the host folder on which you are running an alias is mounted on the instance, the working directory on the instance is changed to the mounted directory. To avoid this behaviour, use the option `--no-map-working-directory` when defining the alias; for example:
+به‌طور پیش‌فرض، اگر پوشه میزبانی که نام مستعار را روی آن اجرا می‌کنید در نمونه متصل (mount) شده باشد، دایرکتوری کاری در نمونه به دایرکتوری متصل‌شده تغییر می‌کند. برای جلوگیری از این رفتار، هنگام تعریف نام مستعار از گزینه `--no-map-working-directory` استفاده کنید؛ برای مثال:
 
 ```{code-block} text
 multipass alias crazy-cat:pwd pwdcc --no-map-working-directory
 ```
 
-### Alias contexts
+### زمینه‌های نام مستعار (Alias contexts)
 
-> See also: [`prefer`](reference-command-line-interface-prefer)
+> همچنین ببینید: [`prefer`](reference-command-line-interface-prefer)
 
 ```{caution}
-Context switching and the `prefer` command are deprecated. Only the `default` context remains active. Existing non-default contexts are inactive, even if one was selected before upgrading.
+تغییر زمینه و دستور `prefer` منسوخ شده‌اند. فقط زمینه `default` فعال باقی می‌ماند. زمینه‌های غیرپیش‌فرض موجود غیرفعال هستند، حتی اگر یکی از آن‌ها قبل از ارتقا انتخاب شده باشد.
 ```
 
-Contexts are sets of aliases. Multipass keeps existing non-default contexts and their definitions so that you can inspect and recreate aliases, but those aliases cannot run. This applies to both `multipass <alias>` and alias scripts on your `PATH`, including context-qualified names.
+زمینه‌ها مجموعه‌ای از نام‌های مستعار هستند. Multipass زمینه‌های غیرپیش‌فرض موجود و تعاریف آن‌ها را حفظ می‌کند تا بتوانید نام‌های مستعار را بررسی و بازآفرینی کنید، اما آن نام‌های مستعار نمی‌توانند اجرا شوند. این موضوع هم برای `multipass <alias>` و هم برای اسکریپت‌های نام مستعار روی `PATH` شما، از جمله نام‌های واجد شرایطِ زمینه، اعمال می‌شود.
 
-To migrate an inactive alias, use `multipass aliases` to find its instance, command, and working-directory setting. For example, recreate an alias `secondary.lscc` that runs `ls` on `cozy-canary` with a unique name:
+برای انتقال یک نام مستعار غیرفعال، از `multipass aliases` برای یافتن نمونه، دستور و تنظیمات دایرکتوری کاری آن استفاده کنید. برای مثال، نام مستعار `secondary.lscc` را که `ls` را روی `cozy-canary` اجرا می‌کند، با یک نام یکتا بازآفرینی کنید:
 
 ```{code-block} text
 multipass alias cozy-canary:ls ls-secondary
 ```
 
-The new alias belongs to `default` and can be run with `multipass ls-secondary`. If the original working-directory setting is `default`, include `--no-map-working-directory` when recreating it.
+نام مستعار جدید متعلق به `default` است و می‌تواند با `multipass ls-secondary` اجرا شود. اگر تنظیمات دایرکتوری کاری اصلی `default` است، هنگام بازآفرینی آن `--no-map-working-directory` را بگنجانید.
 
-The inactive definition remains available until you remove it, for example with `multipass unalias secondary.lscc`. `multipass prefer` reports an error and cannot reactivate contexts.
+تعریف غیرفعال تا زمانی که آن را حذف نکنید (مثلاً با `multipass unalias secondary.lscc`) در دسترس می‌ماند. `multipass prefer` یک خطا گزارش می‌کند و نمی‌تواند زمینه‌ها را دوباره فعال کند.
 
-## List the existing aliases
+## فهرست‌کردن نام‌های مستعار موجود
 
-> See also: [`aliases`](reference-command-line-interface-aliases)
+> همچنین ببینید: [`aliases`](reference-command-line-interface-aliases)
 
-To see the list of aliases defined so far, use the `multipass aliases` command.
+برای مشاهده فهرست نام‌های مستعار تعریف‌شده تا این لحظه، از دستور `multipass aliases` استفاده کنید.
 
-The output will be similar to the following:
+خروجی چیزی مشابه زیر خواهد بود:
 
 ```{code-block} text
 Alias   Instance      Command   Context     Working directory   Context status
@@ -60,39 +60,39 @@ pwdcc   crazy-cat     pwd       default*    default             active
 lscc    cozy-canary   ls        secondary   map                 inactive
 ```
 
-The active `default` context is marked with an asterisk. The `Context status` column distinguishes usable aliases in `default` from retained definitions in inactive contexts.
+زمینه فعال `default` با یک ستاره مشخص شده است. ستون `Context status` نام‌های مستعار قابل‌استفاده در `default` را از تعاریف حفظ‌شده در زمینه‌های غیرفعال متمایز می‌کند.
 
-The column `Working directory` tells us on which directory of the host the alias will be run. The value `default` means that the alias will be run in the instance default working directory (normally, `/home/ubuntu`). The value `map` means that, in case the host directory from which the user calls the alias is mounted on the instance, the alias will be run on the mounted directory on the instance. The value will be `default` only if the `--no-map-working-directory` argument is present at alias creation.
+ستون `Working directory` به ما می‌گوید که نام مستعار روی کدام دایرکتوری میزبان اجرا خواهد شد. مقدار `default` به این معناست که نام مستعار در دایرکتوری کاری پیش‌فرض نمونه (معمولاً `/home/ubuntu`) اجرا خواهد شد. مقدار `map` به این معناست که اگر دایرکتوری میزبانی که کاربر نام مستعار را از آن فراخوانی می‌کند روی نمونه متصل شده باشد، نام مستعار روی دایرکتوری متصل‌شده در نمونه اجرا خواهد شد. مقدار تنها در صورتی `default` خواهد بود که آرگومان `--no-map-working-directory` در هنگام ایجاد نام مستعار حضور داشته باشد.
 
-## Run an alias
+## اجرای یک نام مستعار
 
-There are two ways to run an alias:
+دو روش برای اجرای یک نام مستعار وجود دارد:
 * `multipass <alias>`
 * `<alias>`
 
 ### `multipass <alias>`
 
-The first way of running an alias is invoking it with `multipass <alias>`, for example:
+اولین روش اجرای یک نام مستعار، فراخوانی آن با `multipass <alias>` است، برای مثال:
 
 ```{code-block} text
 multipass lscc
 ```
 
-This command opens a shell into the instance `crazy-cat`, runs `ls` and returns to the host command line, as if it was an `exec` command. The alias in `default` runs; the definition with the same name in the inactive `secondary` context cannot run.
+این دستور یک شل (shell) به درون نمونه `crazy-cat` باز می‌کند، `ls` را اجرا می‌کند و به خط فرمان میزبان بازمی‌گردد، درست مانند اینکه یک دستور `exec` باشد. نام مستعار موجود در `default` اجرا می‌شود؛ تعریف با همان نام در زمینه غیرفعال `secondary` نمی‌تواند اجرا شود.
 
-You can also use the fully-qualified name of an alias in `default`:
+همچنین می‌توانید از نام کامل (fully-qualified) یک نام مستعار در `default` استفاده کنید:
 
 ```{code-block} text
 multipass default.lscc
 ```
 
-Arguments are also supported, provided you separate any options with `--`:
+آرگومان‌ها نیز پشتیبانی می‌شوند، به شرطی که هرگونه گزینه را با `--` جدا کنید:
 
 ```{code-block} text
 multipass lscc -- -l
 ```
 
-or:
+یا:
 
 ```{code-block} text
 multipass default.lscc -- -l
@@ -100,20 +100,20 @@ multipass default.lscc -- -l
 
 ### `<alias>`
 
-The second way of running an alias is a two-step process:
+روش دوم اجرای یک نام مستعار یک فرآیند دو مرحله‌ای است:
 
-1. Add the Multipass alias script folder to the system path.
-2. Run the alias.
+1. افزودن پوشه اسکریپت نام مستعار Multipass به مسیر سیستم (system path).
+2. اجرای نام مستعار.
 
-#### Add the Multipass alias script folder to the system path
+#### افزودن پوشه اسکریپت نام مستعار Multipass به مسیر سیستم
 
-The instructions to add the Multipass alias script folder to the system path are displayed the first time you create an alias, and vary for each platform. For instance, when you run the command:
+دستورالعمل‌های افزودن پوشه اسکریپت نام مستعار Multipass به مسیر سیستم، اولین باری که یک نام مستعار ایجاد می‌کنید نمایش داده می‌شوند و برای هر پلتفرم متفاوت هستند. برای مثال، وقتی دستور زیر را اجرا می‌کنید:
 
 ```{code-block} text
 multipass alias crazy-cat:ls lscc
 ```
 
-the following output is displayed:
+خروجی زیر نمایش داده می‌شود:
 
 ```{code-block} text
 You'll need to add this to your shell configuration (.bashrc, .zshrc or so) for
@@ -124,33 +124,33 @@ PATH="$PATH:/home/user/snap/multipass/common/bin"
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس (Linux)
 
-On Linux, you'll have to edit the shell configuration file. In most Linux distributions, the shell used by default is `bash`. You can configure this option by editing the file `.bashrc` in the user's home directory using a text editor; for example:
+در لینوکس، باید فایل پیکربندی شل را ویرایش کنید. در بیشتر توزیع‌های لینوکس، شل پیش‌فرض `bash` است. می‌توانید این گزینه را با ویرایش فایل `.bashrc` در دایرکتوری خانگی (home) کاربر با استفاده از یک ویرایشگر متن پیکربندی کنید؛ برای مثال:
 
 ```{code-block} text
 nano ~/.bashrc
 ```
 
-You can modify the path by appending a line to the `.bashrc` file, such as:
+می‌توانید مسیر را با افزودن یک خط به فایل `.bashrc` اصلاح کنید، مانند:
 
 ```{code-block} text
 export PATH="$PATH:/home/user/snap/multipass/common/bin"
 ```
 
 ```{note}
-Remember to replace the correct folder, as indicated in the output of the Multipass command above, and to restart the shell when done.
+به یاد داشته باشید که پوشه صحیح را، همان‌طور که در خروجی دستور Multipass در بالا نشان داده شده است، جایگزین کنید و پس از اتمام کار، شل را مجدداً راه‌اندازی کنید.
 
-If your shell is `zsh` and not `bash`, the file to modify is `.zshrc` instead of `.bashrc`. The procedure is the same.
+اگر شل شما `zsh` است و نه `bash`, فایلی که باید تغییر کند `.zshrc` به جای `.bashrc` است. رویه کار یکسان است.
 ```
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اوس (macOS)
 
-On macOS, you'll have to edit the shell configuration file. The shell used by default is `zsh`. You can configure this option by editing the file `.zshrc` in the user's home directory using a text editor.
+در مک‌اوس، باید فایل پیکربندی شل را ویرایش کنید. شل پیش‌فرض `zsh` است. می‌توانید این گزینه را با ویرایش فایل `.zshrc` در دایرکتوری خانگی کاربر با استفاده از یک ویرایشگر متن پیکربندی کنید.
 
-You can modify the path by appending a line to the `.zshrc` file, such as:
+می‌توانید مسیر را با افزودن یک خط به فایل `.zshrc` اصلاح کنید، مانند:
 
 
 ```{code-block} text
@@ -158,14 +158,14 @@ export PATH="$PATH:/Users/<username>/Library/Application Support/multipass/bin"
 ```
 
 ```{note}
-Remember to replace the correct folder, as indicated in the output of the Multipass command above, and to restart the shell when done.
+به یاد داشته باشید که پوشه صحیح را، همان‌طور که در خروجی دستور Multipass در بالا نشان داده شده است، جایگزین کنید و پس از اتمام کار، شل را مجدداً راه‌اندازی کنید.
 ```
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز (Windows)
 
-On Windows, to make the change permanent, use PowerShell to store the old system path, add the alias folder to it, and store the new path:
+در ویندوز، برای دائمی کردن تغییر، از PowerShell برای ذخیره مسیر سیستم قدیمی، افزودن پوشه نام مستعار به آن و ذخیره مسیر جدید استفاده کنید:
 
 ```{code-block} text
 $old_path = (Get-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session Manager\Environment' -Name PATH).path
@@ -173,62 +173,62 @@ $new_path = “$old_path;C:\Users\<user>\AppData\Local\Multipass\bin”
 Set-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session Manager\Environment' -Name PATH -Value $new_path
 ```
 
-Don't forget to restart your terminal. The folder is now permanently added to your path, and Multipass can now run aliases just invoking their name.
+فراموش نکنید ترمینال خود را مجدداً راه‌اندازی کنید. اکنون این پوشه به‌طور دائم به مسیر شما اضافه شده است و Multipass می‌تواند نام‌های مستعار را صرفاً با فراخوانی نام آن‌ها اجرا کند.
 
 ````
 
 `````
 
-#### Run the alias
+#### اجرای نام مستعار
 
-Once you've added the alias folder to the system path, you can run it directly from the command line, without the need to also mention `multipass`; for example:
+هنگامی که پوشه نام مستعار را به مسیر سیستم اضافه کردید، می‌توانید آن را مستقیماً از خط فرمان و بدون نیاز به ذکر نام `multipass` اجرا کنید؛ برای مثال:
 
 ```{code-block} text
 lscc
 ```
 
-or:
+یا:
 
 ```{code-block} text
 default.lscc
 ```
 
-Since the path has been added to the system path, this command is equivalent to `multipass lscc`. Arguments are also supported, without the need for `--`:
+از آنجا که مسیر به مسیر سیستم اضافه شده است، این دستور معادل `multipass lscc` است. آرگومان‌ها نیز پشتیبانی می‌شوند، بدون نیاز به `--`:
 
 ```{code-block} text
 lscc -l
 ```
 
-## Remove an alias
+## حذف یک نام مستعار
 
-> See also: [`unalias`](reference-command-line-interface-unalias)
+> همچنین ببینید: [`unalias`](reference-command-line-interface-unalias)
 
-Finally, to remove the alias `lscc`, run the following command:
+در نهایت، برای حذف نام مستعار `lscc`، دستور زیر را اجرا کنید:
 
 ```{code-block} text
 multipass unalias lscc
 ```
 
-or:
+یا:
 
 ```{code-block} text
 multipass unalias default.lscc
 ```
 
-The `unalias` command accepts many arguments, specifying more than one alias to remove. For example, you can remove both aliases `lscc` and `pwdcc` at once:
+دستور `unalias` آرگومان‌های زیادی را می‌پذیرد و به شما اجازه می‌دهد بیش از یک نام مستعار را برای حذف مشخص کنید. برای مثال، می‌توانید هر دو نام مستعار `lscc` و `pwdcc` را همزمان حذف کنید:
 
 ```{code-block} text
 multipass unalias lscc pwdcc
 ```
 
-You can also use the `--all` option to remove all the defined aliases at once, including those in inactive contexts:
+همچنین می‌توانید از گزینه `--all` برای حذف یکجای تمام نام‌های مستعار تعریف‌شده، از جمله موارد موجود در زمینه‌های غیرفعال، استفاده کنید:
 
 ```{code-block} text
 multipass unalias --all
 ```
 
 ```{note}
-Aliases are also removed when the instance for which they were defined is deleted. This means that `multipass delete crazy-cat` will also remove the aliases `lscc` and `pwdcc`.
+نام‌های مستعار همچنین زمانی که نمونه‌ای که برای آن تعریف شده‌اند حذف می‌شود، پاک می‌شوند. این یعنی `multipass delete crazy-cat` نام‌های مستعار `lscc` و `pwdcc` را نیز حذف خواهد کرد.
 ```
 
 <!-- Discourse contributors

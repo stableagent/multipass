@@ -1,33 +1,33 @@
 (explanation-security-cryptography)=
-# Cryptography
+# رمزنگاری
 
-Multipass uses cryptography to protect the communication between its components, to authenticate users, and to verify downloaded images. It works out of the box and there is nothing to configure by the user.
+مالتی‌پاس (Multipass) از رمزنگاری برای محافظت از ارتباطات بین اجزای خود، احراز هویت کاربران و تأیید تصاویر دانلودشده استفاده می‌کند. این ابزار بلافاصله پس از نصب آماده به کار است و نیازی به هیچ‌گونه پیکربندی توسط کاربر ندارد.
 
-Cryptography technology in use within Multipass:
+فناوری‌های رمزنگاری مورد استفاده در مالتی‌پاس:
 
-| Where | What it protects | Technology |
-| ----- | ---------------- | ---------- |
-| Client and daemon | Commands, payloads, and credentials | TLS through gRPC. Clients and the daemon identify themselves with X.509 certificates using EC P-256 keys, signed with SHA-256. |
-| Daemon and instances | Commands the daemon runs inside instances, for example during `launch`, `info`, and `stop`, plus `multipass shell`, `exec`, and `transfer` | SSH with a 2048-bit RSA key that Multipass generates. Ciphers: ChaCha20-Poly1305, with AES-256-CTR as a fallback. |
-| Classic mounts | Files shared with an instance | SFTP over the same SSH connection. |
-| Native mounts | Files shared with an instance | 9P on QEMU and SMB on Hyper-V. Multipass does not add encryption to these, but their traffic stays on the host machine. |
-| Image downloads | Images and image metadata | HTTPS with certificate validation. |
-| Image integrity | Downloaded images | SHA-256 or SHA-512 checksum, when the image source provides one. The image is discarded if it does not match. |
+| کجا | چه چیزی را محافظت می‌کند | فناوری |
+| --- | ------------------------ | ------- |
+| کلاینت و دیمون | دستورات، محموله‌ها (payloads) و اعتبارنامه‌ها | پروتکل TLS از طریق gRPC. کلاینت‌ها و دیمون با استفاده از گواهی‌های X.509 با کلیدهای EC P-256 که با SHA-256 امضا شده‌اند، خود را احراز هویت می‌کنند. |
+| دیمون و اینستنس‌ها | دستوراتی که دیمون در داخل اینستنس‌ها اجرا می‌کند، برای مثال در طول `launch`، `info` و `stop`، به‌علاوه دستورات `multipass shell`، `exec` و `transfer` | پروتکل SSH با یک کلید RSA با طول ۲۰۸۴ بیت که مالتی‌پاس تولید می‌کند. رمزنگارها (Ciphers): ChaCha20-Poly1305، با پشتیبان (fallback) الگوریتم AES-256-CTR. |
+| اتصال‌های سنتی (Classic mounts) | فایل‌های به اشتراک گذاشته شده با یک اینستنس | پروتکل SFTP روی همان اتصال SSH. |
+| اتصال‌های بومی (Native mounts) | فایل‌های به اشتراک گذاشته شده با یک اینستنس | پروتکل 9P روی QEMU و SMB روی Hyper-V. مالتی‌پاس رمزنگاری اضافه‌ای روی این موارد اعمال نمی‌کند، اما ترافیک آن‌ها روی ماشین میزبان باقی می‌ماند. |
+| دانلود تصاویر | تصاویر و فراداده‌های تصاویر | پروتکل HTTPS همراه با اعتبارسنجی گواهی. |
+| یکپارچگی تصویر | تصاویر دانلودشده | مجموع چک (Checksum) با الگوریتم SHA-256 یا SHA-512، در صورتی که منبع تصویر آن را فراهم کند. در صورت عدم تطابق، تصویر دور انداخته می‌شود. |
 
-## Cryptography you can use directly
+## رمزنگاری‌ که می‌توانید مستقیماً از آن استفاده کنید
 
-The images Multipass launches include an OpenSSH server. You can add your own SSH keys to an instance, for example with cloud-init, and connect with any key type the server supports, such as Ed25519 or RSA.
+تصاویری که مالتی‌پاس راه‌اندازی می‌کند شامل یک سرور OpenSSH هستند. شما می‌توانید کلیدهای SSH خود را به یک اینستنس اضافه کنید (برای مثال با استفاده از cloud-init) و با هر نوع کلیدی که سرور پشتیبانی می‌کند، مانند Ed25519 یا RSA، متصل شوید.
 
-## Libraries that use cryptography
+## کتابخانه‌هایی که از رمزنگاری استفاده می‌کنند
 
-- **OpenSSL:** TLS, certificates, and hashing. See the [OpenSSL documentation](https://docs.openssl.org/).
-- **libssh:** SSH and SFTP. See the [libssh documentation](https://www.libssh.org/documentation/).
-- **gRPC:** encrypted client and daemon communication. See [gRPC authentication](https://grpc.io/docs/guides/auth/).
+- **OpenSSL:** پروتکل TLS، گواهی‌ها و هش کردن. مستندات [مستندات OpenSSL](https://docs.openssl.org/) را ببینید.
+- **libssh:** پروتکل‌های SSH و SFTP. مستندات [مستندات libssh](https://www.libssh.org/documentation/) را ببینید.
+- **gRPC:** ارتباط رمزنگاری‌شده بین کلاینت و دیمون. بخش [احراز هویت gRPC](https://grpc.io/docs/guides/auth/) را ببینید.
 
-Multipass bundles these libraries with [vcpkg](https://vcpkg.io/), which builds them from upstream source. Pinned versions and Multipass-specific patches are in the [Multipass repository on GitHub](https://github.com/canonical/multipass/tree/main/3rd-party).
+مالتی‌پاس این کتابخانه‌ها را با استفاده از [vcpkg](https://vcpkg.io/) بسته‌بندی می‌کند که آن‌ها را از سورس بالادستی (upstream) می‌سازد. نسخه‌های پین‌شده و پچ‌های مختص مالتی‌پاس در [مخزن مالتی‌پاس در گیت‌هاب](https://github.com/canonical/multipass/tree/main/3rd-party) موجود هستند.
 
-## Protecting data in transit and at rest
+## محافظت از داده‌ها در حال انتقال و در حالت سکون
 
-**In transit.** Traffic between clients and the daemon, between the daemon and instances, and between the daemon and image servers is encrypted by default. If you run services inside a bridged instance, they are exposed to your local network, so protect them yourself, for example with TLS or SSH.
+**در حال انتقال (In transit).** ترافیک بین کلاینت‌ها و دیمون، بین دیمون و اینستنس‌ها، و بین دیمون و سرورهای تصویر به‌صورت پیش‌فرض رمزنگاری می‌شود. اگر سرویس‌هایی را در داخل یک اینستنس پل‌زده (bridged) اجرا کنید، آن‌ها در معرض شبکه محلی شما قرار خواهند گرفت؛ بنابراین خودتان از آن‌ها محافظت کنید، برای مثال با استفاده از TLS یا SSH.
 
-**At rest.** Multipass does not encrypt instance disks, cached images, or snapshots. To protect them, use full-disk encryption on the host, such as BitLocker on Windows, FileVault on macOS, or LUKS on Linux. See [Configure where Multipass stores external data](how-to-guides-customise-multipass-configure-where-multipass-stores-external-data) and [Mount an encrypted home folder](how-to-guides-troubleshoot-mount-an-encrypted-home-folder).
+**در حالت سکون (At rest).** مالتی‌پاس دیسک‌های اینستنس، تصاویر کش‌شده یا اسنپ‌شات‌ها را رمزنگاری نمی‌کند. برای محافظت از آن‌ها، از رمزنگاری تمام‌دیسک (full-disk encryption) روی میزبان استفاده کنید؛ مانند BitLocker در ویندوز، FileVault در مک‌اواس، یا LUKS در لینوکس. راهنمای‌های [پیکربندی محل ذخیره‌سازی داده‌های خارجی توسط مالتی‌پاس](how-to-guides-customise-multipass-configure-where-multipass-stores-external-data) و [اتصال یک پوشهٔ خانگی رمزنگاری‌شده](how-to-guides-troubleshoot-mount-an-encrypted-home-folder) را مطالعه کنید.

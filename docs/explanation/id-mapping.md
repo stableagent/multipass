@@ -1,29 +1,29 @@
 (explanation-id-mapping)=
-# ID mapping
+# نگاشت شناسه‌ها (ID mapping)
 
-> See also: [`mount`](/reference/command-line-interface/mount), [Mount](/explanation/mount), [How to share data with an instance](/how-to-guides/manage-instances/share-data-with-an-instance)
+> همچنین ببینید: [`mount`](/reference/command-line-interface/mount)، [اتصال (Mount)](/explanation/mount)، [نحوه اشتراک‌گذاری داده‌ها با یک نمونه](/how-to-guides/manage-instances/share-data-with-an-instance)
 
-**ID mapping** refers to the process of aligning user or group IDs between the host system and an instance when mounting directories. This alignment ensures that the files mounted from the host to the instance retain consistent ownership and permission attributes.
+**نگاشت شناسه‌ها (ID mapping)** به فرآیند همگام‌سازی شناسه‌های کاربر (User ID) یا گروه (Group ID) بین سیستم میزبان و یک نمونه (Instance) هنگام اتصال دایرکتوری‌ها اشاره دارد. این همگام‌سازی تضمین می‌کند که فایل‌های متصل‌شده از میزبان به نمونه، ویژگی‌های مالکیت و دسترسی سازگاری را حفظ کنند.
 
-Since ID mappings take effect from host to instance, as well as in the opposite direction, they must be defined as a one-to-one relationship, meaning that each user or group ID on the host system should be mapped directly to a single user or group ID within the virtual machine, and vice versa.
+از آنجا که نگاشت‌های شناسه از میزبان به نمونه و همچنین در جهت مخالف اعمال می‌شوند، باید به عنوان یک رابطه یک‌به‌یک تعریف شوند؛ به این معنا که هر شناسه کاربر یا گروه روی سیستم میزبان باید مستقیماً به یک شناسه کاربر یا گروه منفرد درون ماشین مجازی نگاشت شود و بالعکس.
 
-For example, the user ID `501` can be mapped to the user ID `1000` in the "foo" instance:
+برای مثال، شناسه کاربر `501` می‌تواند به شناسه کاربر `1000` در نمونه «foo» نگاشت شود:
 
 ```{code-block} text
 multipass mount ~/Documents foo:Documents -u 501:1000
 ```
 
-On the other hand, it is not possible to map this same user to a second user ID within the instance, as Multipass would be unable to determine which user ID to assign on the instance to a file with a user ID of `501` on the host system. The following command defines an invalid mount, since more than one ID on the host is mapped to the same ID in the instance:
+از سوی دیگر، امکان نگاشت این کاربر به یک شناسه کاربر دوم در داخل نمونه وجود ندارد؛ زیرا مولتی‌پاس (Multipass) قادر نخواهد بود تشخیص دهد که هنگام مواجهه با فایلی با شناسه کاربر `501` روی سیستم میزبان، چه شناسه کاربری را روی نمونه اختصاص دهد. دستور زیر یک اتصال نامعتبر را تعریف می‌کند، زیرا بیش از یک شناسه روی میزبان به یک شناسه واحد در نمونه نگاشت شده است:
 
 <s>`multipass mount ~/Documents foo:Documents -u 501:1000 -u 502:1000`</s>
 
-Instead, a valid mount that maps two different user IDs could be defined as follows:
+در عوض، یک اتصال معتبر که دو شناسه کاربر مختلف را نگاشت می‌کند را می‌توان به صورت زیر تعریف کرد:
 
 ```{code-block} text
 multipass mount ~/Documents foo:Documents -u 501:1000 -u 502:1001
 ```
 
-The same logic also applies when trying to map a single user or group ID in an instance to two different IDs on the host.
+همین منطق در هنگام تلاش برای نگاشت یک شناسه کاربر یا گروه منفرد در یک نمونه به دو شناسه مختلف روی میزبان نیز اعمال می‌شود.
 
 <!-- Discourse contributors
 <small>**Contributors:** @sharder996 , @gzanchi </small>

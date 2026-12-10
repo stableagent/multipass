@@ -1,69 +1,69 @@
 (explanation-driver)=
-# Driver
+# درایور (Driver)
 
-> See also: [How to set up the driver](/how-to-guides/customise-multipass/set-up-the-driver), [`local.driver`](/reference/settings/local-driver), [Instance](/explanation/instance), [Platform](/explanation/platform)
+> همچنین ببینید: [نحوه راه‌اندازی درایور](/how-to-guides/customise-multipass/set-up-the-driver)، [`local.driver`](/reference/settings/local-driver)، [مجموعه (Instance)](/explanation/instance)، [پلتفرم](/explanation/platform)
 
-A **driver** is the technology through which Multipass emulates a running machine. It corresponds to a hypervisor or intermediary technology to run virtual machines. The driver is sometimes also referred to as "backend".
+یک **درایور** فناوری‌ای است که از طریق آن مولتی‌پاس (Multipass) یک ماشین در حال اجرا را شبیه‌سازی می‌کند. این مفهوم با یک هایپروایزر (Hypervisor) یا فناوری واسطه برای اجرای ماشین‌های مجازی مطابقت دارد. درایور گاهی اوقات با نام «بک‌اند» (Backend) نیز شناخته می‌شود.
 
-Multipass relies on a driver to operate. It supports multiple drivers, but it runs with a single driver at a time. There is a [Multipass setting](/reference/settings/index) to select the driver: [`local.driver`](/reference/settings/local-driver).
+مولتی‌پاس برای کار کردن به یک درایور متکی است. این ابزار از چندین درایور پشتیبانی می‌کند، اما در هر زمان با یک درایور اجرا می‌شود. یک [تنظیم در مولتی‌پاس](/reference/settings/index) برای انتخاب درایور وجود دارد: [`local.driver`](/reference/settings/local-driver).
 
-On some platforms, it is possible to select a driver during installation. Until it is manually set, a platform-appropriate default driver is used.
+در برخی پلتفرم‌ها، امکان انتخاب درایور در هنگام نصب وجود دارد. تا زمانی که درایور به صورت دستی تنظیم نشود، از یک درایور پیش‌فرض مناسب برای آن پلتفرم استفاده می‌شود.
 
-## Supported drivers
+## درایورهای پشتیبانی‌شده
 
-Different sets of drivers are available on different platforms:
+مجموعه‌های مختلفی از درایورها در پلتفرم‌های مختلف در دسترس هستند:
 
-- On Linux, Multipass uses QEMU.
-- On macOS, the options are QEMU and the Apple Virtualization framework.
-- On Windows, Multipass supports the Host Compute System API, and Hyper-V (deprecated).
+- در لینوکس، مولتی‌پاس از QEMU استفاده می‌کند.
+- در مک‌اواس (macOS)، گزینه‌ها شامل QEMU و چارچوب مجازی‌سازی اپل (Apple Virtualization framework) هستند.
+- در ویندوز، مولتی‌پاس از رابط برنامه‌نویسی سیستم محاسبات میزبان (Host Compute System API) و Hyper-V (منسوخ‌شده) پشتیبانی می‌کند.
 
-## Default drivers
+## درایورهای پیش‌فرض
 
-When Multipass is installed, the following drivers are selected by default:
+هنگامی که مولتی‌پاس نصب می‌شود، درایورهای زیر به طور پیش‌فرض انتخاب می‌شوند:
 
-- On Linux and macOS, `qemu` is used.
-- On Windows, `hcs` is the default.
+- در لینوکس و مک‌اواس، از `qemu` استفاده می‌شود.
+- در ویندوز، `hcs` پیش‌فرض است.
 
-## Deprecated drivers
+## درایورهای منسوخ‌شده
 
-Linux:
-- As of Multipass version 1.16, LXD and libvirt are no longer available.
+لینوکس:
+- از نسخه ۱.۱۶ مولتی‌پاس به بعد، LXD و libvirt دیگر در دسترس نیستند.
 
-macOS:
-- As of Multipass version 1.13, Hyperkit is no longer available.
-- As of Multipass version 1.18, VirtualBox is no longer available.
+مک‌اواس:
+- از نسخه ۱.۱۳ مولتی‌پاس به بعد، Hyperkit دیگر در دسترس نیست.
+- از نسخه ۱.۱۸ مولتی‌پاس به بعد، VirtualBox دیگر در دسترس نیست.
 
-Windows:
-- As of Multipass version 1.17, the `hyperv` driver is deprecated in favor of the `hcs` driver (see [Migrate from Hyper-V to the HCS driver on Windows](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows))
-- Also as of Multipass version 1.18, VirtualBox is no longer available.
+ویندوز:
+- از نسخه ۱.۱۷ مولتی‌پاس به بعد، درایور `hyperv` به نفع درایور `hcs` منسوخ شده است (نگاه کنید به [مهاجرت از Hyper-V به درایور HCS در ویندوز](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows)).
+- همچنین از نسخه ۱.۱۸ مولتی‌پاس به بعد، VirtualBox دیگر در دسترس نیست.
 
-## Instance scopes
+## محدوده‌های مجموعه‌ها (Instance scopes)
 
-In general, Multipass instances are tied to a single driver, with the {ref}`explanation-driver-exceptions` listed below. The set of instances that were launched with one driver are available only while that driver is in use.
+به طور کلی، مجموعه‌های مولتی‌پاس به یک درایور منفرد محدود می‌شوند، با احتساب {ref}`explanation-driver-exceptions` که در ادامه فهرست شده‌اند. مجموعه‌هایی که با یک درایور راه‌اندازی شده‌اند، تنها زمانی در دسترس هستند که همان درایور در حال استفاده باشد.
 
-When a new driver is selected, Multipass switches to a separate instance scope. There, the set of existing instances is empty to begin with. Users can launch instances with the same name in different drivers and changes to instances with one driver have no effect on the instances of another.
+هنگامی که درایور جدیدی انتخاب می‌شود، مولتی‌پاس به محدوده مجموعه‌های جداگانه‌ای تغییر وضعیت می‌دهد. در آنجا، مجموعه مجموعه‌های موجود در ابتدا خالی است. کاربران می‌توانند مجموعه‌هایی با نام‌های یکسان در درایورهای مختلف راه‌اندازی کنند و تغییرات روی مجموعه‌های یک درایور هیچ تأثیری روی مجموعه‌های درایور دیگر ندارد.
 
-Nonetheless, instances are preserved across drivers. After switching back to a previously-used driver, Multipass restores the corresponding instance scope. It attempts to restore the state instances were in just before the switch and users can interact with them just as before.
+با این وجود، مجموعه‌ها در طول تغییر درایورها حفظ می‌شوند. پس از بازگشت به درایوری که قبلاً استفاده شده بود، مولتی‌پاس محدوده مجموعه مربوطه را بازیابی می‌کند. این ابزار تلاش می‌کند وضعیت مجموعه‌ها را درست قبل از تغییر بازیابی کند و کاربران می‌توانند دقیقاً مانند قبل با آن‌ها تعامل داشته باشند.
 
 (explanation-driver-exceptions)=
-### Exceptions
+### استثناها
 
-There are two exceptions to the above:
+دو استثنا برای موارد فوق وجود دارد:
 
-  - On macOS, and only on Multipass version 1.12, stopped Hyperkit instances are automatically migrated to QEMU by Multipass's version 1.12 (see [How to migrate from Hyperkit to QEMU on macOS](/how-to-guides/customise-multipass/migrate-from-hyperkit-to-qemu-on-macos)).
-  - On Windows, and only on Multipass version 1.17, stopped `hyperv` instances are automatically migrated to the `hcs` driver by Multipass's version 1.17 (see [Migrate from Hyper-V to the HCS driver on Windows](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows)).
+  - در مک‌اواس، و فقط در نسخه ۱.۱۲ مولتی‌پاس، مجموعه‌های متوقف‌شده‌ی Hyperkit به طور خودکار توسط نسخه ۱.۱۲ مولتی‌پاس به QEMU مهاجرت داده می‌شوند (نگاه کنید به [نحوه مهاجرت از Hyperkit به QEMU در مک‌اواس](/how-to-guides/customise-multipass/migrate-from-hyperkit-to-qemu-on-macos)).
+  - در ویندوز، و فقط در نسخه ۱.۱۷ مولتی‌پاس، مجموعه‌های متوقف‌شده‌ی `hyperv` به طور خودکار توسط نسخه ۱.۱۷ مولتی‌پاس به درایور `hcs` مهاجرت داده می‌شوند (نگاه کنید به [مهاجرت از Hyper-V به درایور HCS در ویندوز](/how-to-guides/customise-multipass/migrate-from-hyperv-to-hcs-on-windows)).
 
 (driver-feature-disparities)=
-## Feature disparities
+## تفاوت‌های ویژگی‌ها
 
-While we strive to offer a uniform interface across the board, not all features are available on all backends and there are some behaviour differences:
+در حالی که ما تلاش می‌کنیم یک رابط کاربری یکنواخت در سراسر سیستم ارائه دهیم، همه ویژگی‌ها در همه بک‌اندها در دسترس نیستند و برخی اختلاف رفتاری وجود دارد:
 
-| Feature | Not supported on... | Notes |
+| ویژگی | پشتیبانی نمی‌شود در... | یادداشت‌ها |
 |--- | --- | --- |
-| **Native mounts** | <ul><li>Apple Virtualization framework</li></ul> | This affects the `--type` option in the [`mount`](/reference/command-line-interface/mount) command. |
-| **Snapshots** | <ul><li>Apple Virtualization framework</li></ul> | This affects the [`snapshot`](/reference/command-line-interface/snapshot) command. |
-| **Suspend** | <ul><li>Apple Virtualization framework</li></ul> | This affects the [`suspend`](/reference/command-line-interface/suspend) command. |
+| **اتصال‌های بومی (Native mounts)** | <ul><li>چارچوب مجازی‌سازی اپل (Apple Virtualization framework)</li></ul> | این مورد گزینه `--type` را در دستور [`mount`](/reference/command-line-interface/mount) تحت تأثیر قرار می‌دهد. |
+| **نقطه‌کوب‌ها / تصویرهای لحظه‌ای (Snapshots)** | <ul><li>چارچوب مجازی‌سازی اپل (Apple Virtualization framework)</li></ul> | این مورد دستور [`snapshot`](/reference/command-line-interface/snapshot) را تحت تأثیر قرار می‌دهد. |
+| **تعلیق (Suspend)** | <ul><li>چارچوب مجازی‌سازی اپل (Apple Virtualization framework)</li></ul> | این مورد دستور [`suspend`](/reference/command-line-interface/suspend) را تحت تأثیر قرار می‌دهد. |
 
 ```{note}
-There are also feature disparities depending on the host platform. See [Platform](/explanation/platform) for more details.
+همچنین بسته به پلتفرم میزبان، تفاوت‌هایی در ویژگی‌ها وجود دارد. برای جزئیات بیشتر به [پلتفرم](/explanation/platform) مراجعه کنید.
 ```

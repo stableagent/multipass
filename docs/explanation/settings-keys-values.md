@@ -1,18 +1,18 @@
 (explanation-settings-keys-values)=
-# Settings keys and values
+# کلیدها و مقادیر تنظیمات
 
-> See also: [Settings](/reference/settings/index)
+> همچنین ببینید: [تنظیمات](/reference/settings/index)
 
-Multipass settings are organised in a tree structure, where each individual setting is identified by a unique **key** and takes on a single **value** at any given time.
+تنظیمات Multipass در یک ساختار درختی سازماندهی شده‌اند که در آن هر تنظیم منفرد با یک **کلید** منحصربه‌فرد شناخته می‌شود و در هر زمان مشخص، یک **مقدار** واحد را می‌پذیرد.
 
-## Settings keys
+## کلیدهای تنظیمات
 
-A **settings key** is a string in the form of a dot-separated path through the settings tree (such as `client.primary-name`). It specifies a path along the settings tree, from the root to a leaf. Thus, individual settings correspond to the leaves of the settings tree.
+یک **کلید تنظیمات** رشته‌ای است که به صورت مسیری با نقطه‌گذاری (dot-separated) در درخت تنظیمات (مانند `client.primary-name`) قرار دارد. این کلید، مسیری را در درخت تنظیمات از ریشه تا برگ مشخص می‌کند. بنابراین، تنظیمات منفرد با برگ‌های درخت تنظیمات مطابقت دارند.
 
-Conceptually, branches of the tree can be singled out with wildcards, to refer to multiple settings at once. For instance, `local.<instance-name>.*` designates the settings that affect a specific instance. Wildcards can also be used to select separate branches. For example `local.*.cpus` refers to the number of CPUs of Multipass instances.
+از نظر مفهومی، شاخه‌های درخت را می‌توان با استفاده از کاراکترهای عام (wildcards) جدا کرد تا به چندین تنظیم به‌طور همزمان اشاره شود. برای مثال، `local.<instance-name>.*` تنظیماتی را مشخص می‌کند که روی یک نمونه (instance) خاص تأثیر می‌گذارند. همچنین می‌توان از کاراکترهای عام برای انتخاب شاخه‌های جداگانه استفاده کرد. برای مثال، `local.*.cpus` به تعداد CPUهای نمونه‌های Multipass اشاره دارد.
 
-## Settings values
+## مقادیر تنظیمات
 
-A **settings value** is a string whose syntax (possible values or their representations) and semantics (their interpretation) is determined by the setting in question.
+یک **مقدار تنظیمات** رشته‌ای است که سینتکس (مقادیر ممکن یا بازنمایی‌های آن‌ها) و معناشناسی (تفسیر آن‌ها) توسط تنظیم مربوطه تعیین می‌شود.
 
-Values often express common concepts (such as `true`, `false`, `42`, etc.) and are interpreted internally using the corresponding data types (such as boolean, integer, etc.). They can also be more complex (such as a key combination), but they are always specified and displayed through a string representation (for example: `Ctrl+Alt+U`).
+مقادیر اغلب مفاهیم رایجی را بیان می‌کنند (مانند `true`، `false`، `42` و غیره) و به صورت داخلی با استفاده از انواع داده‌های مربوطه (مانند بولین، عدد صحیح و غیره) تفسیر می‌شوند. آن‌ها همچنین می‌توانند پیچیده‌تر باشند (مانند یک ترکیب کلید)، اما همیشه از طریق یک بازنمایی رشته‌ای مشخص و نمایش داده می‌شوند (برای مثال: `Ctrl+Alt+U`).

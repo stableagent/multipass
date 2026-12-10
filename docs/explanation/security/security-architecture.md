@@ -1,48 +1,48 @@
 (explanation-security-security-architecture)=
-# Security architecture
+# معماری امنیتی
 
-## Multipass architecture
+## معماری مولتی‌پاس
 
-Multipass has two parts: clients (the CLI and the GUI) that run as your user, and a privileged daemon that runs on the host and manages instances through a hypervisor. See [Reference architecture](explanation-reference-architecture) for a description of each component.
+مولتی‌پاس شامل دو بخش است: کلاینت‌ها (خط فرمان و رابط گرافیکی) که با دسترسی کاربر شما اجرا می‌شوند، و یک دِیمون (Daemon) با دسترسی‌های سطح بالا (ممتاز) که روی سیستم میزبان اجرا شده و نمونه‌ها را از طریق یک هایپروایزر مدیریت می‌کند. برای آشنایی با هر مؤلفه، به [معماری مرجع](explanation-reference-architecture) مراجعه کنید.
 
-## Secure by design
+## طراحی امن از پایه
 
-Multipass is designed around the question of who can reach the daemon and what they can do with it. This section describes the threats Multipass is designed against and how it mitigates each one.
+مولتی‌پاس پیرامون این پرسش طراحی شده است که چه کسی می‌تواند به دِیمون دسترسی داشته باشد و چه کارهایی می‌تواند با آن انجام دهد. این بخش تهدیدهایی را که مولتی‌پاس برای مقابله با آن‌ها طراحی شده است و نحوه خنثی‌سازی هر یک را شرح می‌دهد.
 
-### Other users on the same host
+### سایر کاربران روی همان سیستم میزبان
 
-Anyone who can talk to the daemon can fully control Multipass, including mounting host folders into instances and changing security settings for all instances. Multipass follows the principle of least privilege to make sure only trusted users get that access.
+هر کسی که بتواند با دِیمون ارتباط برقرار کند، می‌تواند کنترل کامل مولتی‌پاس را به دست بگیرد؛ از جمله متصل کردن (Mount) پوشه‌های میزبان به درون نمونه‌ها و تغییر تنظیمات امنیتی برای تمام نمونه‌ها. مولتی‌پاس از اصل حداقل دسترسی پیروی می‌کند تا اطمینان حاصل شود که تنها کاربران مورد اعتماد به این دسترسی دسترسی دارند.
 
-On Linux and macOS, the daemon listens on a Unix socket. At first, only members of the administrator group (`sudo`, `wheel`, or `admin`, depending on the system) can connect. The first administrator to connect has their TLS certificate accepted automatically. On Windows, the daemon listens on a local TLS socket that all local users can reach, but it only accepts requests other than `authenticate` from clients with an accepted certificate. On all platforms, every other user must [authenticate](reference-command-line-interface-authenticate) with a [passphrase](reference-settings-local-passphrase) set by an administrator before the daemon accepts their requests. See [Authentication](explanation-authentication) for the details.
+در لینوکس و مک‌اواس، دِیمون روی یک سوکت یونیکس (Unix socket) گوش می‌دهد. در ابتدا، فقط اعضای گروه مدیران (به‌طور پیش‌فرض `sudo`، `wheel` یا `admin`، بسته به سیستم) می‌توانند متصل شوند. گواهینامه TLS اولین مدیری که متصل شود، به‌طور خودکار پذیرفته می‌شود. در ویندوز، دِیمون روی یک سوکت محلی TLS گوش می‌دهد که همه کاربران محلی می‌توانند به آن دسترسی داشته باشند، اما درخواست‌هایی غیر از `authenticate` را فقط از کلاینت‌هایی با گواهینامه پذیرفته‌شده قبول می‌کند. در تمام پلتفرم‌ها، سایر کاربران باید پیش از اینکه دِیمون درخواست‌هایشان را بپذیرد، با یک [عبارت عبور](reference-settings-local-passphrase) که توسط یک مدیر تنظیم شده است، [احراز هویت](reference-command-line-interface-authenticate) انجام دهند. برای جزئیات بیشتر، به [احراز هویت](explanation-authentication) مراجعه کنید.
 
-### A compromised instance
+### یک نمونه‌ی هک‌شده یا ناامن (Compromised instance)
 
-Multipass uses defense in depth, so that the failure of one layer does not expose the whole host:
+مولتی‌پاس از دفاع در عمق استفاده می‌کند تا از بین رفتن یک لایه، کل سیستم میزبان را در معرض خطر قرار ندهد:
 
-- The hypervisor (QEMU, Hyper-V, or Apple Virtualization) isolates each instance from the host.
-- On Linux, the Multipass snap runs under strict [snap confinement](https://snapcraft.io/docs/snap-confinement), which limits what the daemon can reach on the host, including where mounts can point.
-- On Windows, mounts are disabled by default.
+- هایپروایزر (QEMU، Hyper-V یا Apple Virtualization) هر نمونه را از میزبان ایزوله می‌کند.
+- در لینوکس، اسنپ مولتی‌پاس تحت [حبس سخت‌گیرانه‌ی اسنپ](https://snapcraft.io/docs/snap-confinement) اجرا می‌شود که محدود می‌کند دِیمون به چه بخش‌هایی از میزبان (از جمله محل اتصال پوشه‌ها) می‌تواند دسترسی داشته باشد.
+- در ویندوز، اتصال پوشه‌ها (Mounts) به‌طور پیش‌فرض غیرفعال است.
 
-Mounts are the main way an instance can compromise the host, because the daemon performs them with its own privileges. See [Security considerations](security-considerations-mount) on the Mount page for the implications on each platform.
+اتصال پوشه‌ها راه اصلی است که از طریق آن یک نمونه می‌تواند امنیت میزبان را به خطر بیندازد، زیرا دِیمون این کار را با امتیازات خود انجام می‌دهد. برای بررسی پیامدهای آن روی هر پلتفرم، به بخش [ملاحظات امنیتی](security-considerations-mount) در صفحه اتصال پوشه‌ها مراجعه کنید.
 
-### Secure development
+### توسعه‌ی امن
 
-Multipass is open source, so its security does not depend on keeping the design secret. Changes are proposed and reviewed through pull requests on GitHub, and the code is scanned by static analysis every week. On Linux, a daily job checks the Multipass snap against Ubuntu Security Notices and rebuilds the candidate snap when a bundled package has a fix.
+مولتی‌پاس متن‌باز است، بنابراین امنیت آن به پنهان نگه داشتن طراحی‌اش وابسته نیست. تغییرات از طریق درخواست‌های کشش (Pull Requests) در گیت‌هاب پیشنهاد و بررسی می‌شوند و کدها هر هفته توسط ابزارهای تحلیل ایستا (Static analysis) اسکن می‌شوند. در لینوکس، یک وظیفه روزانه (Daily job)، اسنپ مولتی‌پاس را با اطلاعیه‌های امنیتی اوبونتو (Ubuntu Security Notices) مقایسه می‌کند و در صورت ارائه اصلاحیه برای یک بسته همراه، اسنپ نامزد (Candidate snap) را دوباره می‌سازد.
 
 (security-lifecycle)=
-## Security lifecycle
+## چرخه‌ی حیات امنیت
 
-Only the latest stable release of Multipass is supported. Older releases do not receive security fixes, so running one might leave you exposed to known vulnerabilities. Security fixes ship in regular feature or maintenance releases, depending on what else they include.
+فقط آخرین نسخه پایدار مولتی‌پاس پشتیبانی می‌شود. نسخه‌های قدیمی‌تر اصلاحات امنیتی را دریافت نمی‌کنند، بنابراین استفاده از آن‌ها ممکن است شما را در برابر آسیب‌پذیری‌های شناخته‌شده آسیب‌پذیر کند. اصلاحات امنیتی در نسخه‌های ارتقای ویژگی‌های عادی یا نسخه‌های نگهداری (Maintenance releases)، بسته به محتویات دیگر آن‌ها، عرضه می‌شوند.
 
-How you get updates depends on your platform:
+نحوه دریافت به‌روزرسانی‌ها به پلتفرم شما بستگی دارد:
 
-- **Linux:** the snap updates automatically. To update straight away, run `sudo snap refresh multipass`. You can postpone updates with `sudo snap refresh --hold=<duration> multipass`, but every day you postpone is a day you run without the latest security fixes.
-- **macOS and Windows:** Multipass checks for new releases every day and reminds you when one is available. Download and run the new installer to update.
+- **لینوکس:** اسنپ به‌طور خودکار به‌روز می‌شود. برای به‌روزرسانی فوری، دستور `sudo snap refresh multipass` را اجرا کنید. شما می‌توانید به‌روزرسانی‌ها را با دستور `sudo snap refresh --hold=<duration> multipass` به تعویق بیندازید، اما هر روزی که به‌روزرسانی را به تعویق می‌اندازید، روزی است که بدون آخرین اصلاحات امنیتی کار می‌کنید.
+- **مک‌اواس و ویندوز:** مولتی‌پاس هر روز به‌دنبال نسخه‌های جدید می‌گردد و در صورت وجود نسخه جدید به شما یادآوری می‌کند. برای به‌روزرسانی، نصب‌کننده جدید را دانلود و اجرا کنید.
 
-To check that an update has been applied, run `multipass version`.
+برای بررسی اینکه آیا به‌روزرسانی اعمال شده است یا خیر، دستور `multipass version` را اجرا کنید.
 
-See [Upgrade](how-to-guides-install-multipass-upgrade) for the full instructions and the [security policy on GitHub](https://github.com/canonical/multipass/blob/main/SECURITY.md) for how security fixes are released.
+برای دستورالعمل‌های کامل به [ارتقا](how-to-guides-install-multipass-upgrade) و برای نحوه انتشار اصلاحات امنیتی به [سیاست امنیتی در گیت‌هاب](https://github.com/canonical/multipass/blob/main/SECURITY.md) مراجعه کنید.
 
-## Reporting vulnerabilities
+## گزارش آسیب‌پذیری‌ها
 
-To report a vulnerability, follow the private reporting process in the [security policy on GitHub](https://github.com/canonical/multipass/blob/main/SECURITY.md). Published vulnerabilities are listed on the [Multipass security advisories page on GitHub](https://github.com/canonical/multipass/security/advisories) and mentioned in the [release notes](reference-release-notes).
+برای گزارش یک آسیب‌پذیری، روند گزارش‌دهی خصوصی را در [سیاست امنیتی در گیت‌هاب](https://github.com/canonical/multipass/blob/main/SECURITY.md) دنبال کنید. آسیب‌پذیری‌های منتشرشده در [صفحه توصیه‌های امنیتی مولتی‌پاس در گیت‌هاب](https://github.com/canonical/multipass/security/advisories) فهرست شده و در [یادداشت‌های انتشار](reference-release-notes) ذکر می‌شوند.

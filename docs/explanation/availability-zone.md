@@ -1,31 +1,31 @@
 (explanation-availability-zone)=
-# Availability zone
+# منطقه دسترسی
 
-> See also: {ref}`zones <reference-command-line-interface-zones>`, {ref}`enable-zones <reference-command-line-interface-enable-zones>`, {ref}`disable-zones <reference-command-line-interface-disable-zones>`, {ref}`launch <reference-command-line-interface-launch>`, {ref}`Instance <explanation-instance>`
+> همچنین نگاه کنید به: {ref}`مناطق <reference-command-line-interface-zones>`، {ref}`فعال‌سازی مناطق <reference-command-line-interface-enable-zones>`، {ref}`غیرفعال‌سازی مناطق <reference-command-line-interface-disable-zones>`، {ref}`راه‌اندازی <reference-command-line-interface-launch>`، {ref}`نمونه <explanation-instance>`
 
-An **availability zone** (AZ) is a logical grouping of Multipass instances, modelled after the availability zones of public cloud providers. Zones let you spread instances out and simulate the loss of part of your "infrastructure", without affecting instances in other zones.
+یک **منطقه دسترسی** (AZ) دسته‌بندی منطقی از نمونه‌های چندپاس (Multipass) است که از مناطق دسترسی ارائه‌دهندگان ابر عمومی الگوبرداری شده است. مناطق به شما اجازه می‌دهند نمونه‌ها را پخش کنید و قطعی بخشی از « زیرساخت » خود را شبیه‌سازی کنید، بدون اینکه روی نمونه‌های موجود در مناطق دیگر تأثیری بگذارد.
 
-Every instance belongs to exactly one zone, chosen at launch time and visible as the `Zone` field in [`multipass info`](reference-command-line-interface-info) and [`multipass list`](reference-command-line-interface-list) output.
+هر نمونه دقیقاً به یک منطقه تعلق دارد که در زمان راه‌اندازی انتخاب می‌شود و به عنوان فیلد `Zone` در خروجی دستورات [`multipass info`](reference-command-line-interface-info) و [`multipass list`](reference-command-line-interface-list) قابل مشاهده است.
 
-## Default zones
+## مناطق پیش‌فرض
 
-Out of the box, Multipass creates three zones: `zone1`, `zone2` and `zone3`. Each zone reserves its own subnet, so instances in different zones never share the same private network. Use [`multipass zones`](reference-command-line-interface-zones) to see the current zones, their availability, and the subnet assigned to each one.
+چندپاس به طور پیش‌فرض سه منطقه ایجاد می‌کند: `zone1`، `zone2` و `zone3`. هر منطقه زیرشبکه (subnet) خاص خود را رزرو می‌کند، بنابراین نمونه‌ها در مناطق مختلف هرگز شبکه خصوصی یکسانی را به اشتراک نمی‌گذارند. برای مشاهده مناطق فعلی، در دسترس بودن آن‌ها و زیرشبکه اختصاص‌یافته به هر کدام، از [`multipass zones`](reference-command-line-interface-zones) استفاده کنید.
 
-## Choosing a zone at launch
+## انتخاب یک منطقه در هنگام راه‌اندازی
 
-By default, [`multipass launch`](reference-command-line-interface-launch) assigns the new instance to a zone automatically: Multipass cycles through the available zones, so consecutive launches without an explicit zone tend to land in different zones. Use the `--zone` option to pin the instance to a specific zone instead:
+به طور پیش‌فرض، [`multipass launch`](reference-command-line-interface-launch) نمونه جدید را به طور خودکار به یک منطقه اختصاص می‌دهد: چندپاس در میان مناطق موجود چرخش می‌کند، بنابراین راه‌اندازی‌های متوالی بدون مشخص کردن منطقه، معمولاً در مناطق مختلف قرار می‌گیرند. از گزینه `--zone` برای سنجاق کردن (اختصاص قطعی) نمونه به یک منطقه خاص استفاده کنید:
 
 ```{code-block} text
 multipass launch --zone zone2
 ```
 
-## Simulating an outage
+## شبیه‌سازی یک قطعی
 
-[`multipass disable-zones`](reference-command-line-interface-disable-zones) makes one or more zones unavailable, simulating a loss of availability on a cloud provider:
+دستور [`multipass disable-zones`](reference-command-line-interface-disable-zones) یک یا چند منطقه را غیرقابل دسترس می‌کند و قطعی دسترسی در یک ارائه‌دهنده ابری را شبیه‌سازی می‌کند:
 
-- Any running instances in the affected zones are forcefully switched off, and their state is reported as `Unavailable` (see {ref}`Instance states <reference-instance-states>`).
-- Multipass refuses to launch new instances into a disabled zone, and refuses to start or otherwise interact with the instances already there, until the zone is re-enabled.
+- هر نمونه در حال اجرایی در مناطق آسیب‌دیده به زور خاموش می‌شود و وضعیت آن‌ها به عنوان `Unavailable` (غیرقابل دسترس) گزارش می‌شود (نگاه کنید به {ref}`وضعیت‌های نمونه <reference-instance-states>`).
+- چندپاس تا زمانی که منطقه مجدداً فعال نشود، از راه‌اندازی نمونه‌های جدید در یک منطقه غیرفعال خودداری می‌کند و از شروع به کار یا تعاملات دیگر با نمونه‌های موجود در آنجا امتناع می‌ورزد.
 
-[`multipass enable-zones`](reference-command-line-interface-enable-zones) reverses this: the zone becomes available again, and any instances that were running when the zone was disabled are started back up.
+دستور [`multipass enable-zones`](reference-command-line-interface-enable-zones) این کار را معکوس می‌کند: منطقه دوباره در دسترس قرار می‌گیرد و هر نمونه‌ای که هنگام غیرفعال شدن منطقه در حال اجرا بود، دوباره روشن می‌شود.
 
-This makes it possible to test how a multi-instance deployment behaves when part of it becomes unreachable, without actually deleting or reconfiguring anything.
+این امکان را فراهم می‌کند تا بدون حذف یا پیکربندی مجدد واقعی چیزی، بررسی کنید که یک استقرار چند نمونه‌ای (multi-instance) وقتی بخشی از آن غیرقابل دسترس می‌شود، چگونه رفتار می‌کند.

@@ -1,78 +1,78 @@
 (how-to-guides-manage-instances-use-the-primary-instance)=
-# Use the primary instance
+# استفاده از نمونه اصلی
 
-> See also: [Instance](explanation-instance), [client.primary-name](reference-settings-client-primary-name), [`shell`](reference-command-line-interface-shell), [`mount`](reference-command-line-interface-mount)
+> همچنین ببینید: [نمونه](explanation-instance)، [client.primary-name](reference-settings-client-primary-name)، [`shell`](reference-command-line-interface-shell)، [`mount`](reference-command-line-interface-mount)
 
-Multipass offers a quick way to access an Ubuntu instance via a simple `multipass shell` command. This is achieved via the so-called {ref}`primary-instance` that is also automatically created (if it doesn't exist) when the user runs the [`multipass start`](reference-command-line-interface-start) or [`multipass shell`](reference-command-line-interface-shell) commands without any arguments.
+چندگذر (Multipass) روشی سریع برای دسترسی به یک نمونه اوبونتو از طریق یک دستور ساده‌ی `multipass shell` ارائه می‌دهد. این کار از طریق {ref}`نمونه اصلی (primary instance)` انجام می‌شود که همچنین در صورت عدم وجود، به‌طور خودکار هنگام اجرای دستورات [`multipass start`](reference-command-line-interface-start) یا [`multipass shell`](reference-command-line-interface-shell) بدون هیچ آرگومانی ایجاد می‌شود.
 
-When automatically created, the primary instance gets the same properties as if [`launch`](reference-command-line-interface-launch) was used with no arguments, except for the name (`primary` by default). In particular, this means that the instance will use the latest Ubuntu LTS image and will have the default CPU, disk and memory configuration.
+هنگامی که نمونه اصلی به‌طور خودکار ایجاد می‌شود، همان ویژگی‌هایی را به خود می‌گیرد که گویی [`launch`](reference-command-line-interface-launch) بدون هیچ آرگومانی استفاده شده است، به جز نام آن (که به‌طور پیش‌فرض `primary` است). به طور خاص، این بدان معناست که نمونه از جدیدترین تصویر LTS اوبونتو استفاده خواهد کرد و دارای پیکربندی پیش‌فرض CPU، دیسک و حافظه خواهد بود.
 
-You can also launch the primary instance with additional parameters, as you would do for any other instance. This provides one way to fine-tune its properties (e.g. `multipass launch --name primary --cpus 4 lts`). Alternatively, you can set another instance as primary, as explained in {ref}`changing-the-primary-instance` below.
+همچنین می‌توانید نمونه اصلی را با پارامترهای اضافی، درست مانند هر نمونه دیگری راه‌اندازی کنید. این کار روشی برای تنظیم دقیق ویژگی‌های آن فراهم می‌کند (به عنوان مثال `multipass launch --name primary --cpus 4 lts`). به عنوان یک روش جایگزین، همان‌طور که در بخش {ref}`تغییر نمونه اصلی` در ادامه توضیح داده شده است، می‌توانید نمونه دیگری را به عنوان نمونه اصلی تنظیم کنید.
 
-There can be only one primary instance at any moment. If it exists, it is always listed first in the output of `list` and `info`.
+در هر لحظه فقط می‌تواند یک نمونه اصلی وجود داشته باشد. اگر نمونه اصلی وجود داشته باشد، همیشه در خروجی دستورات `list` و `info` در ابتدا فهرست می‌شود.
 
-## Steering the primary instance
+## هدایت نمونه اصلی
 
-The primary instance can also be controlled from the {ref}`gui-client-tray-icon`
+نمونه اصلی همچنین از طریق {ref}`gui-client-tray-icon` قابل کنترل است.
 
-In the command line, it is used as the default when no instance name is specified in the `shell`, `start`, `stop`, `restart` and `suspend` commands. When issuing one of these commands with no positional arguments, the primary instance is targeted. Its name can still be given explicitly wherever an instance name is expected (e.g. `multipass start primary`).
+در خط فرمان، هنگامی که نامی برای نمونه در دستورات `shell`، `start`، `stop`، `restart` و `suspend` مشخص نشده باشد، به عنوان مقدار پیش‌فرض استفاده می‌شود. هنگام اجرای یکی از این دستورات بدون آرگومان‌های موقعیتی، نمونه اصلی هدف قرار می‌گیرد. با این حال، هر جا که نام نمونه انتظار می‌رود، همچنان می‌توان نام آن را به صراحت مشخص کرد (به عنوان مثال `multipass start primary`).
 
-## Automatic home mount
+## اتصال خودکار پوشه خانگی (Home Mount)
 
-When launching the primary instance, whether implicitly or explicitly, Multipass automatically mounts the user's home inside it, in the folder `Home`. As with any other mount, you can unmount it with `multipass unmount`. For instance, `multipass unmount primary` will unmount all mounts made by Multipass inside `primary`, including the auto-mounted `Home`.
+هنگام راه‌اندازی نمونه اصلی، چه به صورت ضمنی و چه به صورت صراحت، چندگذر به طور خودکار پوشه خانگی کاربر را در داخل آن و در پوشه `Home` متصل (Mount) می‌کند. درست مانند هر اتصال دیگری، می‌توانید با استفاده از `multipass unmount` آن را قطع کنید. برای مثال، `multipass unmount primary` تمام اتصالاتی را که چندگذر در داخل `primary` ایجاد کرده است، از جمله پوشه `Home` متصل‌شده‌ی خودکار، قطع خواهد کرد.
 
 ```{note}
-On Windows mounts are disabled by default for security reasons. See [`set`](reference-command-line-interface-set) and [local.privileged-mounts](reference-settings-local-privileged-mounts) for information on how to enable them if needed.
+در سیستم‌عامل ویندوز، اتصال‌ها به دلایل امنیتی به‌طور پیش‌فرض غیرفعال هستند. برای کسب اطلاعات در مورد نحوه فعال‌سازی آن‌ها در صورت نیاز، به [`set`](reference-command-line-interface-set) و [local.privileged-mounts](reference-settings-local-privileged-mounts) مراجعه کنید.
 ```
 
 (changing-the-primary-instance)=
-## Changing the primary instance
+## تغییر نمونه اصلی
 
-The primary instance is identified as such by its name. The name that designates an instance as the primary one is determined by a configuration setting with the key `client.primary-name`. In other words, while `primary` is the default name of the primary instance, you can change it with `multipass set client.primary-name=<custom_name>`.
+نمونه اصلی با نام خود شناخته می‌شود. نامی که یک نمونه را به عنوان نمونه اصلی تعیین می‌کند، توسط یک تنظیمات پیکربندی با کلید `client.primary-name` مشخص می‌شود. به عبارت دیگر، در حالی که `primary` نام پیش‌فرض نمونه اصلی است، می‌توانید آن را با دستور `multipass set client.primary-name=<custom_name>` تغییر دهید.
 
-This setting allows transferring primary status among instances. You can configure the primary name independently of whether instances with the old and new names exist. If they do, they lose and gain primary status accordingly.
+این تنظیمات اجازه می‌دهد تا وضعیت اصلی (primary) بین نمونه‌ها منتقل شود. شما می‌توانید نام اصلی را صرف نظر از اینکه نمونه‌هایی با نام‌های قدیمی و جدید وجود دارند یا خیر، پیکربندی کنید. اگر این نمونه‌ها وجود داشته باشند، وضعیت اصلی را بر اساس آن از دست می‌دهند یا به دست می‌آورند.
 
-This provides a means of (de)selecting an existing instance as primary. For example, after `multipass set client.primary-name=first`, the primary instance would be called `first`. A subsequent `multipass start` would start `first` if it existed, and launch it otherwise.
+این موضوع ابزاری برای (لغو) انتخاب یک نمونه موجود به عنوان نمونه اصلی فراهم می‌کند. برای مثال، پس از دستور `multipass set client.primary-name=first`، نمونه اصلی `first` نامیده خواهد شد. اجرای بعدی `multipass start` در صورت وجود داشتن `first` آن را شروع می‌کند و در غیر این صورت آن را راه‌اندازی خواهد کرد.
 
-## Example
+## مثال
 
-Here is a long-form example of how Multipass handles the primary instance.
+در اینجا یک مثال طولانی از نحوه مدیریت نمونه اصلی توسط چندگذر آورده شده است.
 
-Set the name of the primary instance and start it:
+نام نمونه اصلی را تنظیم کرده و آن را راه‌اندازی کنید:
 
 ```{code-block} text
 multipass set client.primary-name=first
 multipass start
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 Launched: first
 Mounted '/home/ubuntu' into 'first:Home'
 ```
 
-Now, stop the primary and launch another instance:
+اکنون، نمونه اصلی را متوقف کرده و نمونه دیگری را راه‌اندازی کنید:
 
 ```{code-block} text
 multipass stop
 multipass launch --zone 2
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 Launched: calm-chimaera
 ```
 
-Change the `client.primary-name` setting to the newly launched instance, and review the list of existing instances:
+تنظیم `client.primary-name` را به نمونه تازه راه‌اندازی شده تغییر دهید و فهرست نمونه‌های موجود را بررسی کنید:
 
 ```{code-block} text
 multipass set client.primary-name=calm-chimaera
 multipass list
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 Name             State        IPv4             Image              Mounts  Zone

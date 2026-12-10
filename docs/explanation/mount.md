@@ -1,35 +1,35 @@
 (explanation-mount)=
-# Mount
+# اتصال (Mount)
 
-> See also: [`mount`](/reference/command-line-interface/mount), [How to share data with an instance](/how-to-guides/manage-instances/share-data-with-an-instance)
+> همچنین ببینید: [`mount`](/reference/command-line-interface/mount)، [نحوه اشتراک‌گذاری داده با یکراندمان](/how-to-guides/manage-instances/share-data-with-an-instance)
 
-In Multipass, a **mount** is a directory mapping from the host to an [instance](/explanation/instance), making its contents, and changes therein, available on both ends. Make sure to review the {ref}`security-considerations-mount` below.
+در مولتی‌پس (Multipass)، یک **اتصال (mount)** عبارت است از نگاشت یک پوشه از سیستم میزبان (host) به یک [راندمان (instance)](/explanation/instance)، که باعث می‌شود محتویات آن و تغییرات انجام‌شده روی آن‌ها، در هر دو طرف در دسترس باشد. حتماً نکات امنیتی مربوط به {ref}`security-considerations-mount` را در ادامه بررسی کنید.
 
-In Multipass, there are two types of mounts: classic (default) and native.
-* {ref}`explanation-mount-classic` use technology built into Multipass and thus allow for higher compatibility, while slightly reduced performance.
-* {ref}`explanation-mount-native`, on the other hand, use hypervisor or platform-specific mounts to offer better performance, but limited compatibility.
+در مولتی‌پس، دو نوع اتصال وجود دارد: کلاسیک (پیش‌فرض) و بومی (native).
+* {ref}`explanation-mount-classic` از فناوری توکار در مولتی‌پس استفاده می‌کنند و بنابراین سازگاری بالاتری دارند، در حالی که عملکرد آن‌ها کمی کاهش یافته است.
+* {ref}`explanation-mount-native`، از سوی دیگر، برای ارائه عملکرد بهتر اما سازگاری محدود، از اتصال‌های مبتنی بر هایپروایزر یا مختص پلتفرم استفاده می‌کنند.
 
 (explanation-mount-classic)=
-## Classic mounts
+## اتصال‌های کلاسیک
 
-Classic mounts use SSHFS (SSH File System) to achieve file/directory sharing. This option is available across all our backends.
+اتصال‌های کلاسیک برای اشتراک‌گذاری فایل/پوشه از SSHFS (سیستم فایل SSH) استفاده می‌کنند. این گزینه در تمام زیرساخت‌های ما در دسترس است.
 
-SSHFS is based on SSH, which pays a performance penalty to achieve secure communication.
+SSHFS مبتنی بر SSH است که برای دستیابی به ارتباط امن، متحمل افت عملکرد می‌شود.
 
 (explanation-mount-native)=
-## Native mounts
+## اتصال‌های بومی
 
-Native mounts use driver-dependent technologies to achieve the high performance. They are only available in the following cases:
+اتصال‌های بومی برای دستیابی به عملکرد بالا از فناوری‌های وابسته به درایور استفاده می‌کنند. آن‌ها فقط در موارد زیر در دسترس هستند:
 
-- On **Hyper-V**, where they are implemented with [SMB/CIFS](https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview).
-- On **QEMU**, where they are implemented with [9P](https://en.wikipedia.org/wiki/9P_(protocol)).
+- روی **Hyper-V**، که با [SMB/CIFS](https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview) پیاده‌سازی شده‌اند.
+- روی **QEMU**، که با [9P](https://en.wikipedia.org/wiki/9P_(protocol)) پیاده‌سازی شده‌اند.
 
-> See also: {ref}`driver-feature-disparities`.
+> همچنین ببینید: {ref}`driver-feature-disparities`.
 
 (explanation-mount-in-instance)=
-## Mounts inside an instance
+## اتصال‌ها در داخل یک راندمان
 
-When you log into an instance, its message of the day (MOTD) lists the folders that Multipass mounted from your host, along with their sources:
+هنگامی که به یک راندمان وارد (Log in) می‌شوید، پیام روز (MOTD) آن، پوشه‌هایی را که مولتی‌پس از سیستم میزبان شما متصل کرده است به همراه منابع آن‌ها فهرست می‌کند:
 
 ```{code-block} text
 Folders mounted from your host by Multipass:
@@ -38,27 +38,27 @@ Folders mounted from your host by Multipass:
  * /home/ubuntu/project (from /home/alice/project)
 ```
 
-This is available on instances with a dynamic MOTD (see [`update-motd(5)`](https://manpages.ubuntu.com/manpages/resolute/man5/update-motd.5.html)), like Ubuntu and Debian, but not Fedora. The list is kept up to date on a best-effort basis: if Multipass cannot reach an instance, or if a mount is removed without going through Multipass, the list may go out of date until the instance restarts.
+این امکان روی راندمان‌هایی با پیام روز پویا (به [`update-motd(5)`](https://manpages.ubuntu.com/manpages/resolute/man5/update-motd.5.html) مراجعه کنید)، مانند اوبونتو و دبیان، در دسترس است اما روی فدورا خیر. این فهرست بر اساس بهترین تلاش به‌روز نگه داشته می‌شود: اگر مولتی‌پس نتواند به یک راندمان دسترسی پیدا کند، یا اگر یک اتصال بدون واسطه مولتی‌پس حذف شود، ممکن است این فهرست تا زمان راه‌اندازی مجدد راندمان از رده خارج شود.
 
 (security-considerations-mount)=
-## Security considerations
+## ملاحظات امنیتی
 
 `````{tab-set}
 
-````{tab-item} Linux
-Because mounts are performed as `root` -- unless installed via snap, see below -- they allow write access to the whole host operating system. But since only privileged users (members of `sudo`, `wheel`, `admin` groups) can use Multipass, this isn't a concern on Linux.
+````{tab-item} لینوکس
+از آنجا که اتصال‌ها به عنوان کاربر `root` انجام می‌شوند (مگر اینکه از طریق اسنپ نصب شده باشند، در ادامه را ببینید)، اجازه دسترسی نوشتن به کل سیستم‌عامل میزبان را می‌دهند. اما از آنجا که فقط کاربران دارای امتیاز (اعضای گروه‌های `sudo`، `wheel`، `admin`) می‌توانند از مولتی‌پس استفاده کنند، این موضوع در لینوکس جای نگرانی ندارد.
 
-If Multipass is installed via snap package, [snap confinement](https://snapcraft.io/docs/snap-confinement) prevents mounts outside of the `/home` directory (and to hidden files/folders in the `/home` directory) and possibly, removable media (depending on the connected interfaces). Still, a user (A) with access to Multipass could access mounts that a different user (B) established to B's home directory (that is, outside of A's home).
+اگر مولتی‌پس از طریق بسته اسنپ نصب شده باشد، [حبس اسنپ (snap confinement)](https://snapcraft.io/docs/snap-confinement) از اتصال‌ها در خارج از پوشه `/home` (و فایل‌ها/پوشه‌های پنهان در پوشه `/home`) و احتمالاً رسانه‌های قابل جابجایی (بسته به رابط‌های متصل) جلوگیری می‌کند. با این حال، کاربری (الف) که به مولتی‌پس دسترسی دارد می‌تواند به اتصال‌هایی که کاربر دیگری (ب) به پوشه خانگی کاربر ب ایجاد کرده است (즉 خارج از پوشه خانگی الف) دسترسی داشته باشد.
 ````
 
-````{tab-item} macOS
-Because mounts are performed as `root`, they allow write access to the whole host operating system. But since only privileged users (members of `sudo`, `wheel`, `admin` groups) can use Multipass, this isn't a concern on macOS.
+````{tab-item} مک‌اواس
+از آنجا که اتصال‌ها به عنوان کاربر `root` انجام می‌شوند، اجازه دسترسی نوشتن به کل سیستم‌عامل میزبان را می‌دهند. اما از آنجا که فقط کاربران دارای امتیاز (اعضای گروه‌های `sudo`، `wheel`، `admin`) می‌توانند از مولتی‌پس استفاده کنند، این موضوع در مک‌اواس جای نگرانی ندارد.
 ````
 
-````{tab-item} Windows
-Because mounts are performed as privileged users (`SYSTEM` on Windows), they allow write access to the whole host operating system.
+````{tab-item} ویندوز
+از آنجا که اتصال‌ها به عنوان کاربران دارای امتیاز (`SYSTEM` در ویندوز) انجام می‌شوند، اجازه دسترسی نوشتن به کل سیستم‌عامل میزبان را می‌دهند.
 
-For historical reasons, mounts are disabled by default on Windows, even though in the current version of Multipass users need to authenticate with the daemon before it will service their requests. See [`local.privileged-mounts`](/reference/settings/local-privileged-mounts) for information on how to enable them if needed.
+به دلایل تاریخی، اتصال‌ها به طور پیش‌فرض در ویندوز غیرفعال هستند، حتی اگر در نسخه فعلی مولتی‌پس کاربران قبل از اینکه دیمون به درخواست‌های آن‌ها پاسخ دهد، نیاز به احراز هویت داشته باشند. برای اطلاعات در مورد نحوه فعال‌سازی آن‌ها در صورت نیاز، به [`local.privileged-mounts`](/reference/settings/local-privileged-mounts) مراجعه کنید.
 
 <!-- OLD CONTENT
 as anyone with TCP access to `localhost` (`127.0.0.1`) can use Multipass, and by extension, gets access to the entire filesystem.

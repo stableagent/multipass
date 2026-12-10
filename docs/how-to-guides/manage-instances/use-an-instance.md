@@ -1,15 +1,15 @@
 (how-to-guides-manage-instances-use-an-instance)=
-# Use an instance
+# استفاده از یک نمونه
 
-> See also: [Instance](explanation-instance)
+> هم چنین ببینید: [نمونه](explanation-instance)
 
-This document demonstrates various ways to use an instance.
+این سند روش‌های مختلف استفاده از یک نمونه را نشان می‌دهد.
 
-## Open a shell prompt inside an instance
+## باز کردن یک خط فرمان (شل) در داخل یک نمونه
 
-> See also: [`shell`](reference-command-line-interface-shell)
+> هم چنین ببینید: [`shell`](reference-command-line-interface-shell)
 
-To open a shell prompt on an existing instance (e.g. `loving-duck`), run the command `multipass shell loving-duck`. The output will be similar to the following:
+برای باز کردن یک خط فرمان روی یک نمونه موجود (مثلاً `loving-duck`)، دستور `multipass shell loving-duck` را اجرا کنید. خروجی چیزی شبیه به زیر خواهد بود:
 
 ```{code-block} text
 Welcome to Ubuntu 26.04 LTS (GNU/Linux 7.0.0-15-generic x86_64)
@@ -36,120 +36,120 @@ See https://ubuntu.com/esm or run: sudo pro status
 ubuntu@loving-duck:~$
 ```
 
-If the instance `loving-duck` is `Stopped` or `Suspended`, it will be started automatically.
+اگر نمونه `loving-duck` در وضعیت `Stopped` (متوقف‌شده) یا `Suspended` (تعلیق‌شده) باشد، به‌طور خودکار راه‌اندازی خواهد شد.
 
-If no argument is given to the `shell` command, Multipass will open a shell prompt on the primary instance (and also create it, if it doesn't exist).
+اگر هیچ آرگومان به دستور `shell` داده نشود، مولتی‌پاس یک خط فرمان روی نمونه اصلی باز می‌کند (و در صورت وجود نداشتن، آن را ایجاد می‌کند).
 
-As shown in the example above, an Ubuntu prompt is displayed as a result of the `shell` command, where you can run commands inside the instance.
+همان‌طور که در مثال بالا نشان داده شده است، در نتیجه دستور `shell` یک خط فرمان اوبونتو نمایش داده می‌شود که در آن می‌توانید دستورات را در داخل نمونه اجرا کنید.
 
-To end the session, use `logout`, `exit`, or the `Ctrl-D` shortcut.
+برای پایان دادن به نشست، از دستور `logout`، `exit` یا میانبر `Ctrl-D` استفاده کنید.
 
 ```{note}
-This is also available on the GUI.
+این امکان در رابط کاربری گرافیکی (GUI) نیز فراهم است.
 ```
 
-## Run a command inside an instance
+## اجرای یک دستور در داخل یک نمونه
 
-> See also: [`exec`](reference-command-line-interface-exec)
+> هم چنین ببینید: [`exec`](reference-command-line-interface-exec)
 
-To run a single command inside an instance, you don't need to open a shell. The command can be directly called from the host using `multipass exec`. For example, the command `multipass exec loving-duck -- pwd` returns:
+برای اجرای یک دستور منفرد در داخل یک نمونه، نیازی به باز کردن شل نیست. دستور را می‌توان مستقیماً از سیستم میزبان با استفاده از `multipass exec` فراخوانی کرد. برای مثال، دستور `multipass exec loving-duck -- pwd` نتیجه زیر را برمی‌گرداند:
 
 ```{code-block} text
 /home/ubuntu
 ```
 
-In the example, `/home/ubuntu` is the output of invoking the `pwd` command on the `loving-duck` instance.
+در این مثال، `/home/ubuntu` خروجی فراخوانی دستور `pwd` روی نمونه `loving-duck` است.
 
-## Start an instance
+## راه‌اندازی (شروع) یک نمونه
 
-> See also: [`start`](reference-command-line-interface-start)
+> هم چنین ببینید: [`start`](reference-command-line-interface-start)
 
-An existing instance that is in `Stopped` or `Suspended` status can be started with the `multipass start` command; for example:
+یک نمونه موجود که در وضعیت `Stopped` یا `Suspended` قرار دارد را می‌توان با دستور `multipass start` راه‌اندازی کرد؛ برای مثال:
 
 ```{code-block} text
 multipass start loving-duck
 ```
 
-You can start multiple instances at once, specifying the instance names in the command line:
+شما می‌توانید چندین نمونه را به‌طور هم‌زمان با مشخص کردن نام نمونه‌ها در خط فرمان راه‌اندازی کنید:
 
 ```{code-block} text
 multipass start loving-duck devoted-lionfish sensible-shark
 ```
 
-To start all existing instances at once, use the `--all` option:
+برای راه‌اندازی هم‌زمان تمام نمونه‌های موجود، از گزینه `--all` استفاده کنید:
 
 ```{code-block} text
 multipass start --all
 ```
 
-If no options are specified, the `multipass start` command starts the primary instance, creating it if needed.
+اگر هیچ گزینه‌ای مشخص نشده باشد، دستور `multipass start` نمونه اصلی را راه‌اندازی می‌کند و در صورت نیاز آن را می‌سازد.
 
 ```{note}
-This is also available on the GUI.
+این امکان در رابط کاربری گرافیکی (GUI) نیز فراهم است.
 ```
 
-## Suspend an instance
+## معلق کردن (Suspend) یک نمونه
 
-> See also: [`suspend`](reference-command-line-interface-suspend)
+> هم چنین ببینید: [`suspend`](reference-command-line-interface-suspend)
 
-An instance can be suspended with the command:
+یک نمونه را می‌توان با دستور زیر معلق کرد:
 
 ```{code-block} text
 multipass suspend loving-duck
 ```
 
-You can suspend multiple instances at once, specifying the instance names in the command line:
+شما می‌توانید چندین نمونه را به‌طور هم‌زمان با مشخص کردن نام نمونه‌ها در خط فرمان معلق کنید:
 
 ```{code-block} text
 multipass suspend loving-duck devoted-lionfish sensible-shark
 ```
 
-To suspend all running instances at once, use the `--all` option:
+برای معلق کردن هم‌زمان تمام نمونه‌های در حال اجرا، از گزینه `--all` استفاده کنید:
 
 ```{code-block} text
 multipass suspend --all
 ```
 
-If no options are specified, the `multipass suspend` command suspends the primary instance, if it exists and is running.
+اگر هیچ گزینه‌ای مشخص نشده باشد، دستور `multipass suspend` نمونه اصلی را (در صورت وجود و در حال اجرا بودن) معلق می‌کند.
 
-## Stop an instance
+## متوقف کردن (Stop) یک نمونه
 
-> See also: [`stop`](reference-command-line-interface-stop)
+> هم چنین ببینید: [`stop`](reference-command-line-interface-stop)
 
-A running, not suspended instance is stopped with the command:
+یک نمونه در حال اجرا و معلق‌نشده با دستور زیر متوقف می‌شود:
 
 ```{code-block} text
 multipass stop loving-duck
 ```
 
-You can stop multiple instances at once, specifying the instance names in the command line:
+شما می‌توانید چندین نمونه را به‌طور هم‌زمان با مشخص کردن نام نمونه‌ها در خط فرمان متوقف کنید:
 
 ```{code-block} text
 multipass stop loving-duck devoted-lionfish sensible-shark
 ```
 
-To stop all running instances at once, use the `--all` option:
+برای متوقف کردن هم‌زمان تمام نمونه‌های در حال اجرا، از گزینه `--all` استفاده کنید:
 
 ```{code-block} text
 multipass stop --all
 ```
 
-If no options are specified, the `multipass stop` command stops the primary instance, if it exists and is running.
+اگر هیچ گزینه‌ای مشخص نشده باشد، دستور `multipass stop` نمونه اصلی را (در صورت وجود و در حال اجرا بودن) متوقف می‌کند.
 
-### Stop an instance forcefully
+### متوقف کردن اجباری یک نمونه
 
-If the `multipass stop` command doesn’t work, you can use the `--force` argument to force the instance to shut down immediately. This is particularly useful when the virtual machine is in a non-responsive, unknown or suspended state.
+اگر دستور `multipass stop` کار نکرد، می‌توانید از آرگومان `--force` برای مجبور کردن نمونه به خاموش شدن فوری استفاده کنید. این کار به‌ویژه زمانی مفید است که ماشین مجازی در وضعیت پاسخ‌گو، ناشناخته یا معلق باشد.
 
 ```{code-block} text
 multipass stop --force
 ```
 
 ```{caution}
-The `stop --force` command is analogous to unplugging the power cord from a physical machine – it immediately halts all computing activities. This may be necessary under certain circumstances but can potentially lead to data loss or corruption.
+دستور `stop --force` شبیه به کشیدن کابل برق از یک ماشین فیزیکی است — تمام فعالیت‌های محاسباتی را بلافاصله متوقف می‌کند. این کار ممکن است در شرایط خاصی ضروری باشد، اما به‌طور بالقوه می‌تواند منجر به از دست رفتن یا خرابی داده‌ها شود.
 ```
 
 ```{note}
-This command is also available on the Multipass GUI.
+این دستور در رابط کاربری گرافیکی مولتی‌پاس نیز در دسترس است.
 ```
 
 <!--?TODO: ADD RESTART?-->

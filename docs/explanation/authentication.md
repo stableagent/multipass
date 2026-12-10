@@ -1,28 +1,28 @@
 (explanation-authentication)=
-# Authentication
+# احراز هویت
 
-> See also: [How to authenticate users with the Multipass service](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service)
+> همچنین نگاه کنید به: [نحوه احراز هویت کاربران با سرویس مالتی‌پس (Multipass)](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service)
 
-Before executing any commands, Multipass requires users to authenticate with the service. Multipass employs an authentication process based on x509 certificates signed by elliptic curve (EC) keys, powered by OpenSSL, to authenticate users. When a user connects, Multipass validates the certificate to ensure only verified users can access the service.
+پیش از اجرای هر دستوری، مالتی‌پس (Multipass) از کاربران می‌خواهد که با سرویس احراز هویت کنند. مالتی‌پس برای احراز هویت کاربران از فرآیندی مبتنی بر گواهی‌های x509 امضاشده با کلیدهای منحنی بیضوی (EC) که توسط OpenSSL پشتیبانی می‌شوند، استفاده می‌کند. هنگامی که کاربری متصل می‌شود، مالتی‌پس گواهی را اعتبارسنجی می‌کند تا مطمئن شود فقط کاربران تأییدشده می‌توانند به سرویس دسترسی داشته باشند.
 
 `````{tab-set}
 
-````{tab-item} Linux
-Linux and macOS hosts currently use a Unix domain socket for client and daemon communication. Upon first use, this socket only allows a client to connect via a user belonging to the group that owns the socket. For example, this group could be `sudo`, `admin`, or `wheel` and the user needs to belong to this group or else permission will be denied when connecting.
+````{tab-item} لینوکس
+میزبان‌های لینوکس و مک‌اواس در حال حاضر از یک سوکت دامنه یونیکس (Unix domain socket) برای ارتباط بین کلاینت و دیمن استفاده می‌کنند. پس از اولین استفاده، این سوکت فقط به کاربری اجازه اتصال می‌دهد که متعلق به گروه مالک سوکت باشد. برای مثال، این گروه می‌تواند `sudo`، `admin` یا `wheel` باشد و کاربر باید به این گروه تعلق داشته باشد، در غیر این صورت هنگام اتصال خطای عدم دسترسی (permission denied) صادر خواهد شد.
 
-After the first client connects with a user belonging to the socket's admin group, the user's OpenSSL certificate will be accepted by the daemon and the socket will then be open for all users to connect. Any other user trying to connect to the Multipass service will need to authenticate with the service using the previously set [`local.passphrase`](/reference/settings/local-passphrase).
+پس از اینکه اولین کلاینت با کاربری متعلق به گروه مدیریتی سوکت متصل شد، گواهی OpenSSL آن کاربر توسط دیمن پذیرفته می‌شود و پس از آن سوکت برای اتصال همه کاربران باز خواهد شد. هر کاربر دیگری که بخواهد به سرویس مالتی‌پس متصل شود، باید با استفاده از [`local.passphrase`](/reference/settings/local-passphrase) که از قبل تنظیم شده است، در سرویس احراز هویت کند.
 ````
 
-````{tab-item} macOS
-Linux and macOS hosts currently use a Unix domain socket for client and daemon communication. Upon first use, this socket only allows a client to connect via a user belonging to the group that owns the socket. For example, this group could be `sudo`, `admin`, or `wheel` and the user needs to belong to this group or else permission will be denied when connecting.
+````{tab-item} مک‌اواس
+میزبان‌های لینوکس و مک‌اواس در حال حاضر از یک سوکت دامنه یونیکس (Unix domain socket) برای ارتباط بین کلاینت و دیمن استفاده می‌کنند. پس از اولین استفاده، این سوکت فقط به کاربری اجازه اتصال می‌دهد که متعلق به گروه مالک سوکت باشد. برای مثال، این گروه می‌تواند `sudo`، `admin` یا `wheel` باشد و کاربر باید به این گروه تعلق داشته باشد، در غیر این صورت هنگام اتصال خطای عدم دسترسی (permission denied) صادر خواهد شد.
 
-After the first client connects with a user belonging to the socket's admin group, the user's OpenSSL certificate will be accepted by the daemon and the socket will then be open for all users to connect. Any other user trying to connect to the Multipass service will need to authenticate with the service using the previously set [`local.passphrase`](/reference/settings/local-passphrase).
+پس از اینکه اولین کلاینت با کاربری متعلق به گروه مدیریتی سوکت متصل شد، گواهی OpenSSL آن کاربر توسط دیمن پذیرفته می‌شود و پس از آن سوکت برای اتصال همه کاربران باز خواهد شد. هر کاربر دیگری که بخواهد به سرویس مالتی‌پس متصل شود، باید با استفاده از [`local.passphrase`](/reference/settings/local-passphrase) که از قبل تنظیم شده است، در سرویس احراز هویت کند.
 ````
 
-````{tab-item} Windows
-The Windows host uses a TCP socket listening on port 25051 for client connections. This socket is open for all to use since there is no concept of file ownership for TCP sockets. This is not very secure in that any Multipass user can connect to the service and issue any commands.
+````{tab-item} ویندوز
+میزبان ویندوز از یک سوکت TCP که روی پورت 25051 برای اتصال کلاینت‌ها گوش می‌دهد، استفاده می‌کند. این سوکت برای استفاده همگان باز است؛ زیرا در سوکت‌های TCP مفهومی به نام مالکیت فایل وجود ندارد. این امر از نظر امنیتی چندان مطلوب نیست، زیرا هر کاربر مالتی‌پس می‌تواند به سرویس متصل شده و هر دستوری را صادر کند.
 
-To close this gap, the user will now need to be authenticated with the Multipass service. To ease the burden of having to authenticate, the user who installs the updated version of Multipass will automatically have their clients authenticated with the service. Any other users connecting to the service will have to use authenticate using the previously set [`local.passphrase`](/reference/settings/local-passphrase).
+برای پر کردن این خلاء امنیتی، اکنون کاربر باید با سرویس مالتی‌پس احراز هویت شود. برای کاهش بار و سختی احراز هویت، کلاینت‌های کاربری که نسخه به‌روزرسانی‌شده‌ی مالتی‌پس را نصب می‌کند، به‌طور خودکار در سرویس احراز هویت می‌شوند. هر کاربر دیگری که بخواهد به سرویس متصل شود، باید با استفاده از [`local.passphrase`](/reference/settings/local-passphrase) که از قبل تنظیم شده است، احراز هویت انجام دهد.
 ````
 
 `````

@@ -1,24 +1,24 @@
 (explanation-snapshot)=
-# Snapshot
+# نماگرفت (Snapshot)
 
-A snapshot is an conceptual image of an instance at some point in time, that can be used to restore the instance to what it was at that instant.
+نماگرفت (Snapshot) تصویری مفهومی از یک نمونه (instance) در یک لحظه مشخص از زمان است که می‌توان از آن برای بازگردانی نمونه به وضعیت همان لحظه استفاده کرد.
 
-To achieve this, a snapshot records all mutable properties of an instance, that is, all the properties that can change through interaction with Multipass. These include disk contents and size, number of CPUs, amount of memory, and mounts. On the other hand, aliases are not considered part of the instance and are not recorded.
+برای رسیدن به این هدف، یک نماگرفت تمام ویژگی‌های تغییرپذیر یک نمونه، یعنی تمام ویژگی‌هایی را که ممکن است طی تعامل با Multipass تغییر کنند، ثبت می‌کند. این موارد شامل محتوا و اندازه دیسک، تعداد پردازنده‌های مرکزی (CPU)، مقدار حافظه و اتصال‌ها (mounts) می‌شود. از طرف دیگر، نام‌های مستعار (aliases) جزئی از نمونه محسوب نمی‌شوند و ثبت نمی‌گردند.
 
-## Usage
+## نحوه استفاده
 
-You can take a snapshot of an instance with the [`snapshot`](/reference/command-line-interface/snapshot) command, and restore it with the [`restore`](/reference/command-line-interface/restore) command. Restoring a snapshot requires the instance to be stopped. Taking a snapshot of a running instance is also possible: Multipass will prompt you to confirm stopping the instance first (or you can pass `--restart` to skip the prompt), after which it automatically restarts the instance once the snapshot is taken.
+می‌توانید با استفاده از دستور [`snapshot`](/reference/command-line-interface/snapshot) از یک نمونه نماگرفت تهیه کنید و با دستور [`restore`](/reference/command-line-interface/restore) آن را بازگردانی نمایید. بازگردانی یک نماگرفت مستلزم متوقف بودن نمونه است. همچنین تهیه نماگرفت از یک نمونه در حال اجرا امکان‌پذیر است: Multipass از شما می‌خواهد ابتدا توقف نمونه را تأیید کنید (یا می‌توانید برای رد شدن از این پرسش، گزینه `--restart` را ارسال کنید)، پس از آن، نمونه به طور خودکار پس از تهیه نماگرفت مجدداً راه‌اندازی می‌شود.
 
-You can view a list of the available snapshots with `multipass snapshots` and the details of a particular snapshot with `multipass info <instance>.<snapshot>`. To delete a snapshot, use the [`delete`](/reference/command-line-interface/delete) command.
+می‌توانید فهرست نماگرفت‌های موجود را با دستور `multipass snapshots` و جزئیات یک نماگرفت خاص را با `multipass info <instance>.<snapshot>` مشاهده کنید. برای حذف یک نماگرفت، از دستور [`delete`](/reference/command-line-interface/delete) استفاده کنید.
 
-> See also: [`snapshots`](/reference/command-line-interface/snapshots), [`info`](/reference/command-line-interface/info), [`delete`](/reference/command-line-interface/delete)
+> همچنین ببینید: [`snapshots`](/reference/command-line-interface/snapshots)، [`info`](/reference/command-line-interface/info)، [`delete`](/reference/command-line-interface/delete)
 
-## Parents
+## والدین
 
-An instance's disk contents are recorded by snapshots in layers: each new snapshot records changes with respect to its parent snapshot. A snapshot's parent is the snapshot that was last taken or restored when the new snapshot is taken. Parent and children snapshots of a deleted snapshot retain a consistent record of the instance. Multipass provides information of snapshots' parent/child relations to help identify their role or contents.
+محتویات دیسک یک نمونه توسط نماگرفت‌ها به صورت لایه‌ای ثبت می‌شوند: هر نماگرفت جدید، تغییرات را نسبت به نماگرفت والد خود ثبت می‌کند. والد یک نماگرفت، آخرین نماگرفتی است که هنگام ثبت نماگرفت جدید، ایجاد یا بازگردانی شده است. نماگرفت‌های والد و فرزند یک نماگرفت حذف‌شده، ثبت سازگاری از نمونه را حفظ می‌کنند. Multipass اطلاعات مربوط به روابط والد/فرزند نماگرفت‌ها را برای کمک به شناسایی نقش یا محتوای آن‌ها ارائه می‌دهد.
 
 ```{caution}
-**Caveats:**
-- Long chains of snapshots have a detrimental effect on performance. Since they rely on layers of disk diffs, the more snapshots there are in a sequence, the more hops are necessary to read data that is recorded by the most ancient layers.
-- While snapshots are useful to save and recover instance states, their utility as safe backups is limited. Since they are stored in the same medium as the original images, they are as likely to be affected by disk failures.
+**ملاحظات:**
+- زنجیره‌های طولانی از نماگرفت‌ها تأثیر منفی بر عملکرد دارند. از آنجا که آن‌ها به لایه‌های تفاوت‌های دیسک (disk diffs) متکی هستند، هرچه تعداد نماگرفت‌ها در یک توالی بیشتر باشد، پرش‌های (hops) بیشتری برای خواندن داده‌هایی که توسط قدیمی‌ترین لایه‌ها ثبت شده‌اند، لازم است.
+- در حالی که نماگرفت‌ها برای ذخیره و بازیابی وضعیت‌های نمونه مفید هستند، کارایی آن‌ها به عنوان پشتیبان‌های امن (backups) محدود است. از آنجا که آن‌ها در همان رسانه‌ای ذخیره می‌شوند که تصاویر اصلی قرار دارند، به همان اندازه در معرض آسیب‌پذیری ناشی از خرابی‌های دیسک هستند.
 ```

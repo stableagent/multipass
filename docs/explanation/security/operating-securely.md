@@ -1,38 +1,38 @@
 (explanation-security-operating-securely)=
-# Operating securely
+# بهره‌برداری امن
 
-Multipass is secure by default. Each default below exists for a reason, and changing it has a cost:
+مالتی‌پاس (Multipass) به‌صورت پیش‌فرض امن است. هرکدام از موارد پیش‌فرض زیر دلیل مشخصی دارند و تغییر دادن آن‌ها هزینه‌بر است:
 
-- **Only trusted clients can control the daemon.** On Linux and macOS, the socket is initially restricted to administrators. On Windows, the local TCP socket is reachable by all local users, but Multipass operations other than `authenticate` require an accepted client certificate.
-- **Other users need a passphrase.** No [passphrase](reference-settings-local-passphrase) is set by default, so no other user can connect. When you set one, anyone who knows it can fully control Multipass. Choose a strong passphrase and share it only with trusted users. See [How to authenticate users with the Multipass service](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service).
-- **Mounts are disabled on Windows.** Enabling [`local.privileged-mounts`](reference-settings-local-privileged-mounts) lets instances write to host folders with `SYSTEM` privileges.
-- **The daemon listens only locally by default.** It uses a Unix socket on Linux and macOS, and `localhost` on Windows.
-- **Linux installs update automatically.** Holding updates delays security fixes. See [Security lifecycle](security-lifecycle).
+- **فقط کلاینت‌های مورد اعتماد می‌توانند دیمن را کنترل کنند.** روی لینوکس و مک‌اوس، سوکت در ابتدا به مدیران (Administratorها) محدود شده است. روی ویندوز، سوکت TCP محلی برای تمامی کاربران محلی قابل دسترسی است، اما عملیات‌های مالتی‌پاس به غیر از `authenticate` نیازمند یک گواهی‌نامه کلاینت تاییدشده هستند.
+- **سایر کاربران به یک عبارت عبور نیاز دارند.** هیچ [عبارت عبوری](reference-settings-local-passphrase) به‌صورت پیش‌فرض تنظیم نشده است، بنابراین هیچ کاربر دیگری نمی‌تواند متصل شود. هنگامی که یک عبارت عبور تنظیم می‌کنید، هر کسی که آن را بداند می‌تواند کنترل کامل مالتی‌پاس را در دست بگیرد. یک عبارت عبور قوی انتخاب کنید و آن را فقط با کاربران مورد اعتماد به اشتراک بگذارید. بخش [نحوه احراز هویت کاربران با سرویس مالتی‌پاس](how-to-guides-customise-multipass-authenticate-users-with-the-multipass-service) را ببینید.
+- **پشتیبانی از اتصال پوشه‌ها (Mountها) روی ویندوز غیرفعال است.** فعال کردن [`local.privileged-mounts`](reference-settings-local-privileged-mounts) به نمونه‌ها اجازه می‌دهد تا با دسترسی‌های `SYSTEM` روی پوشه‌های میزبان بنویسند.
+- **دیمن به‌طور پیش‌فرض فقط به صورت محلی گوش می‌دهد.** این سرویس روی لینوکس و مک‌اوس از یک سوکت Unix و روی ویندوز از `localhost` استفاده می‌کند.
+- **نصب‌های لینوکس به‌طور خودکار به‌روزرسانی می‌شوند.** به تعویق انداختن به‌روزرسانی‌ها، اصلاحات امنیتی را به تأخیر می‌اندازد. [چرخه عمر امنیت](security-lifecycle) را ببینید.
 
-## Risks you should be aware of
+## خطراتی که باید از آن‌ها آگاه باشید
 
-Some risks come with what Multipass does and cannot be removed by Multipass itself:
+برخی خطرات ذاتی کارهایی هستند که مالتی‌پاس انجام می‌دهد و خود مالتی‌پاس نمی‌تواند آن‌ها را از بین ببرد:
 
-- **Control of the daemon means control of the host.** Only give Multipass access to people you would trust with administrator rights.
-- **Mounts give instances write access to host files.** Mount only the folders an instance needs, and unmount them when you are done.
-- **Bridged instances are on your network.** Treat a bridged instance like any other machine on your network and keep it updated.
+- **کنترل دیمن به معنای کنترل میزبان است.** دسترسی به مالتی‌پاس را فقط به افرادی بدهید که به آن‌ها دسترسی مدیریت (Administrator) می‌دهید.
+- **اتصال پوشه‌ها (Mountها) به نمونه‌ها دسترسی نوشتن روی فایل‌های میزبان را می‌دهد.** فقط پوشه‌هایی را که یک نمونه نیاز دارد متصل کنید و پس از اتمام کار، آن‌ها را جدا (Unmount) کنید.
+- **نمونه‌های پل‌زده (Bridged) روی شبکه شما قرار دارند.** با یک نمونه پل‌زده مانند هر ماشین دیگری در شبکه خود رفتار کنید و آن را به‌روز نگه دارید.
 
-## Hardening benchmarks
+## معیارهای مقاوم‌سازی (Hardening benchmarks)
 
-Multipass does not follow a formal host hardening benchmark, such as CIS.
+مالتی‌پاس از هیچ معیار رسمی مقاوم‌سازی میزبان، مانند CIS، پیروی نمی‌کند.
 
-## Logging and monitoring
+## ثبت وقایع (Logging) و پایش
 
-Multipass logs to the platform's standard logging system: `systemd-journald` on Linux, `/Library/Logs/Multipass` on macOS, and the Event Viewer on Windows. See [Access logs](how-to-guides-troubleshoot-access-logs) and [Logging levels](reference-logging-levels).
+مالتی‌پاس وقایع را در سیستم ثبت وقایع استاندارد پلتفرم ثبت می‌کند: `systemd-journald` روی لینوکس، `/Library/Logs/Multipass` روی مک‌اوس، و Event Viewer روی ویندوز. [دسترسی به لاگ‌ها](how-to-guides-troubleshoot-access-logs) و [سطوح ثبت وقایع](reference-logging-levels) را ببینید.
 
-## Decommissioning Multipass
+## خارج کردن مالتی‌پاس از سرویس (Decommissioning)
 
-Uninstalling Multipass removes the application. Instances, images, certificates, and keys are removed using best efforts using platform specific solutions and only if you ask it to. Data stored in custom location(s) is likely to remain untouched and needs to be deleted separately.
+حذف نصب مالتی‌پاس، خود برنامه را حذف می‌کند. نمونه‌ها، ایمیج‌ها، گواهی‌نامه‌ها و کلیدها با استفاده از راه حل‌های خاصِ پلتفرم و تنها در صورت درخواست شما با بهترین تلاش حذف می‌شوند. داده‌های ذخیره‌شده در مکان‌های سفارشی احتمالاً دست‌نخورده باقی می‌مانند و باید به‌طور جداگانه حذف شوند.
 
-- **Linux:** run `sudo snap remove --purge multipass`. Without `--purge`, snapd keeps a snapshot of all Multipass data, including instances and keys, for 31 days.
-- **macOS:** run the uninstall script and answer "Yes" when it asks whether to delete your VMs and daemon data.
-- **Windows:** answer "Yes" when the uninstaller asks whether to remove all data.
+- **لینوکس:** دستور `sudo snap remove --purge multipass` را اجرا کنید. بدون سوییچ `--purge`، سیستم snapd یک نسخه پشتیبان از تمام داده‌های مالتی‌پاس، از جمله نمونه‌ها و کلیدها را به مدت ۳۱ روز نگه می‌دارد.
+- **مک‌اوس:** اسکریپت حذف نصب را اجرا کنید و هنگامی که از شما پرسید آیا می‌خواهید ماشین‌های مجازی و داده‌های دیمن را حذف کنید، به آن «بله» (Yes) بگویید.
+- **ویندوز:** هنگامی که برنامه‌ حذف‌کننده از شما پرسید آیا می‌خواهید تمام داده‌ها را حذف کنید، به آن «بله» (Yes) بگویید.
 
-Uninstalling never touches the host folders you mounted into instances. Files that you copied into an instance are deleted with the instance.
+حذف نصب هرگز به پوشه‌های میزبانی که در نمونه‌ها متصل (Mount) کرده‌اید، دست نمی‌زند. فایل‌هایی که در یک نمونه کپی کرده‌اید همراه با خود نمونه حذف می‌شوند.
 
-See the Uninstall section of [Install Multipass](how-to-guides-install-multipass) for the full instructions.
+برای دستورالعمل‌های کامل، بخش حذف نصب در [نصب مالتی‌پاس](how-to-guides-install-multipass) را ببینید.

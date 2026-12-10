@@ -1,38 +1,38 @@
 (how-to-guides-manage-instances-set-up-custom-networking)=
-# Set up custom networking
+# راه‌اندازی شبکه سفارشی
 
-> See also: [`launch`](reference-command-line-interface-launch), [Instance](explanation-instance)
+> همچنین ببینید: [`launch`](reference-command-line-interface-launch)، [مواجهه با نمونه‌ها](explanation-instance)
 
-This document demonstrates various ways to create an instance in Multipass with additional network interfaces.
+این سند روش‌های مختلفی را برای ایجاد یک نمونه در مالتی‌پس (Multipass) با رابط‌های شبکه اضافی نشان می‌دهد.
 
 (create-an-instance-with-multiple-network-interfaces)=
-## Create an instance with a bridged or custom network
+## ایجاد یک نمونه با یک شبکه پل‌زده (Bridged) یا سفارشی
 
-> See also: [`launch --network`](reference-command-line-interface-launch)
+> همچنین ببینید: [`launch --network`](reference-command-line-interface-launch)
 
-Multipass can create instances with additional network interfaces using the `multipass launch` command with the `--network` option. This is complemented by the [`networks`](reference-command-line-interface-networks) command, that you can use to find available host networks to bridge with.
+مالتی‌پس می‌تواند با استفاده از دستور `multipass launch` همراه با گزینه `--network`، نمونه‌هایی با رابط‌های شبکه اضافی ایجاد کند. این کار با دستور [`networks`](reference-command-line-interface-networks) تکمیل می‌شود که می‌توانید از آن برای یافتن شبکه‌های میزبان موجود جهت پل‌زدن استفاده کنید.
 
-This feature is only supported for images with [`cloud-init` support for v2 network config](https://cloudinit.readthedocs.io/en/latest/topics/network-config-format-v2.html), which in turn requires [netplan](https://netplan.io/) to be installed, meaning that you'll require Ubuntu 17.10 and Ubuntu Core 16 (except `snapcraft:core16`) or later.
+این ویژگی فقط برای تصاویری پشتیبانی می‌شود که دارای [`cloud-init` پشتیبانی از پیکربندی شبکه نسخه ۲](https://cloudinit.readthedocs.io/en/latest/topics/network-config-format-v2.html) باشند، که این امر به نوبه خود مستلزم نصب [netplan](https://netplan.io/) است؛ به این معنی که شما به اوبونتو ۱۷.۱۰ و اوبونتو کور ۱۶ (به‌جز `snapcraft:core16`) یا نسخه‌های جدیدتر نیاز خواهید داشت.
 
-The `--network` option can be given multiple times to request multiple network interfaces beyond the default one, which is always present. Each time you add the `--network` option you also need to provide an argument specifying the properties of the desired interface:
+گزینه `--network` را می‌توان چندین بار برای درخواست چندین رابط شبکه فراتر از رابط پیش‌فرض (که همیشه موجود است) استفاده کرد. هر بار که گزینه `--network` را اضافه می‌کنید، باید یک آرگومان نیز ارائه دهید که ویژگی‌های رابط مورد نظر را مشخص کند:
 
-- `name` - This is the only required value, used to identify the host network to connect the instance's device to (see [`networks`](reference-command-line-interface-networks) for possible values).
-- `mode` - Either `auto` (default) or `manual`; with `auto`, the instance will attempt to configure the network automatically.
-- `mac` - Custom MAC address to use for the device.
+- `name` - این تنها مقدار الزامی است که برای شناسایی شبکه میزبان جهت اتصال دستگاه نمونه استفاده می‌شود (مقادیر ممکن را در [`networks`](reference-command-line-interface-networks) ببینید).
+- `mode` - یا `auto` (پیش‌فرض) یا `manual`؛ در حالت `auto`، نمونه تلاش می‌کند شبکه را به‌طور خودکار پیکربندی کند.
+- `mac` - آدرس مک سفارشی برای استفاده در دستگاه.
 
-These properties can be specified in the format `<key>=<value>` but a simpler form with only `<name>` is available for the most common use case. Here is an example:
+این ویژگی‌ها را می‌توان در قالب `<key>=<value>` مشخص کرد، اما یک فرم ساده‌تر تنها با `<name>` نیز برای رایج‌ترین حالت استفاده در دسترس است. در اینجا یک نمونه آورده شده است:
 
 ```{code-block} text
 multipass launch --network en0 --network name=bridge0,mode=manual
 ```
 
-You can inspect the IP addresses assigned to the network interfaces of the new instance "upbeat-whipsnake" on the system using the command:
+می‌توانید با استفاده از دستور زیر، آدرس‌های IP تخصیص‌یافته به رابط‌های شبکه نمونه جدید "upbeat-whipsnake" را در سیستم بررسی کنید:
 
 ```{code-block} text
 multipass exec upbeat-whipsnake -- ip -br address show scope global
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 enp0s3           UP             10.0.2.15/24
@@ -40,7 +40,7 @@ enp0s8           UP             192.168.1.146/24
 enp0s9           DOWN
 ```
 
-Last, you can run `ping -c1 192.168.1.146` from the same network to verify that the IP can be reached:
+در نهایت، می‌توانید دستور `ping -c1 192.168.1.146` را از همان شبکه اجرا کنید تا مطمئن شوید که IP قابل دسترس است:
 
 ```{code-block} text
 PING 192.168.1.146 (192.168.1.146): 56 data bytes
@@ -48,16 +48,16 @@ PING 192.168.1.146 (192.168.1.146): 56 data bytes
 ...
 ```
 
-In the example above, we got the following interfaces inside the instance:
-- `enp0s3` - The default interface, that the instance can use to reach the outside world and that Multipass uses to communicate with the instance.
-- `enp0s8` - The interface that is connected to `en0` on the host and that is automatically configured.
-- `enp0s9` - The interface that is connected to `bridge0` on the host, ready for manual configuration.
+در مثال بالا، ما رابط‌های زیر را در داخل نمونه دریافت کردیم:
+- `enp0s3` - رابط پیش‌فرضی که نمونه می‌تواند از آن برای دسترسی به دنیای خارج استفاده کند و مالتی‌پس از آن برای ارتباط با نمونه استفاده می‌کند.
+- `enp0s8` - رابطی که به `en0` روی میزبان متصل است و به‌طور خودکار پیکربندی می‌شود.
+- `enp0s9` - رابطی که به `bridge0` روی میزبان متصل است و برای پیکربندی دستی آماده است.
 
-### Routing
+### مسیریابی (Routing)
 
-Extra interfaces are configured with a higher metric (200) than the default one (100). So, by default the instance will only route through them if they're a better match for the destination IP (see [Wikipedia | Longest_prefix-match](https://en.wikipedia.org/wiki/Longest_prefix_match)).
+رابط‌های اضافی با متریک بالاتری (۲۰۰) نسبت به رابط پیش‌فرض (۱۰۰) پیکربندی می‌شوند. بنابراین، به‌طور پیش‌فرض نمونه فقط در صورتی از طریق آن‌ها مسیریابی می‌کند که تطابق بهتری با IP مقصد داشته باشند (به [ویکی‌پدیا | تطابق طولانی‌ترین پسوند](https://en.wikipedia.org/wiki/Longest_prefix_match) مراجعه کنید).
 
-For example, if the command `multipass exec upbeat-whipsnake -- ip route` returns the following routing table:
+برای مثال، اگر دستور `multipass exec upbeat-whipsnake -- ip route` جدول مسیریابی زیر را برگرداند:
 
 ```{code-block} text
 default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
@@ -68,23 +68,23 @@ default via 192.168.1.1 dev enp0s8 proto dhcp src 192.168.1.146 metric 200
 192.168.1.1 dev enp0s8 proto dhcp scope link src 192.168.1.146 metric 200
 ```
 
-you can then explore how specific IPs are routed:
+سپس می‌توانید نحوه مسیریابی IPهای خاص را بررسی کنید:
 
 ```{code-block} text
 multipass exec upbeat-whipsnake -- ip route get 91.189.88.181
 ```
 
-In this case, for example:
+در این مورد، برای مثال:
 ```{code-block} text
 91.189.88.181 via 10.0.2.2 dev enp0s3 src 10.0.2.15 uid 1000
     cache
 ```
 
-### Bridging
+### پل‌زدن (Bridging)
 
-On Linux, when trying to connect an instance network to an ethernet device on the host, Multipass will offer to create the required bridge.
+در لینوکس، هنگام تلاش برای اتصال شبکه یک نمونه به یک دستگاه اترنت روی میزبان، مالتی‌پس ایجاد پل مورد نیاز را پیشنهاد می‌کند.
 
-First, run the `multipass networks` command; for example:
+ابتدا دستور `multipass networks` را اجرا کنید؛ برای مثال:
 
 ```{code-block} text
 Name             Type      Description
@@ -93,7 +93,7 @@ mpbr0            bridge    Network bridge for Multipass
 virbr0           bridge    Network bridge
 ```
 
-Then, select an ethernet device and launch a new instance requesting to connect to it, for example via `multipass launch --network eth0`. The output will be:
+سپس، یک دستگاه اترنت را انتخاب کرده و یک نمونه جدید را با درخواست اتصال به آن راهanاندازی کنید، برای مثال از طریق `multipass launch --network eth0`. خروجی به شکل زیر خواهد بود:
 
 ```{code-block} text
 Multipass needs to create a bridge to connect to eth0.
@@ -101,15 +101,11 @@ This will temporarily disrupt connectivity on that interface.
 
 Do you want to continue? [y/N]:
 ```
-Multipass requires [NetworkManager](https://www.networkmanager.dev/) to achieve this. You can also
-use NetworkManager's command-line interface to remove the bridge:
+مالتی‌پس برای انجام این کار به [NetworkManager](https://www.networkmanager.dev/) نیاز دارد. همچنین می‌توانید از رابط خط فرمان NetworkManager برای حذف پل استفاده کنید:
 `nmcli connection delete br-eth0 br-eth0-child`.
-Use `nmcli connection show` to obtain the actual connection names.
+برای به‌دست آوردن نام‌های واقعی اتصال از `nmcli connection show` استفاده کنید.
 
-On installations that do not have `NetworkManager` installed (for example, Ubuntu Server), the user
-can
-still create a bridge by other means and pass that to Multipass. For instance, this configuration
-snippet achieves that with Netplan:
+در نصب‌هایی که `NetworkManager` روی آن‌ها نصب نشده است (مانند اوبونتو سرور)، کاربر همچنان می‌تواند با روش‌های دیگر یک پل ایجاد کرده و آن را به مالتی‌پس منتقل کند. برای نمونه، این قطعه‌کد پیکربندی این کار را با Netplan انجام می‌دهد:
 
 ```{code-block} yaml
 network:
@@ -120,23 +116,23 @@ network:
         - eth0
 ```
 
-That goes somewhere in `/etc/netplan/` (e.g. `/etc/netplan/50-custom.yaml`). After a successful `netplan try` or `netplan apply`, Multipass will show the new bridge with the `networks` command and instances can be connected to it:
+این کد در جایی از `/etc/netplan/` قرار می‌گیرد (مثلاً `/etc/netplan/50-custom.yaml`). پس از اجرای موفقیت‌آمیز `netplan try` یا `netplan apply`، مالتی‌پس پل جدید را با دستور `networks` نشان خواهد داد و نمونه‌ها می‌توانند به آن متصل شوند:
 
 ```{code-block} text
 multipass launch --network mybridge
 ```
 
-Another option is to install `NetworkManager`, but other network handlers need to be deactivated to avoid conflicts and make the new bridges permanent.
+گزینه دیگر نصب `NetworkManager` است، اما سایر کنترل‌کننده‌های شبکه باید غیرفعال شوند تا از تداخل جلوگیری شده و پل‌های جدید دائمی شوند.
 
-## Create an instance with a custom DNS
+## ایجاد یک نمونه با DNS سفارشی
 
-In some scenarios the default of using the system-provided DNS will not be sufficient. When that's the case, you can use the `--cloud-init` option to the [`launch`](reference-command-line-interface-launch) command, or modify the networking configuration after the instance started.
+در برخی سناریوها، استفاده پیش‌فرض از DNS ارائه‌شده توسط سیستم کافی نخواهد بود. در این صورت، می‌توانید از گزینه `--cloud-init` در دستور [`launch`](reference-command-line-interface-launch) استفاده کنید یا پیکربندی شبکه را پس از راه‌اندازی نمونه تغییر دهید.
 
-### The `--cloud-init` approach
+### رویکرد `--cloud-init`
 
-> See also: [`launch --cloud-init`](reference-command-line-interface-launch)
+> همچنین ببینید: [`launch --cloud-init`](reference-command-line-interface-launch)
 
-To use a custom DNS in your instances, you can use this `cloud-init` snippet:
+برای استفاده از یک DNS سفارشی در نمونه‌های خود، می‌توانید از این قطعه‌کد `cloud-init` استفاده کنید:
 
 ```{code-block} yaml
 #cloud-config
@@ -145,15 +141,15 @@ bootcmd:
 - [systemctl, restart, systemd-resolved]
 ```
 
-Replace `8.8.8.8` with whatever your preferred DNS server is. You can then launch the instance using the following command:
+مقدار `8.8.8.8` را با سرور DNS دلخواه خود جایگزین کنید. سپس می‌توانید با استفاده از دستور زیر نمونه را راه‌اندازی کنید:
 
 ```{code-block} text
 multipass launch --cloud-init systemd-resolved.yaml
 ```
 
-### The Netplan approach
+### رویکرد Netplan
 
-After the instance booted, you can modify the `/etc/netplan/50-cloud-init.yaml` file, adding the `nameservers` entry:
+پس از بالا آمدن نمونه، می‌توانید فایل `/etc/netplan/50-cloud-init.yaml` را ویرایش کرده و ورودی `nameservers` را اضافه کنید:
 
 ```{code-block} yaml
 network:
@@ -168,7 +164,7 @@ network:
         addresses: [8.8.8.8]
 ```
 
-You can then test it with the command `sudo netplan try`:
+سپس می‌توانید آن را با دستور `sudo netplan try` تست کنید:
 
 ```{code-block} text
 Do you want to keep these settings?

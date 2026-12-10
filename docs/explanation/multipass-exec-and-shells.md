@@ -1,99 +1,99 @@
 (explanation-multipass-exec-and-shells)=
-# Multipass `exec` and shells
+# دستور `exec` و پوسته‌های (Shells) در مولتی‌پاس
 
-> See also: [`exec`](/reference/command-line-interface/exec)
+> همچنین ببینید: [`exec`](/reference/command-line-interface/exec)
 
-## How `exec` parses commands
+## نحوه تجزیه دستورات توسط `exec`
 
-When you call `multipass exec` from a shell, the command is first parsed by the shell you are in. The result of that parsing is what the multipass client sees in its argument list (`argv`).
+هنگامی که دستور `multipass exec` را از درون یک پوسته (shell) فراخوانی می‌کنید، دستور ابتدا توسط همان پوسته‌ای که در آن هستید تجزیه (parse) می‌شود. نتیجه این تجزیه همان چیزی است که کلاینت مولتی‌پاس در فهرست آرگومان‌های خود (`argv`) مشاهده می‌کند.
 
-For example, when `multipass exec primary -- ls ~` is entered on a Linux shell, the tilde is translated to the calling user's local home directory before the command is passed to Multipass. But this is not the case on a Windows PowerShell, because “~” does not have the same meaning there.
+برای مثال، وقتی دستور `multipass exec primary -- ls ~` در یک پوسته لینوکس وارد می‌شود، علامت تیلد (`~`) پیش از ارسال دستور به مولتی‌پاس، به دایرکتوری خانگی محلی کاربر فراخواننده تبدیل می‌شود. اما این موضوع در PowerShell ویندوز صادق نیست، زیرا «~» در آنجا معنای مشابهی ندارد.
 
-### Quoting
+### نقل‌قول‌گذاری (Quoting)
 
-Quoting also depends on the calling shell. On most Linux and macOS shells, single quotes delimit a string that the shell passes verbatim to the program.
+نقل‌قول‌گذاری نیز به پوسته‌ی فراخواننده بستگی دارد. در بیشتر پوسته‌های لینوکس و مک‌او‌اس، تک‌کوتیشن‌ها رشته‌ای را مشخص می‌کنند که پوسته آن را به‌صورت کلمه به کلمه (Verbatim) به برنامه منتقل می‌کند.
 
-The Windows PowerShell doesn't treat single quotes this way. A program called with `'abc def'` there would get two arguments: `'abc` and `def'`. Double quotes can be used instead: `"abc def"`, but the string they delimit is subject to shell expansion. For example:
+PowerShell ویندوز با تک‌کوتیشن‌ها به این شکل رفتار نمی‌کند. برنامه‌ای که با `'abc def'` در آنجا فراخوانی شود، دو آرگومان دریافت خواهد کرد: `'abc` و `def'`. در عوض می‌توان از دابل‌کوتیشن استفاده کرد: `"abc def"`، اما رشته‌ای که آن‌ها محصور می‌کنند مشمول انساپشن یا گسترش پوسته (shell expansion) می‌شود. برای مثال:
 
 ```{code-block} text
 set USER=me
 multipass exec -n rich-zorilla -- bash -c "echo %USER%"
 ```
 
-The output will be: `me`.
+خروجی به این صورت خواهد بود: `me`.
 
-With Multipass, this is seldom a problem, as expansions use a different syntax on Linux:
+با مولتی‌پاس، این موضوع به ندرت مشکل‌ساز می‌شود، زیرا گسترش‌ها در لینوکس از سینتکس متفاوتی استفاده می‌کنند:
 
 ```{code-block} text
 multipass exec -n rich-zorilla -- bash -c "echo $USER"
 ```
 
-The output in this case is: `ubuntu`.
+خروجی در این حالت برابر است با: `ubuntu`.
 
-## How SSH parses commands
+## نحوه تجزیه دستورات توسط SSH
 
-Multipass executes the command after `--` in the given instance as if there was no further shell in the middle (this is a simplification, as the reality is a little more complicated).
+مولتی‌پاس دستور پس از `--` را در نمونه (instance) مورد نظر به گونه‌ای اجرا می‌کند که گویی هیچ پوسته‌ی دیگری در میانجی وجود ندارد (این یک ساده‌سازی است، زیرا واقعیت کمی پیچیده‌تر است).
 
-This is slightly different from what one would get with SSH. Consider the following command in a `bash` shell:
+این روش کمی با چیزی که شخص با SSH به دست می‌آورد متفاوت است. دستور زیر را در یک پوسته `bash` در نظر بگیرید:
 
 ```{code-block} text
 multipass exec mp-builder -- python3 -c 'import sys; print(sys.argv)' foo bar
 ```
 
-whose output is: `['-c', 'foo', 'bar']`.
+که خروجی آن عبارت است از: `['-c', 'foo', 'bar']`.
 
-When using SSH, the entire command would need to be enclosed within quotes:
+هنگام استفاده از SSH، کل دستور باید درون کوتیشن‌ها قرار گیرد:
 
 ```{code-block} text
 ssh -i /var/root/Library/Application\ Support/multipassd/ssh-keys/id_rsa ubuntu@192.168.66.34 python -c 'import sys; print(sys.argv)' foo bar
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 bash: -c: line 1: syntax error near unexpected token `sys.argv'
 bash: -c: line 1: `python -c import sys; print(sys.argv) foo bar'
 ```
 
-## Using a shell to parse commands
+## استفاده از یک پوسته برای تجزیه دستورات
 
-To overcome the above problem with `multipass exec`, one can still have another shell parse the command in the instance with `multipass exec`, it just needs to be called explicitly. For example:
+برای غلبه بر مشکل ذکر شده در بالا با `multipass exec`، همچنان می‌توان از یک پوسته دیگر برای تجزیه دستور درون نمونه با استفاده از `multipass exec` بهره برد؛ تنها کافی است که آن را به‌صورت صریح فراخوانی کنید. برای مثال:
 
 ```{code-block} text
 multipass exec calm-woodcock -- sh -c 'ls -a ~'
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 .  ..  .bash_logout  .bashrc  .cache  .profile  .ssh
 ```
 
-Similarly, on the Windows Command Prompt:
+به همین ترتیب، در خط فرمان ویندوز (Command Prompt):
 
 ```{code-block} text
 multipass exec calm-woodcock -- sh -c "ls -a ~"
 ```
 
-Provided we use the appropriate quoting for the calling shell, this behaves the same regardless of the host platform. Without `sh -c`, it also fails on all platforms (although possibly in different ways, depending on whether or not the nested command is quoted). The inner-shell trick provides a more consistent cross-platform experience.
+به شرطی که نقل‌قول‌گذاری مناسب برای پوسته‌ی فراخواننده را رعایت کنیم، این دستور صرف‌نظر از پلتفرم میزبان به همین شکل عمل می‌کند. بدون `sh -c`، این دستور روی تمام پلتفرم‌ها با خطا مواجه می‌شود (اگرچه ممکن است بسته به اینکه دستور تو در تو داخل کوتیشن قرار داشته باشد یا خیر، به اشکال مختلفی رخ دهد). ترفند پوسته‌ی داخلی تجربه سازگارتری را در سطح پلتفرم‌های مختلف فراهم می‌کند.
 
-## Input/output redirection
+## هدایت ورودی/خروجی (Input/output redirection)
 
-The `multipass exec` command can be used together with piping to redirect input/output between commands run on the host and on the instance. For example, this writes the contents of the current directory on the host to a file called `save` in the instance `rich-zorilla`:
+دستور `multipass exec` را می‌توان همراه با پایپ‌لاین‌ها (piping) برای هدایت ورودی/خروجی بین دستورات اجرا شده روی میزبان و نمونه استفاده کرد. برای مثال، این دستور محتویات دایرکتوری فعلی روی میزبان را در فایلی به نام `save` درون نمونه‌ی `rich-zorilla` می‌نویسد:
 
 ```{code-block} text
 ls -la | multipass exec -n rich-zorilla -- bash -c "cat > save"
 ```
 
-Conversely, this saves the contents of the home directory inside `rich-zorilla` to a file on the host:
+برعکس، این دستور محتویات دایرکتوری خانگی درون `rich-zorilla` را در فایلی روی میزبان ذخیره می‌کند:
 
 ```{code-block} text
 multipass exec -n rich-zorilla -- bash -c "ls -la" | cat > save
 ```
 
-## Other shell tricks
+## سایر ترفندهای پوسته
 
-Other shell features can be combined with `multipass exec` for different effects. Here is an example using bash's here-strings:
+سایر قابلیت‌های پوسته را می‌توان برای دستیابی به نتایج مختلف با `multipass exec` ترکیب کرد. در اینجا نمونه‌ای با استفاده از رشته‌های here-strings در بش (bash) آورده شده است:
 
 ```{code-block} text
 multipass exec -n primary -- bash << EOF
@@ -102,20 +102,20 @@ multipass exec -n primary -- bash << EOF
 > EOF
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 primary
 ubuntu
 ```
 
-And another using command substitution:
+و نمونه‌ای دیگر با استفاده از جایگزینی دستور (command substitution):
 
 ```{code-block} text
 ping $(multipass exec rich-zorilla -- hostname -I)
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 PING 10.239.73.39 (10.239.73.39) 56(84) bytes of data.

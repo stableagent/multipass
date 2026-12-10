@@ -1,11 +1,11 @@
 (explanation-security-index)=
-# Security
+# امنیت
 
-The following guides explain how Multipass protects your host and your instances, where that protection ends, and what you are responsible for.
+راهنمای‌های زیر توضیح می‌دهند که چگونه مولتی‌پاس (Multipass) از میزبان و نمونه‌های شما محافظت می‌کند، این محافظت در کجا به پایان می‌رسد و شما چه مسئولیت‌هایی بر عهده دارید.
 
-- [Security architecture](security-architecture): The architecture of Multipass, the threats it is designed against, how security fixes are released, and how to report a vulnerability.
-- [Operating securely](operating-securely): The secure defaults, the risks that remain, logging, and how to remove Multipass and its data.
-- [Cryptography](cryptography): The cryptography Multipass uses, the libraries behind it, and how data is protected in transit and at rest.
+- [معماری امنیتی](security-architecture): معماری مولتی‌پاس، تهدیدهایی که برای مقابله با آن‌ها طراحی شده است، نحوه انتشار اصلاحیه‌های امنیتی و نحوه گزارش آسیب‌پذیری‌ها.
+- [کارکرد امن](operating-securely): پیش‌فرض‌های امن، خطرات باقی‌مانده، ثبت وقایع (logging) و نحوه حذف مولتی‌پاس و داده‌های آن.
+- [رمزنگاری](cryptography): رمزنگاری مورد استفاده در مولتی‌پاس، کتابخانه‌های زیربنایی آن و نحوه محافظت از داده‌ها در حال انتقال و در حالت سکون.
 
 ```{toctree}
 :hidden:

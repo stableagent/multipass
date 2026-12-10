@@ -1,51 +1,50 @@
 (explanation-platform)=
-# Platform
+# پلتفرم
 
-> See also: [How to install Multipass](/how-to-guides/install-multipass), [Driver](/explanation/driver)
+> همچنین ببینید: [نحوه نصب مولتی‌پاس](/how-to-guides/install-multipass)، [درایور](/explanation/driver)
 
-In Multipass, **platform** refers to the host computer's operating system. This can be Windows, macOS, or Linux.
+در مولتی‌پاس، **پلتفرم** به سیستم‌عامل رایانه میزبان (Host) اشاره دارد. این سیستم‌عامل می‌تواند ویندوز، macOS یا لینوکس باشد.
 
-## Minimal requirements
+## حداقل سیستم مورد نیاز
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس
 :sync: Linux
 
-Multipass for Linux is published as a [snap package](https://snapcraft.io/docs/), available on the [Snap Store](https://snapcraft.io/multipass). Before you can use it, you need to [install `snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon/). `snapd` is included in Ubuntu by default.
+مولتی‌پاس برای لینوکس به صورت یک [بسته‌ی اسنپ (snap package)](https://snapcraft.io/docs/) منتشر شده و در [فروشگاه اسنپ (Snap Store)](https://snapcraft.io/multipass) در دسترس است. پیش از استفاده از آن، باید [`snapd` را نصب کنید](https://snapcraft.io/docs/tutorials/install-the-daemon/). `snapd` به طور پیش‌فرض در اوبونتو گنجانده شده است.
 
 ````
 
 ````{tab-item} macOS
 :sync: macOS
 
-You can use any Mac (M-series or Intel based) with **macOS 14 Sonoma or later** installed.
+شما می‌توانید از هر مک‌بوکی (با پردازنده‌های سری M یا اینتل) که سیستم‌عامل **macOS 14 سونوما (Sonoma) یا جدیدتر** روی آن نصب شده باشد، استفاده کنید.
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز
 :sync: Windows
 
-Multipass supports Windows 10 or 11 on Home, Pro, and Enterprise editions.
-The minimal required version is 1809 (October 2018 Update).
-The [Virtual Machine Platform feature](https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows)
-needs to be enabled.
+مولتی‌پاس از ویندوز ۱۰ یا ۱۱ در نسخه‌های Home، Pro و Enterprise پشتیبانی می‌کند.
+حداقل نسخه مورد نیاز، ۱۸۰۹ (به‌روزرسانی اکتبر ۲۰۱۸) است.
+ویژگی [پلتفرم ماشین مجازی (Virtual Machine Platform feature)](https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows) باید فعال باشد.
 
 ````
 
 `````
 
-## Feature disparities
+## تفاوت‌های ویژگی‌ها
 
-While we strive to offer a uniform interface across the board, not all features are available on all platforms and there are some behaviour differences:
+اگرچه ما تلاش می‌کنیم یک رابط کاربری یکنواخت در همه جا ارائه دهیم، اما همه ویژگی‌ها در همه پلتفرم‌ها در دسترس نیستند و برخی تفاوت‌های رفتاری وجود دارد:
 
-| Feature | Only supported on... | Notes |
+| ویژگی | فقط در این موارد پشتیبانی می‌شود... | یادداشت‌ها |
 |--- | --- | --- |
-| **Windows terminal integration** | <ul><li>Windows</li></ul> | This affects the setting [`client.apps.windows-terminal.profiles`](/reference/settings/client-apps-windows-terminal-profiles) |
-| **Mounts** | <ul><li>Linux</li><li>macOS</li><li>Windows <em>(disabled by default)</em></li></ul> | On Windows, mounts can be enabled with the setting [`local.privileged-mounts`](/reference/settings/local-privileged-mounts). <br/>This affects the [`mount`](/reference/command-line-interface/mount), [`unmount`](/reference/command-line-interface/unmount), and [`launch`](/reference/command-line-interface/launch) commands.|
-| **Global IPv6 (QEMU)** | <ul><li>Linux</li><li>macOS</li></ul> | When using the QEMU driver, global IPv6 addresses are only available on macOS. |
-| **Drivers** | <ul><li>Linux</li><li>macOS</li><li>Windows</li></ul> | Different drivers are available on different platforms. <br/>This affects the [`local.driver`](/reference/settings/local-driver) setting. <br/>See {ref}`driver-feature-disparities` for further behaviour differences depending on the selected driver. |
-| **Bridging Wi-Fi networks** | <ul><li>macOS</li></ul> | Wi-Fi networks are not shown in the output of the [`networks`](/reference/command-line-interface/networks) command on Linux and Windows. |
+| **یکپارچه‌سازی با ترمینال ویندوز** | <ul><li>ویندوز</li></ul> | این مورد روی تنظیم [`client.apps.windows-terminal.profiles`](/reference/settings/client-apps-windows-terminal-profiles) تأثیر می‌گذارد. |
+| **اتصال پوشه‌ها (Mounts)** | <ul><li>لینوکس</li><li>macOS</li><li>ویندوز <em>(به‌طور پیش‌فرض غیرفعال)</em></li></ul> | در ویندوز، اتصال پوشه‌ها را می‌توان با تنظیم [`local.privileged-mounts`](/reference/settings/local-privileged-mounts) فعال کرد. <br/>این موضوع بر دستورات [`mount`](/reference/command-line-interface/mount)، [`unmount`](/reference/command-line-interface/unmount) و [`launch`](/reference/command-line-interface/launch) تأثیر می‌گذارد. |
+| **IPv6 سراسری (QEMU)** | <ul><li>لینوکس</li><li>macOS</li></ul> | هنگام استفاده از درایور QEMU، آدرس‌های IPv6 سراسری فقط در macOS در دسترس هستند. |
+| **درایورها** | <ul><li>لینوکس</li><li>macOS</li><li>ویندوز</li></ul> | درایورهای مختلفی در پلتفرم‌های مختلف در دسترس هستند. <br/>این مورد روی تنظیم [`local.driver`](/reference/settings/local-driver) تأثیر می‌گذارد. <br/>برای تفاوت‌های رفتاری بیشتر بسته به درایور انتخاب‌شده، به {ref}`driver-feature-disparities` مراجعه کنید. |
+| **پل زدن روی شبکه‌های Wi-Fi** | <ul><li>macOS</li></ul> | شبکه‌های Wi-Fi در خروجی دستور [`networks`](/reference/command-line-interface/networks) در لینوکس و ویندوز نمایش داده نمی‌شوند. |
 
 <!--
 - *Windows terminal integration* is offered only on Windows. This affects the setting [`client.apps.windows-terminal.profiles`](/reference/settings/client-apps-windows-terminal-profiles)
