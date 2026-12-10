@@ -1,66 +1,65 @@
 (contribute-to-multipass-docs)=
-# Contribute to Multipass docs
+# مشارکت در مستندات مولتی‌پاس
 
-Our documentation is a community effort and anyone can contribute.
+مستندات ما تلاشی از سوی جامعه کاربری است و هر کسی می‌تواند در آن مشارکت کند.
 
-**We warmly welcome community contributions, suggestions, fixes and constructive feedback.**
+**ما از مشارکت‌ها، پیشنهادها، اصلاحات و بازخوردهای سازنده جامعه کاربری به گرمی استقبال می‌کنیم.**
 
-## Documentation practice
+## شیوه‌نامه مستندات
 
-Multipass documentation is organised according to the [Diátaxis](https://diataxis.fr/) framework and (mostly) follows the [Canonical documentation style guide](https://docs.ubuntu.com/styleguide/en/).
+مستندات مولتی‌پاس بر اساس چارچوب [Diátaxis](https://diataxis.fr/) سازمان‌دهی شده و (عمدتاً) از [راهنمای سبک مستندات کانونیکال](https://docs.ubuntu.com/styleguide/en/) پیروی می‌کند.
 
-At Canonical, we have embarked on a comprehensive, long-term project to transform documentation. Our aim is to create and maintain documentation product and practice that will represent a standard of excellence. We want documentation to be the best it possibly can be.
+ما در کانونیکال، پروژه‌ای جامع و بلندمدت را برای تحول در مستندات آغاز کرده‌ایم. هدف ما ایجاد و نگهداری محصول و شیوه‌نامه‌ای از مستندات است که نمایانگر استاندارد برتری باشد. ما می‌خواهیم مستندات تا جای ممکن در بهترین وضعیت خود باشند.
 
-> See also: [Documentation practice at Canonical](https://canonical.com/documentation) and [Diátaxis, a new foundation for Canonical documentation](https://ubuntu.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
+> همچنین ببینید: [شیوه‌نامه مستندات در کانونیکال](https://canonical.com/documentation) و [دیاتاکسیس، بنیادی جدید برای مستندات کانونیکال](https://ubuntu.com/blog/diataxis-a-new-foundation-for-canonical-documentation)
 
-## How you can contribute
+## چگونه می‌توانید مشارکت کنید
 
-Multipass documentation is maintained on our Discourse forum. Every documentation page has an equivalent topic on the forum, that can be accessed by clicking the "Help improve this document in the forum" link at the bottom of the page.
+مستندات مولتی‌پاس در انجمن (Discourse) ما نگهداری می‌شود. هر صفحه از مستندات دارای یک موضوع (مطلب) معادل در انجمن است که با کلیک روی پیوند «کمک به بهبود این سند در انجمن» در انتهای صفحه قابل دسترسی است.
 
 ```{figure} /images/contribute-to-discourse-docs.png
    :width: 540px
-   :alt: Contribute to Discourse
+   :alt: مشارکت در دیسکورس
 ```
 
 <!-- Original image on the Asset Manager
 ![Contribute to Discourse|540x103](https://assets.ubuntu.com/v1/e099e5dc-contribute-to-discourse-docs.png)
 -->
 
-To contribute to the documentation, you can leave a comment on the relevant forum topic, or edit content directly if your *Trust level* allows it. However, if your intervention is bigger than fixing a typo, it’s a good idea to comment on the page to discuss first.
+برای مشارکت در مستندات، می‌توانید نظری در موضوع مربوطه در انجمن بگذارید یا اگر *سطح اعتماد* (Trust level) شما اجازه می‌دهد، محتوا را مستقیماً ویرایش کنید. با این حال، اگر مداخلۀ شما فراتر از اصلاح یک خطای تایپی است، ایده خوبی است که ابتدا در صفحه نظری بگذارید تا بحث و گفتگو شود.
 
-Either way, your name will be added to the Contributors list at the bottom of the page.
+در هر صورت، نام شما به فهرست مشارکت‌کنندگان در انتهای صفحه اضافه خواهد شد.
 
-### Formatting content
+### قالب‌بندی محتوا
 
-In Discourse, content is formatted using Markdown syntax. You can also use the style toolbar in the Discourse topic editing window to format elements, if you're not familiar with Markdown.
+در دیسکورس، محتوا با استفاده از سینتکس مارک‌دان (Markdown) قالب‌بندی می‌شود. اگر با مارک‌دان آشنا نیستید، می‌توانید از نوار ابزار سبک در پنجره ویرایش موضوع دیسکورس نیز برای قالب‌بندی عناصر استفاده کنید.
 
-> See also: [Discourse | Supported formatting in posts (markdown, BBCcode, and HTML ](https://meta.discourse.org/t/supported-formatting-in-posts-markdown-bbcode-and-html/239348) (in particular, the link to [`markdown-it` ](https://markdown-it.github.io/) and [CommonMark Spec ](https://spec.commonmark.org/))
+> همچنین ببینید: [دیسکورس | قالب‌بندی پشتیبانی‌شده در ارسال‌ها (مارک‌دان، BBCcode و HTML)](https://meta.discourse.org/t/supported-formatting-in-posts-markdown-bbcode-and-html/239348) (به‌ویژه پیوند به [`markdown-it`](https://markdown-it.github.io/) و [مشخصات کامن‌مارک](https://spec.commonmark.org/))
 
-A useful trick to view the Markdown source of a Discourse page is replacing `/t/<page-slug>/` in the URL with `/raw/`. For example, to view the source of the Multipass Documentation home topic, instead of the default Discourse URL:
+یک ترفند مفید برای مشاهده سورس مارک‌دان یک صفحه دیسکورس، جایگزین کردن `/t/<page-slug>/` در URL با `/raw/` است. برای مثال، برای مشاهده سورس موضوع اصلی مستندات مولتی‌پاس، به‌جای URL پیش‌فرض دیسکورس:
 
 * `https://discourse.ubuntu.com/t/multipass-documentation/8294`
 
-try pasting this modified URL in your browser's address bar:
+سعی کنید این URL تغییریافته را در نوار آدرس مرورگر خود جای‌گذاری کنید:
 
 * `https://discourse.ubuntu.com/raw/8294`
 
-## Join the Open Documentation Academy
+## به آکادمی مستندات آزاد بپیوندید
 
-The [Canonical Open Documentation Academy](https://canonical.com/documentation/open-documentation-academy) (CODA) is a community-oriented initiative led by our Technical Authors to provide help, advice and mentorship on documentation practice in a friendly, welcoming environment. A key aim of this initiative is to help lower the barrier to successful open source software contribution by making documentation into the gateway.
+[آکادمی مستندات آزاد کانونیکال](https://canonical.com/documentation/open-documentation-academy) (CODA) ابتکاری جامعه‌محور است که توسط نویسندگان فنی ما رهبری می‌شود تا در محیطی دوستانه و پذیرا، کمک، مشاوره و راهنمایی درباره شیوه‌نامه مستندات ارائه دهد. هدف کلیدی این ابتکار، کاهش مانع برای مشارکت موفق در نرم‌افزارهای متن‌باز با تبدیل کردن مستندات به دروازه ورود است.
 
-> See also: [Documentation practice at Canonical](https://canonical.com/documentation).
+> همچنین ببینید: [شیوه‌نامه مستندات در کاننیکال](https://canonical.com/documentation).
 
-If you want to contribute to Multipass documentation, you can also check if there are any outstanding tasks on the [Open Documentation Academy GitHub](https://github.com/canonical/open-documentation-academy/issues?q=is%3Aissue+is%3Aopen+multipass+). This could be a great opportunity to improve your documentation practice, receive guidance and mentorship and publicly contribute to an open-source project, if that's something that interests you.
+اگر می‌خواهید در مستندات مولتی‌پاس مشارکت کنید، همچنین می‌توانید بررسی کنید که آیا وظیفه حل‌نشده‌ای در [گیت‌هاب آکادمی مستندات آزاد](https://github.com/canonical/open-documentation-academy/issues?q=is%3Aissue+is%3Aopen+multipass+) وجود دارد یا خیر. اگر این موضوعی است که به آن علاقه دارید، این می‌تواند فرصتی عالی برای بهبود شیوه‌نامه مستندات، دریافت راهنمایی و مشاوره و مشارکت عمومی در یک پروژه متن‌باز باشد.
 
-Everyone is invited join the Academy's [weekly office hours](https://discourse.ubuntu.com/t/documentation-office-hours/42771), listen in to presentations and participate in discussions. Live sessions are also recorded and made available on the [Ubuntu on Air YouTube channel](https://www.youtube.com/@UbuntuOnAir), in the [Documentation Academy playlist](https://www.youtube.com/watch?v=GT03aSdabJE&list=PL-qBHd6_LXWYefHij0dJ7c9X-Q9QfFFFa&pp=iAQB).
+از همه دعوت می‌شود به [ساعات کاری هفتگی](https://discourse.ubuntu.com/t/documentation-office-hours/42771) آکادمی بپیوندند، به ارائه‌ها گوش دهند و در بحث‌ها شرکت کنند. نشست‌های زنده همچنین ضبط شده و در [کانال یوتیوب Ubuntu on Air](https://www.youtube.com/@UbuntuOnAir)، در [پلی‌لیست آکادمی مستندات](https://www.youtube.com/watch?v=GT03aSdabJE&list=PL-qBHd6_LXWYefHij0dJ7c9X-Q9QfFFFa&pp=iAQB) در دسترس قرار می‌گیرند.
 
+## بازخورد و مسائل
 
-## Feedback and issues
+می‌توانید با استفاده از [فرم بازخورد مستندات مولتی‌پاس](https://docs.google.com/forms/d/e/1FAIpQLSd0XZDU9sbOCiljceh3rO_rkp6vazy2ZsIWgx4gsvl_Sec4Ig/viewform) که در بالای هر صفحه پیوند داده شده است، بازخورد خود را درباره مستندات ما بگذارید. اگر درخواستی دارید یا می‌خواهید مشکلی را در مستندات گزارش کنید، همچنین می‌توانید [یک مسئله (Issue) در گیت‌هاب باز کنید](https://github.com/canonical/multipass/issues/new/choose).
 
-You can leave feedback on our documentation using the [Multipass documentation feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd0XZDU9sbOCiljceh3rO_rkp6vazy2ZsIWgx4gsvl_Sec4Ig/viewform) linked at the top of every page. If you have a request or would like to report a problem with the documentation, you may also [open an issue on GitHub](https://github.com/canonical/multipass/issues/new/choose).
-
-You can also find the team in the [Matrix Multipass room](https://app.element.io/#/room/#Multipass:matrix.org).
+همچنین می‌توانید تیم را در [اتاق ماتریکس مولتی‌پاس](https://app.element.io/#/room/#Multipass:matrix.org) پیدا کنید.
 
 ---
 
-Don’t hesitate to contribute, we value your input and suggestions!
+از مشارکت دریغ نکنید، ما برای نظرات و پیشنهادهای شما ارزش قائل هستیم!

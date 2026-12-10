@@ -5,7 +5,11 @@
     "docs/tutorial/index.md",
     "docs/how-to-guides/customise-multipass/authenticate-users-with-the-multipass-service.md",
     "docs/how-to-guides/customise-multipass/build-multipass-images-with-packer.md",
-    "docs/how-to-guides/customise-multipass/configure-multipass-default-logging-level.md"
+    "docs/how-to-guides/customise-multipass/configure-multipass-default-logging-level.md",
+    "docs/contribute-to-multipass-docs.md",
+    "docs/how-to-guides/customise-multipass/configure-where-multipass-stores-external-data.md",
+    "docs/how-to-guides/customise-multipass/index.md",
+    "docs/how-to-guides/customise-multipass/integrate-with-windows-terminal.md"
   ],
   "failed": [
     "docs/index.md"

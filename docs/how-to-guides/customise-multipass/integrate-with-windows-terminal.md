@@ -1,57 +1,57 @@
 (how-to-guides-customise-multipass-integrate-with-windows-terminal)=
-# How to integrate with Windows Terminal
+# نحوه یکپارچه‌سازی با ترمینال ویندوز (Windows Terminal)
 
-If you are on Windows and you want to use [Windows Terminal](https://aka.ms/terminal), Multipass can integrate with it to offer you an automatic `primary` profile.
+اگر از سیستم‌عامل ویندوز استفاده می‌کنید و می‌خواهید از [ترمینال ویندوز (Windows Terminal)](https://aka.ms/terminal) بهره ببرید، مالتی‌پس (Multipass) می‌تواند با آن یکپارچه شود تا یک پروفایل خودکار `primary` را به شما ارائه دهد.
 
-## Multipass profile
+## پروفایل مالتی‌پس
 
-Currently, Multipass can add a profile to Windows Terminal for the {ref}`primary-instance`. When you open a Windows Terminal tab with this profile, you'll automatically find yourself in a primary instance shell. Multipass automatically starts or launches the primary instance if needed.
+در حال حاضر، مالتی‌پس می‌تواند یک پروفایل برای {ref}`primary-instance` به ترمینال ویندوز اضافه کند. هنگامی که یک تب ترمینال ویندوز را با این پروفایل باز می‌کنید، به‌طور خودکار خود را در یک شل (shell) نمونه اصلی (primary instance) خواهید یافت. مالتی‌پس در صورت نیاز، نمونه اصلی را به‌طور خودکار روشن یا راه‌اندازی می‌کند.
 
 ```{figure} /images/multipass-windows-terminal-1.png
    :width: 680px
-   :alt: Screenshot: primary shell
+   :alt: تصویر صفحه: شل اصلی
 ```
 
 <!-- Original image on the Asset Manager
 ![Screenshot: primary shell|800x490, 85%](https://assets.ubuntu.com/v1/f875c1d3-multipass-windows-terminal-1.png)
 -->
 
-## Install Windows Terminal
+## نصب ترمینال ویندوز
 
-The first step is to [install Windows Terminal](https://github.com/microsoft/terminal#installing-and-running-windows-terminal). Once you have it along Multipass, you can enable the integration.
+اولین قدم، [نصب ترمینال ویندوز](https://github.com/microsoft/terminal#installing-and-running-windows-terminal) است. پس از نصب آن در کنار مالتی‌پس، می‌توانید یکپارچه‌سازی را فعال کنید.
 
-## Enable integration
+## فعال‌سازی یکپارچه‌سازی
 
-Open a terminal (Windows Terminal or any other) and enable the integration with the following command:
+یک ترمینال (ترمینال ویندوز یا هر ترمینال دیگری) را باز کرده و با استفاده از دستور زیر، یکپارچه‌سازی را فعال کنید:
 
 ```{code-block} text
 multipass set client.apps.windows-terminal.profiles=primary
 ```
 
-For more information on this setting, see [`client.apps.windows-terminal.profiles`](reference-settings-client-apps-windows-terminal-profiles). Until you modify it, Multipass will try to add the profile if it finds it missing. To remove the profile see {ref}`integrate-with-windows-terminal-revert` below.
+برای اطلاعات بیشتر درباره این تنظیم، بخش [`client.apps.windows-terminal.profiles`](reference-settings-client-apps-windows-terminal-profiles) را ببینید. تا زمانی که این تنظیم را تغییر ندهید، مالتی‌پس در صورت نبود پروفایل، سعی می‌کند آن را اضافه کند. برای حذف این پروفایل، بخش {ref}`integrate-with-windows-terminal-revert` را در ادامه ببینید.
 
-## Open a Multipass tab
+## باز کردن یک تب مالتی‌پس
 
-You can now open a "Multipass" tab to get a shell in the primary instance. That can be achieved by clicking the new-tab drop-down and selecting the Multipass profile:
+اکنون می‌توانید یک تب «Multipass» باز کنید تا به یک شل در نمونه اصلی دسترسی داشته باشید. این کار با کلیک روی منوی کشویی تب جدید و انتخاب پروفایل مالتی‌پس امکان‌پذیر است:
 
 ```{figure} /images/multipass-windows-terminal-2.jpeg
    :width: 680px
-   :alt: Screenshot: drop-down menu
+   :alt: تصویر صفحه: منوی کشویی
 ```
 
 <!-- Original image on the Asset Manager
 ![Screenshot: drop-down menu|800x490, 85%](https://assets.ubuntu.com/v1/d14d32d6-multipass-windows-terminal-2.jpeg)
 -->
 
-That's it!
+کار تمام است!
 
 (integrate-with-windows-terminal-revert)=
-## Revert
+## بازگردانی (غیرفعال‌سازی)
 
-If you want to disable the profile again, you can do so with:
+اگر می‌خواهید پروفایل را مجدداً غیرفعال کنید، می‌توانید با دستور زیر این کار را انجام دهید:
 
 ```{code-block} text
 multipass set client.apps.windows-terminal.profiles=none
 ```
 
-Multipass will then remove the profile if it exists.
+سپس مالتی‌پس در صورت وجود داشتن پروفایل، آن را حذف خواهد کرد.
