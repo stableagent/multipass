@@ -1,0 +1,19 @@
+@import url('https://jsdelivr.net');
+
+html, body, .document, .body, h1, h2, h3, h4, h5, h6, p, li, td, th, .admonition-title {
+    font-family: 'Vazirmatn', sans-serif !important;
+    direction: rtl;
+    text-align: right;
+}
+
+pre, code, .highlight, .literal, .kbd, .command, div[class*="highlight-"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+}
+
+.sphinxsidebar, .wy-nav-side, .bd-sidebar-primary, .sidebar-drawer, nav {
+    direction: rtl;
+    text-align: right;
+}
