@@ -10,17 +10,14 @@ STATE_FILE = Path("docs/_dev/translation_state.json")
 AGENTS_FILE = Path("AGENTS_FA.md")
 MAX_FILES_PER_RUN = 4
 
-
 def load_state():
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
     return {"translated": list(), "failed": list()}
 
-
 def save_state(state):
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
-
 
 def get_target_files(translated_list):
     priority_dirs = ["tutorial", "how-to-guides", "explanation", "reference"]
@@ -38,6 +35,14 @@ def get_target_files(translated_list):
                         files.append(f)
     return files
 
+def clean_model_output(text: str) -> str:
+    cleaned = text.strip()
+    fence = "`" * 3
+    if cleaned.startswith(fence):
+        lines = cleaned.splitlines()
+        if len(lines) >= 2 and lines[-1].strip() == fence:
+            cleaned = "\n".join(lines[1:-1])
+    return cleaned.strip() + "\n"
 
 def validate_syntax(original: str, translated: str) -> bool:
     fence = "`" * 3
@@ -46,7 +51,6 @@ def validate_syntax(original: str, translated: str) -> bool:
     if len(translated.strip()) < len(original.strip()) * 0.4:
         return False
     return True
-
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -84,11 +88,13 @@ def main():
                     temperature=0.2,
                 ),
             )
-            translated_content = response.text
+            translated_content = clean_model_output(response.text)
 
             if validate_syntax(original_content, translated_content):
                 file_path.write_text(translated_content, encoding="utf-8")
                 state["translated"].append(str(file_path))
+                if str(file_path) in state["failed"]:
+                    state["failed"].remove(str(file_path))
                 save_state(state)
                 processed += 1
                 print(f"Successfully translated and saved: {file_path}")
@@ -104,7 +110,6 @@ def main():
             break
 
     print(f"Run completed. Total files translated in this batch: {processed}")
-
 
 if __name__ == "__main__":
     main()
