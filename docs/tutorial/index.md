@@ -1,21 +1,21 @@
 ---
 myst:
   html_meta:
-    description: "Learn how to use Multipass: installation, creation and management of virtual machines, mounting a host folder, and sharing data between the host and the instance."
+    description: "نحوه استفاده از مولتی‌پس (Multipass) را بیاموزید: نصب، ایجاد و مدیریت ماشین‌های مجازی، اتصال پوشه میزبان و اشتراک‌گذاری داده‌ها بین میزبان و نمونه."
 ---
 
 (tutorial-index)=
-# Tutorial
+# آموزش‌ها
 
-These tutorials provide guided, hands-on introductions to Multipass:
+این آموزش‌ها، راهنمایی‌های عملی و گام‌به‌گام برای آشنایی با مولتی‌پس (Multipass) ارائه می‌دهند:
 
-## [Getting started with Multipass](getting-started)
+## [شروع کار با مولتی‌پس](getting-started)
 
-Create and configure your first Multipass instances while becoming familiar with the main features and commands.
+اولین نمونه‌های مولتی‌پس خود را ایجاد و پیکربندی کنید و در عین حال با ویژگی‌ها و دستورات اصلی آن آشنا شوید.
 
-## [Multipass availability zones with a load-balanced web service](availability-zones)
+## [مناطق دسترسی مولتی‌پس با یک وب‌سرویس توزیع بار (Load-Balanced)](availability-zones)
 
-Learn the basics of Multipass availability zones by deploying a load-balanced web service and testing how it responds when zones become unavailable.
+با پیاده‌سازی یک وب‌سرویس توزیع بار و آزمایش نحوه پاسخگویی آن در صورت از دسترس خارج شدن مناطق، اصول اولیه مناطق دسترسی مولتی‌پس را بیاموزید.
 
 ```{toctree}
 :hidden:

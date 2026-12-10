@@ -1,73 +1,73 @@
 (tutorial-getting-started)=
-# Getting started with Multipass
+# شروع کار با مولتی‌پاس (Multipass)
 
 <!-- Merged contributions by @bagustris and @pitifulpete on the Open Documentation Academy -->
 
-Multipass is a flexible and powerful tool that can be used for many purposes. In its simplest form, you can use it to quickly create and destroy Ubuntu VMs (instances) on any host machine. But you can also use Multipass to build a local mini-cloud on your laptop, to test and develop multi-instance or container-based cloud applications.
+مولتی‌پاس ابزاری انعطاف‌پذیر و قدرتمند است که می‌تواند برای اهداف گوناگونی استفاده شود. در ساده‌ترین شکل، می‌توانید از آن برای ایجاد و حذف سریع ماشین‌های مجازی اوبونتو (اینستانس‌ها) روی هر دستگاه میزبان (Host) استفاده کنید. همچنین می‌توانید از مولتی‌پاس برای ساخت یک مینی‌کلود محلی روی لپ‌تاپ خود جهت تست و توسعه برنامه‌های ابری چند اینستانسی یا مبتنی بر کانتینر بهره ببرید.
 
-This tutorial will help you understand how Multipass works, and the skills you need to use its main features.
+این آموزش به شما کمک می‌کند تا نحوه کارکرد مولتی‌پاس و مهارت‌های لازم برای استفاده از ویژگی‌های اصلی آن را درک کنید.
 
-## Install Multipass
+## نصب مولتی‌پاس
 
-Multipass is available for Linux, macOS and Windows. To install it on the OS of your choice, please follow the instructions provided in [How to install Multipass](/how-to-guides/install-multipass).
+مولتی‌پاس برای لینوکس، مک‌اواس و ویندوز در دسترس است. برای نصب آن روی سیستم‌عامل دلخواه خود، لطفاً دستورالعمل‌های موجود در بخش [نحوه نصب مولتی‌پاس](/how-to-guides/install-multipass) را دنبال کنید.
 
 ```{note}
-Select the tab corresponding to your operating system (e.g. Linux) to display the relevant content in each section. Your decision will stick until you select another OS from the drop-down menu.
+تب مربوط به سیستم‌عامل خود (مثلاً لینوکس) را انتخاب کنید تا محتوای مرتبط در هر بخش نمایش داده شود. این انتخاب تا زمانی که سیستم‌عامل دیگری را از منوی کشویی انتخاب نکنید، باقی خواهد ماند.
 ```
 
-## Create and use a basic instance
+## ایجاد و استفاده از یک اینستانس پایه
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس
 :sync: Linux
 
-Start Multipass from the application launcher. In Ubuntu, press the super key and type "Multipass", or find Multipass in the Applications panel on the lower left of the desktop.
+مولتی‌پاس را از لانچر برنامه‌ها اجرا کنید. در اوبونتو، کلید Super را فشار داده و کلمه "Multipass" را تایپ کنید، یا مولتی‌پاس را در پنل Applications در پایین سمت چپ دسکتاپ پیدا کنید.
 
 ```{figure} /images/tutorial/mp-linux-1.png
    :width: 800px
-   :alt: Find Multipass in the Applications panel
+   :alt: پیدا کردن مولتی‌پاس در پنل برنامه‌ها
 ```
 
 <!-- Original image on the Asset Manager
 ![|800x450](https://assets.ubuntu.com/v1/949aa05e-mp-linux-1.png)
 -->
 
-After launching the application, you should see the Multipass tray icon on the upper right section of the screen.
+پس از اجرای برنامه، باید آیکون سینی سیستم (Tray Icon) مولتی‌پاس را در قسمت بالا سمت راست صفحه مشاهده کنید.
 
 ```{figure} /images/tutorial/mp-linux-2.png
    :width: 688px
-   :alt: Multipass tray icon
+   :alt: آیکون سینی سیستم مولتی‌پاس
 ```
 
 <!--
 ![|688x52](https://assets.ubuntu.com/v1/5ec546da-mp-linux-2.png)
 -->
 
-Click on the Multipass icon and select **Open Shell**.
+روی آیکون مولتی‌پاس کلیک کرده و گزینه **Open Shell** را انتخاب کنید.
 
 ```{figure} /images/tutorial/mp-linux-2a.png
    :width: 286px
-   :alt: Multipass tray icon - Select "Open shell"
+   :alt: آیکون سینی سیستم مولتی‌پاس - انتخاب گزینه "Open shell"
 ```
 
 <!--
 ![|286x274](https://assets.ubuntu.com/v1/3ecc5e7d-mp-linux-2a.png)
 -->
 
-Clicking this button does many things in the background:
-* It creates a new virtual machine (instance) named `primary`, with 1GB of RAM, 5GB of disk, and 1 CPU. See also: {ref}`primary-instance`
-* It installs the most recent Ubuntu LTS release on that instance.
-* It mounts your `$HOME` directory in the instance.
-* It opens a shell to the instance, announced by the command prompt `ubuntu@primary`.
+کلیک کردن روی این دکمه کارهای زیادی را در پس‌زمینه انجام می‌دهد:
+* یک ماشین مجازی (اینستانس) جدید به نام `primary` با ۱ گیگابایت رم، ۵ گیگابایت دیسک و ۱ پردازنده مرکزی (CPU) ایجاد می‌کند. همچنین ببینید: {ref}`primary-instance`
+* جدیدترین نسخه پشتیبانی بلندمدت (LTS) اوبونتو را روی آن اینستانس نصب می‌کند.
+* پوشه `$HOME` شما را درون اینستانس مانت (Mount) می‌کند.
+* یک شل (Shell) به درون اینستانس باز می‌کند که با خط فرمان `ubuntu@primary` مشخص می‌شود.
 
 <!-- note added for https://github.com/canonical/multipass/issues/3537 -->
 
 ```{caution}
-If your local home folder is encrypted using `fscrypt` and you are having trouble accessing its contents when it is automatically mounted inside your primary instance, see [Mount an encrypted home folder](/how-to-guides/troubleshoot/mount-an-encrypted-home-folder).
+اگر پوشه خانه (Home) محلی شما با استفاده از `fscrypt` رمزگذاری شده است و هنگام مانت خودکار آن در داخل اینستانس اصلی خود در دسترسی به محتویات آن دچار مشکل هستید، به بخش [مانت کردن یک پوشه خانه رمزگذاری‌شده](/how-to-guides/troubleshoot/mount-an-encrypted-home-folder) مراجعه کنید.
 ```
 
-You can see elements of this in the printout below:
+شما می‌توانید بخش‌هایی از این موارد را در خروجی زیر مشاهده کنید:
 
 ```{code-block} text
 Launched: primary
@@ -95,25 +95,25 @@ See https://ubuntu.com/esm or run: sudo pro status
 ubuntu@primary:~$
 ```
 
-Let's test it. As you've just learnt, the previous step automatically mounted your `$HOME` directory in the instance. Use this to share data with your instance. More concretely, create a new folder called `Multipass_Files` in your `$HOME` directory:
+بیایید آن را تست کنیم. همان‌طور که آموختید، مرحله قبل به طور خودکار پوشه `$HOME` شما را در اینستانس مانت کرد. از این ویژگی برای اشتراک‌گذاری داده‌ها با اینستانس خود استفاده کنید. به طور مشخص، یک پوشه جدید به نام `Multipass_Files` در پوشه `$HOME` خود ایجاد کنید:
 
 ```{figure} /images/tutorial/mp-linux-3.png
    :width: 720px
-   :alt: Create new "Multipass_Files" folder
+   :alt: ایجاد پوشه جدید "Multipass_Files"
 ```
 
 <!--
 ![|720x405](https://assets.ubuntu.com/v1/fbfc8304-mp-linux-3.png)
 -->
 
-As you can see, a `README.md` file has been added to the shared folder. Check for the folder and read the file from your new instance:
+همان‌طور که می‌بینید، یک فایل `README.md` به پوشه اشتراک‌گذاری‌شده اضافه شده است. وجود پوشه را بررسی کرده و فایل را از اینستانس جدید خود بخوانید:
 
 ```{code-block} text
 cd ./Home/Multipass_Files/
 cat README.md
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```{code-block} text
 ## Shared Folder
@@ -123,50 +123,50 @@ This folder could be a great place to keep files that need to be accessed by bot
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس
 :sync: macOS
 
-Start Multipass from the application launcher. In macOS, open the application launcher, type "Multipass", and launch the application.
+مولتی‌پاس را از لانچر برنامه‌ها اجرا کنید. در مک‌اواس، لانچر برنامه‌ها را باز کرده، کلمه "Multipass" را تایپ کنید و برنامه را اجرا نمایید.
 
 ```{figure} /images/tutorial/mp-macos-1.png
    :width: 720px
-   :alt: Launch the Multipass application
+   :alt: اجرای برنامه مولتی‌پاس
 ```
 
 <!--
 ![|720x451](https://assets.ubuntu.com/v1/a4ff7fad-mp-macos-1.png)
 -->
 
-After launching the application, you should see the Multipass tray icon in the upper right section of the screen.
+پس از اجرای برنامه، باید آیکون سینی سیستم مولتی‌پاس را در قسمت بالا سمت راست صفحه مشاهده کنید.
 
 ```{figure} /images/tutorial/mp-macos-2.png
    :width: 684px
-   :alt: Multipass tray icon
+   :alt: آیکون سینی سیستم مولتی‌پاس
 ```
 
 <!--
 ![|684x48](https://assets.ubuntu.com/v1/42bb4ccb-mp-macos-2.png)
 -->
 
-Click on the Multipass icon and select **Open Shell**.
+روی آیکون مولتی‌پاس کلیک کرده و گزینه **Open Shell** را انتخاب کنید.
 
 ```{figure} /images/tutorial/mp-macos-3.png
    :width: 304px
-   :alt: Multipass tray icon - Select "Open shell"
+   :alt: آیکون سینی سیستم مولتی‌پاس - انتخاب گزینه "Open shell"
 ```
 
 <!--
 ![|304x352](https://assets.ubuntu.com/v1/eb92083a-mp-macos-3.png)
 -->
 
-Clicking this button does many things in the background:
+کلیک کردن روی این دکمه کارهای زیادی را در پس‌زمینه انجام می‌دهد:
 
-* It creates a new virtual machine (instance) named "primary", with 1GB of RAM, 5GB of disk, and 1 CPU.
-* It installs the most recent Ubuntu LTS release on that instance.
-* It mounts your `$HOME` directory in the instance.
-* It opens a shell to the instance, announced by the command prompt `ubuntu@primary`.
+* یک ماشین مجازی (اینستانس) جدید به نام "primary" با ۱ گیگابایت رم، ۵ گیگابایت دیسک و ۱ پردازنده مرکزی ایجاد می‌کند.
+* جدیدترین نسخه LTS اوبونتو را روی آن اینستانس نصب می‌کند.
+* پوشه `$HOME` شما را درون اینستانس مانت می‌کند.
+* یک شل به درون اینستانس باز می‌کند که با خط فرمان `ubuntu@primary` مشخص می‌شود.
 
-You can see elements of this in the printout below:
+شما می‌توانید بخش‌هایی از این موارد را در خروجی زیر مشاهده کنید:
 
 ```{code-block} text
 Launched: primary
@@ -194,18 +194,18 @@ See https://ubuntu.com/esm or run: sudo pro status
 ubuntu@primary:~$
 ```
 
-Let’s test it out. As you've just learnt, the previous step automatically mounted your `$HOME` directory in the instance. Use this to share data with your instance. More concretely, create a new folder called `Multipass_Files` in your `$HOME` directory.
+بیایید آن را آزمایش کنیم. همان‌طور که آموختید، مرحله قبل به طور خودکار پوشه `$HOME` شما را در اینستانس مانت کرد. از این قابلیت برای اشتراک‌گذاری داده‌ها با اینستانس خود استفاده کنید. به طور مشخص، یک پوشه جدید به نام `Multipass_Files` در پوشه `$HOME` خود ایجاد کنید.
 
 ```{figure} /images/tutorial/mp-macos-4.png
    :width: 720px
-   :alt: Create new "Multipass_Files" folder
+   :alt: ایجاد پوشه جدید "Multipass_Files"
 ```
 
 <!--
 ![|720x329](https://assets.ubuntu.com/v1/5867fb49-mp-macos-4.png)
 -->
 
-As you can see, a `README.md` file has been added to the shared folder. Check for the folder and read the file from your new instance:
+همان‌طور که می‌بینید، یک فایل `README.md` به پوشه اشتراک‌گذاری‌شده اضافه شده است. وجود پوشه را بررسی کرده و فایل را از اینستانس جدید خود بخوانید:
 
 ```{code-block} text
 ubuntu@primary:~$ cd ./Home/Multipass_Files/
@@ -219,48 +219,48 @@ ubuntu@primary:~/Home/Multipass_Files$
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز
 :sync: Windows
 
-Start Multipass from the application launcher. Press the Windows key and type "Multipass", then launch the application.
+مولتی‌پاس را از لانچر برنامه‌ها اجرا کنید. کلید Windows را فشار داده و کلمه "Multipass" را تایپ کنید، سپس برنامه را اجرا نمایید.
 
 ```{figure} /images/tutorial/mp-windows-1.png
    :width: 720px
-   :alt: Launch the Multipass application
+   :alt: اجرای برنامه مولتی‌پاس
 ```
 
 <!--
 ![|720x625](https://assets.ubuntu.com/v1/50b86111-mp-windows-1.png)
 -->
 
-After launching the application, you should see the Multipass tray icon in the lower right section of the screen (you may need to click on the small arrow located there).
+پس از اجرای برنامه، باید آیکون سینی سیستم مولتی‌پاس را در قسمت پایین سمت راست صفحه مشاهده کنید (ممکن است لازم باشد روی فلش کوچکی که در آنجا قرار دارد کلیک کنید).
 
 ```{figure} /images/tutorial/mp-windows-2.png
    :width: 429px
-   :alt: Multipass tray icon
+   :alt: آیکون سینی سیستم مولتی‌پاس
 ```
 
 <!--
 ![|429x221](https://assets.ubuntu.com/v1/8c28e82a-mp-windows-2.png)
 -->
 
-Click on the Multipass icon and select **Open Shell**.
+روی آیکون مولتی‌پاس کلیک کرده و گزینه **Open Shell** را انتخاب کنید.
 
 ```{figure} /images/tutorial/mp-windows-3.png
    :width: 423px
-   :alt: Multipass tray icon - Select "Open shell"
+   :alt: آیکون سینی سیستم مولتی‌پاس - انتخاب گزینه "Open shell"
 ```
 
 <!--
 ![|423x241](https://assets.ubuntu.com/v1/33a6bf4d-mp-windows-3.png)
 -->
 
-Clicking this button does many things in the background:
-* First, it creates a new virtual machine (instance) named "primary", with 1GB of RAM, 5GB of disk, and 1 CPU.
-* Then, it installs the most recent Ubuntu LTS release on that instance.
-* Last, it opens a shell to the instance, announced by the command prompt `ubuntu@primary`.
+کلیک کردن روی این دکمه کارهای زیادی را در پس‌زمینه انجام می‌دهد:
+* ابتدا، یک ماشین مجازی (اینستانس) جدید به نام "primary" با ۱ گیگابایت رم، ۵ گیگابایت دیسک و ۱ پردازنده مرکزی ایجاد می‌کند.
+* سپس، جدیدترین نسخه LTS اوبونتو را روی آن اینستانس نصب می‌کند.
+* در نهایت، یک شل به درون اینستانس باز می‌کند که با خط فرمان `ubuntu@primary` مشخص می‌شود.
 
-You can see elements of this in the printout below:
+شما می‌توانید بخش‌هایی از این موارد را در خروجی زیر مشاهده کنید:
 
 ```{code-block} text
 Launched: primary
@@ -288,7 +288,7 @@ See https://ubuntu.com/esm or run: sudo pro status
 ubuntu@primary:~$
 ```
 
-Try out a few Linux commands to see what you’re working with.
+چند دستور لینوکس را امتحان کنید تا ببینید با چه محیطی کار می‌کنید.
 
 ```{code-block} text
 ubuntu@primary:~$ free
@@ -309,22 +309,22 @@ tmpfs                92580       4      92576   1% /run/user/1000
 
 `````
 
-Congratulations, you've got your first instance!
+تبریک می‌گویم، شما اولین اینستانس خود را دریافت کردید!
 
-This instance is great for when you just need a quick Ubuntu VM, but let's say you want a more customised instance, how can you do that? Multipass has you covered there too.
+این اینستانس زمانی که فقط به یک ماشین مجازی سریع اوبونتو نیاز دارید بسیار عالی است، اما فرض کنید یک اینستانس سفارشی‌تر می‌خواهید، چگونه می‌توانید این کار را انجام دهید؟ مولتی‌پاس در آنجا نیز به کمک شما می‌آید.
 
-```{dropdown} Optional Exercises
+```{dropdown} تمرین‌های اختیاری
 
-Exercise 1:
-When you select Open Shell, what happens in the background is the equivalent of the CLI commands `multipass launch --name primary` followed by `multipass shell`. Open a terminal and try `multipass shell` (if you didn't follow the steps above, you will have to run the `launch` command first).
+تمرین ۱:
+هنگامی که گزینه Open Shell را انتخاب می‌کنید، آنچه در پس‌زمینه اتفاق می‌افتد معادل دستورات خط فرمان `multipass launch --name primary` و به دنبال آن `multipass shell` است. یک ترمینال باز کنید و `multipass shell` را امتحان کنید (اگر مراحل بالا را دنبال نکرده‌اید، ابتدا باید دستور `launch` را اجرا کنید).
 
-Exercise 2:
-In Multipass, an instance with the name "primary" is privileged. That is, it serves as the default argument of `multipass shell` among other capabilities. In different terminal instances, check `multipass shell primary` and `multipass shell`. Both commands should give the same result.
+تمرین ۲:
+در مولتی‌پاس، یک اینستانس با نام "primary" دارای امتیاز ویژه است. یعنی به عنوان آرگومان پیش‌فرض دستور `multipass shell` و در کنار سایر قابلیت‌ها عمل می‌کند. در اینستانس‌های مختلف ترمینال، دستورات `multipass shell primary` و `multipass shell` را بررسی کنید. هر دو دستور باید نتیجه یکسانی بدهند.
 ```
 
-## Create a customised instance
+## ایجاد یک اینستانس سفارشی
 
-Multipass has a great feature to help you get started with creating customised instances. Open a terminal and run the `multipass images` command. The result shows a list of images you can currently launch through Multipass.
+مولتی‌پاس ویژگی فوق‌العاده‌ای برای کمک به شما در شروع ایجاد اینستانس‌های سفارشی دارد. یک ترمینال باز کنید و دستور `multipass images` را اجرا کنید. نتیجه، لیستی از ایمیج‌هایی را که در حال حاضر می‌توانید از طریق مولتی‌پاس راه‌اندازی کنید، نشان می‌دهد.
 
 ```{code-block} text
 $ multipass images
@@ -338,19 +338,19 @@ fedora                                        20260422         Fedora 44
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس
 :sync: Linux
 
-Launch an instance running Ubuntu 26.04 ("Resolute Raccoon") by typing the `multipass launch resolute` command:
+با تایپ کردن دستور `multipass launch resolute` یک اینستانس در حال اجرای اوبونتو ۲۶.۰۴ ("Resolute Raccoon") را راه‌اندازی کنید:
 
 ```{code-block} text
 $ multipass launch resolute
 Launched: coherent-croaker
 ```
 
-Now, you have an instance running and it has been named randomly by Multipass. In this case, it has been named "coherent-croaker".
+اکنون، شما یک اینستانس در حال اجرا دارید که نام آن به طور تصادفی توسط مولتی‌پاس تعیین شده است. در این مورد، نام آن "coherent-croaker" گذاشته شده است.
 
-You can check some basic info about your new instance by running the following command:
+می‌توانید با اجرای دستور زیر، اطلاعات پایه‌ای درباره اینستانس جدید خود را بررسی کنید:
 
 ```{code-block} text
 $ multipass exec coherent-croaker -- lsb_release -a
@@ -361,13 +361,13 @@ Release:          26.04
 Codename:         resolute
 ```
 
-This tells Multipass to run the command `lsb_release -a` on the "coherent-croaker" instance.
+این دستور به مولتی‌پاس می‌گوید که دستور `lsb_release -a` را روی اینستانس "coherent-croaker" اجرا کند.
 
-Now, launch another instance, setting its name and specific memory, disk, and CPUs by running this command:
+اکنون، یک اینستانس دیگر راه‌اندازی کنید و نام، حافظه، دیسک و پردازنده‌های مرکزی خاص آن را با اجرای این دستور تنظیم کنید:
 
 `multipass launch lts --name ltsInstance --memory 2G --disk 10G --cpus 2`
 
-You can confirm that the new instance has the specs you need by running `multipass info ltsInstance`.
+می‌توانید با اجرای دستور `multipass info ltsInstance` تأیید کنید که اینستانس جدید دارای مشخصات مورد نیاز شما است.
 
 ```{code-block} text
 $ multipass info ltsInstance
@@ -385,19 +385,19 @@ Mounts:         --
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس
 :sync: macOS
 
-Launch an instance running Ubuntu 26.04 ("Resolute Raccoon") by typing the `multipass launch resolute` command:
+با تایپ کردن دستور `multipass launch resolute` یک اینستانس در حال اجرای اوبونتو ۲۶.۰۴ ("Resolute Raccoon") را راه‌اندازی کنید:
 
 ```{code-block} text
 $ multipass launch resolute
 Launched: coherent-croaker
 ```
 
-Now, you have an instance running and it has been named randomly by Multipass. In this case, it has been named "coherent-croaker".
+اکنون، شما یک اینستانس در حال اجرا دارید که نام آن به طور تصادفی توسط مولتی‌پاس تعیین شده است. در این مورد، نام آن "coherent-croaker" گذاشته شده است.
 
-You can check some basic info about your new instance by running the following command:
+می‌توانید با اجرای دستور زیر، اطلاعات پایه‌ای درباره اینستانس جدید خود را بررسی کنید:
 
 ```{code-block} text
 $ multipass exec coherent-croaker -- lsb_release -a
@@ -408,13 +408,13 @@ Release:          26.04
 Codename:         resolute
 ```
 
-This tells Multipass to run the command `lsb_release -a` on the "coherent-croaker" instance.
+این دستور به مولتی‌پاس می‌گوید که دستور `lsb_release -a` را روی اینستانس "coherent-croaker" اجرا کند.
 
-Now, launch another instance, setting its name and specific memory, disk, and CPUs by running this command:
+اکنون، یک اینستانس دیگر راه‌اندازی کنید و نام، حافظه، دیسک و پردازنده‌های مرکزی خاص آن را با اجرای این دستور تنظیم کنید:
 
 `multipass launch lts --name ltsInstance --memory 2G --disk 10G --cpus 2`
 
-You can confirm that the new instance has the specs you need by running `multipass info ltsInstance`.
+می‌توانید با اجرای دستور `multipass info ltsInstance` تأیید کنید که اینستانس جدید دارای مشخصات مورد نیاز شما است.
 
 ```{code-block} text
 $ multipass info ltsInstance
@@ -432,19 +432,19 @@ Mounts:         --
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز
 :sync: Windows
 
-Launch an instance running Ubuntu 26.04 ("Resolute Raccoon") by typing the `multipass launch resolute` command:
+با تایپ کردن دستور `multipass launch resolute` یک اینستانس در حال اجرای اوبونتو ۲۶.۰۴ ("Resolute Raccoon") را راه‌اندازی کنید:
 
 ```{code-block} text
 C:\WINDOWS\system32> multipass launch resolute
 Launched: coherent-croaker
 ```
 
-Now, you have an instance running and it has been named randomly by Multipass. In this case, it has been named "coherent-croaker".
+اکنون، شما یک اینستانس در حال اجرا دارید که نام آن به طور تصادفی توسط مولتی‌پاس تعیین شده است. در این مورد، نام آن "coherent-croaker" گذاشته شده است.
 
-You can check some basic info about your new instance by running the following command:
+می‌توانید با اجرای دستور زیر، اطلاعات پایه‌ای درباره اینستانس جدید خود را بررسی کنید:
 
 ```{code-block} text
 C:\WINDOWS\system32> multipass exec coherent-croaker -- lsb_release -a
@@ -455,13 +455,13 @@ Release:          26.04
 Codename:         resolute
 ```
 
-This tells Multipass to run the command `lsb_release -a` on the "coherent-croaker" instance.
+این دستور به مولتی‌پاس می‌گوید که دستور `lsb_release -a` را روی اینستانس "coherent-croaker" اجرا کند.
 
-Now, launch another instance, setting its name and specific memory, disk, and CPUs by running this command:
+اکنون، یک اینستانس دیگر راه‌اندازی کنید و نام، حافظه، دیسک و پردازنده‌های مرکزی خاص آن را با اجرای این دستور تنظیم کنید:
 
 `multipass launch lts --name ltsInstance --memory 2G --disk 10G --cpus 2`
 
-You can confirm that the new instance has the specs you need by running `multipass info ltsInstance`.
+می‌توانید با اجرای دستور `multipass info ltsInstance` تأیید کنید که اینستانس جدید دارای مشخصات مورد نیاز شما است.
 
 ```{code-block} text
 C:\WINDOWS\system32> multipass info ltsInstance
@@ -481,19 +481,19 @@ Mounts:         --
 
 `````
 
-## Manage instances
+## مدیریت اینستانس‌ها
 
-Perhaps after using the "coherent-croaker" instance for a while, you decide to delete it by running the following command:
+احتمالاً پس از استفاده از اینستانس "coherent-croaker" برای مدتی، تصمیم می‌گیرید آن را با اجرای دستور زیر حذف کنید:
 
 `multipass delete coherent-croaker`
 
 
 `````{tab-set}
 
-````{tab-item} Linux
+````{tab-item} لینوکس
 :sync: Linux
 
-You have created and deleted quite a few instances. It is time to run `multipass list` to see the instances you currently have.
+شما تعداد زیادی اینستانس ایجاد و حذف کرده‌اید. وقت آن است که دستور `multipass list` را اجرا کنید تا اینستانس‌هایی را که در حال حاضر دارید مشاهده کنید.
 
 ```{code-block} text
 $ multipass list
@@ -502,14 +502,14 @@ primary            Running   10.110.66.242   Ubuntu 26.04 LTS   1       zone1
 ltsInstance        Running   10.110.66.139   Ubuntu 26.04 LTS   0       zone1
 ```
 
-The result shows that you have two instances running, the "primary" instance and the LTS machine with customised specs.
+نتیجه نشان می‌دهد که شما دو اینستانس در حال اجرا دارید، اینستانس "primary" و ماشین LTS با مشخصات سفارشی.
 
 ````
 
-````{tab-item} macOS
+````{tab-item} مک‌اواس
 :sync: macOS
 
-You have created and deleted quite a few instances. It is time to run `multipass list` to see the instances you currently have.
+شما تعداد زیادی اینستانس ایجاد و حذف کرده‌اید. وقت آن است که دستور `multipass list` را اجرا کنید تا اینستانس‌هایی را که در حال حاضر دارید مشاهده کنید.
 
 ```{code-block} text
 $ multipass list
@@ -518,14 +518,14 @@ primary            Running   10.110.66.242   Ubuntu 26.04 LTS   1       zone1
 ltsInstance        Running   10.110.66.139   Ubuntu 26.04 LTS   0       zone1
 ```
 
-The result shows that you have two instances running, the "primary" instance and the LTS machine with customised specs.
+نتیجه نشان می‌دهد که شما دو اینستانس در حال اجرا دارید، اینستانس "primary" و ماشین LTS با مشخصات سفارشی.
 
 ````
 
-````{tab-item} Windows
+````{tab-item} ویندوز
 :sync: Windows
 
-You have created and deleted quite a few instances. It is time to run `multipass list` to see the instances you currently have.
+شما تعداد زیادی اینستانس ایجاد و حذف کرده‌اید. وقت آن است که دستور `multipass list` را اجرا کنید تا اینستانس‌هایی را که در حال حاضر دارید مشاهده کنید.
 
 ```{code-block} text
 C:\WINDOWS\system32> multipass list
@@ -534,21 +534,21 @@ primary            Running   10.110.66.242   Ubuntu 26.04 LTS   0       zone1
 ltsInstance        Running   10.110.66.139   Ubuntu 26.04 LTS   0       zone1
 ```
 
-The result shows that you have two instances running, the "primary" instance and the LTS machine with customised specs.
+نتیجه نشان می‌دهد که شما دو اینستانس در حال اجرا دارید، اینستانس "primary" و ماشین LTS با مشخصات سفارشی.
 
 ````
 
 `````
 
-You've now seen a few ways to create, customise, and delete an instance. It is time to put those instances to work!
+اکنون چند روش برای ایجاد، سفارشی‌سازی و حذف یک اینستانس را مشاهده کرده‌اید. وقت آن است که آن اینستانس‌ها را به کار بگیرید!
 
-## Put your instances to use: Run a simple web server
+## به کارگیری اینستانس‌ها: اجرای یک وب‌سور فراتر (ساده)
 
-Let's see a practical example of what you can do with your Multipass instances. One way to put a Multipass instance to use is by running a local web server in it.
+بیایید یک مثال کاربردی از آنچه می‌توانید با اینستانس‌های مولتی‌پاس خود انجام دهید را ببینیم. یکی از راه‌های به‌کارگیری اینستانس مولتی‌پاس، اجرای یک وب‌سرویس محلی (Web Server) در آن است.
 
-Return to your customised LTS instance. Take note of its IP address, which was revealed when you ran `multipass list`. Then run `multipass shell ltsInstance` to open a shell in the instance.
+به اینستانس LTS سفارشی‌سازی‌شده خود بازگردید. آدرس IP آن را که هنگام اجرای `multipass list` نمایان شد، یادداشت کنید. سپس دستور `multipass shell ltsInstance` را اجرا کنید تا یک شل در اینستانس باز شود.
 
-From the shell, you can run:
+از طریق شل، می‌توانید اجرا کنید:
 
 ```{code-block} text
 sudo apt update
@@ -556,13 +556,13 @@ sudo apt update
 sudo apt install apache2
 ```
 
-Open a browser and type in the IP address of your instance into the address bar. You should now see the default Apache homepage.
+یک مرورگر باز کنید و آدرس IP اینستانس خود را در نوار آدرس تایپ کنید. اکنون باید صفحه اصلی پیش‌فرض آپاچی (Apache) را ببینید.
 
 <!-- This used to be platform dependent but that does not make sense... -->
 
 ```{figure} /images/tutorial/mp-apache.png
    :width: 720px
-   :alt: Default Apache homepage
+   :alt: صفحه اصلی پیش‌فرض آپاچی
 ```
 
 <!-- Original image on the Asset Manager
@@ -570,17 +570,17 @@ Open a browser and type in the IP address of your instance into the address bar.
 -->
 
 
-Just like that, you've got a web server running in a Multipass instance!
+در همین سادگی، شما یک وب‌سرویس را در یک اینستانس مولتی‌پاس در حال اجرا دارید!
 
-You can use this web server locally for any kind of local development or testing. However, if you want to access this web server from the internet (for instance, a different computer), you need an instance that is exposed to the external network.
+می‌توانید از این وب‌سرویس به صورت محلی برای هر نوع توسعه یا تست محلی استفاده کنید. با این حال، اگر می‌خواهید از اینترنت (مثلاً یک کامپیوتر دیگر) به این وب‌سرویس دسترسی داشته باشید، به یک اینستانس نیاز دارید که در معرض شبکه خارجی قرار گرفته باشد.
 
-## Next steps
+## گام‌های بعدی
 
-Congratulations! You can now use Multipass proficiently.
+تبریک می‌گویم! اکنون می‌توانید به طور ماهرانه‌ای از مولتی‌پاس استفاده کنید.
 
-There's more to learn about Multipass and its capabilities. Check out our [How-to guides](/how-to-guides/index) for ideas and help with your project. In our [Explanation](/explanation/index) and [Reference](/reference/index) pages you can find definitions of key concepts, a complete CLI command reference, settings options and more.
+موارد بیشتری برای یادگیری درباره مولتی‌پاس و قابلیت‌های آن وجود دارد. برای ایده‌ها و کمک به پروژه‌تان، [راهنمای کاربردی](/how-to-guides/index) ما را بررسی کنید. در صفحات [توضیحات](/explanation/index) و [مرجع](/reference/index) ما می‌توانید تعاریف مفاهیم کلیدی، مرجع کامل دستورات CLI، گزینه‌های تنظیمات و موارد بیشتر را بیابید.
 
-Join the discussion on the [Multipass forum](https://discourse.ubuntu.com/c/project/multipass/21/) and let us know what you are doing with your instances!
+به گفتگوها در [انجمن مولتی‌پاس](https://discourse.ubuntu.com/c/project/multipass/21/) بپیوندید و به ما اطلاع دهید که با اینستانس‌های خود چه کارهایی انجام می‌دهید!
 
 <!-- Discourse contributors
 <small>**Contributors:** @nhart, @saviq, @townsend, @andreitoterman, @tmihoc, @luisp, @ricab, @sharder996, @georgeliaojia, @mscho7969, @itecompro, @mr-cal, @sally-makin, @gzanchi, @bagustris , @pitifulpete </small>

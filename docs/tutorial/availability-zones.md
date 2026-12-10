@@ -1,21 +1,21 @@
 (tutorial-availability-zones)=
-# Multipass availability zones with a load-balanced web service
+# مناطق در دسترسی چندپاس با یک وب‌سرویس دارای توازن بار
 
-In this tutorial, we will use Multipass availability zones to build a simple, highly available web service. We will deploy three Nginx web servers, one in each availability zone, and a fourth instance acting as a load balancer to distribute traffic between them.
+در این آموزش، ما از مناطق در دسترسی (availability zones) چندپاس برای ساخت یک وب‌سرویس ساده و با دسترسی بالا استفاده خواهیم کرد. ما سه وب‌سرویس Nginx، هرکدام در یک منطقه در دسترسی، و یک نمونه (instance) چهارم به‌عنوان متوازن‌کننده بار (load balancer) برای توزیع ترافیک بین آن‌ها را مستقر خواهیم کرد.
 
-In the real world, availability zones are clusters of data centers in a particular region. Multipass provides a local simulation of availability zones for development purposes.
+در دنیای واقعی، مناطق در دسترسی خوشه‌هایی از مراکز داده در یک منطقه خاص هستند. چندپاس شبیه‌سازی محلی مناطق در دسترسی را برای اهداف توسعه فراهم می‌کند.
 
-To complete this tutorial, you need Multipass 1.17 or later installed on your host.
+برای تکمیل این آموزش، به چندپاس نسخه ۱.۱۷ یا بالاتر نصب‌شده روی هاست خود نیاز دارید.
 
-## Check the available zones
+## بررسی مناطق موجود
 
-Multipass ships with a fixed set of availability zones. List them, along with their status, before you start:
+چندپاس با مجموعه ثابتی از مناطق در دسترسی عرضه می‌شود. پیش از شروع، آن‌ها را به همراه وضعیت‌شان فهرست کنید:
 
 ```bash
 multipass zones
 ```
 
-Sample output:
+نمونه خروجی:
 
 ```text
 Name    State       Subnet
@@ -25,16 +25,16 @@ zone3   Available   192.168.254.0/24
 ```
 
 ```{note}
-Multipass assigns each zone its own subnet, simulating the network separation between real-world availability zones.
+چندپاس به هر منطقه زیرشبکه (subnet) خاص خود را اختصاص می‌دهد و جداسازی شبکه بین مناطق در دسترسی دنیای واقعی را شبیه‌سازی می‌کند.
 ```
 
-We will spread our web servers across `zone1`, `zone2` and `zone3`.
+ما وب‌سرویس‌های خود را در `zone1`، `zone2` و `zone3` پخش خواهیم کرد.
 
-## Launch the web servers
+## راه‌اندازی وب‌سرویس‌ها
 
-First, let's launch one web server in each availability zone. We will customize their landing pages so we can easily see which zone is responding.
+ابتدا، بیایید یک وب‌سرویس را در هر منطقه در دسترسی راه‌اندازی کنیم. ما صفحات فرود (landing pages) آن‌ها را سفارشی‌سازی می‌کنیم تا به راحتی ببینیم کدام منطقه پاسخ می‌دهد.
 
-### Launch and configure the first server (zone1)
+### راه‌اندازی و پیکربندی سرور اول (zone1)
 
 ```bash
 multipass launch --name web-a --zone zone1
@@ -64,7 +64,7 @@ multipass exec web-a -- bash -c "echo '<h1>Welcome to web-a in zone1</h1>' | sud
 
 `````
 
-### Launch and configure the second server (zone2)
+### راه‌اندازی و پیکربندی سرور دوم (zone2)
 
 ```bash
 multipass launch --name web-b --zone zone2
@@ -94,7 +94,7 @@ multipass exec web-b -- bash -c "echo '<h1>Welcome to web-b in zone2</h1>' | sud
 
 `````
 
-### Launch and configure the third server (zone3)
+### راه‌اندازی و پیکربندی سرور سوم (zone3)
 
 ```bash
 multipass launch --name web-c --zone zone3
@@ -124,9 +124,9 @@ multipass exec web-c -- bash -c "echo '<h1>Welcome to web-c in zone3</h1>' | sud
 
 `````
 
-## Launch the load balancer
+## راه‌اندازی متوازن‌کننده بار
 
-Now we will launch a fourth instance to act as a load balancer. We will place it explicitly in `zone3` so we know exactly where it lives, and use HAProxy, a popular open-source load balancer, to distribute traffic across all three zones.
+اکنون یک نمونه چهارم را به‌عنوان متوازن‌کننده بار راه‌اندازی می‌کنیم. ما آن را به‌طور صریح در `zone3` قرار می‌دهیم تا دقیقا بدانیم کجا قرار دارد، و از HAProxy که یک متوازن‌کننده بار متن‌باز و محبوب است، برای توزیع ترافیک در هر سه منطقه استفاده می‌کنیم.
 
 ```bash
 multipass launch --name load-balancer --zone zone3
@@ -134,9 +134,9 @@ multipass exec load-balancer -- sudo apt-get update
 multipass exec load-balancer -- sudo apt-get install -y haproxy
 ```
 
-### Configure HAProxy
+### پیکربندی HAProxy
 
-The load balancer needs the IP address of each web server so it can send incoming requests to them. Get these addresses:
+متوازن‌کننده بار برای ارسال درخواست‌های ورودی به وب‌سرویس‌ها، به آدرس IP هرکدام نیاز دارد. این آدرس‌ها را دریافت کنید:
 
 `````{tab-set}
 
@@ -164,7 +164,7 @@ $WEB_C_IP = (multipass info web-c --format csv | ConvertFrom-Csv).Ipv4
 
 `````
 
-Create a configuration file locally and transfer it to the load balancer:
+یک فایل پیکربندی به‌صورت محلی ایجاد کرده و آن را به متوازن‌کننده بار منتقل کنید:
 
 `````{tab-set}
 
@@ -217,9 +217,9 @@ multipass exec load-balancer -- sudo systemctl restart haproxy
 
 `````
 
-## Test the high availability
+## تست دسترسی بالا
 
-Find the IP address of your load balancer:
+آدرس IP متوازن‌کننده بار خود را پیدا کنید:
 
 `````{tab-set}
 
@@ -243,7 +243,7 @@ $LB_IP = (multipass info load-balancer --format csv | ConvertFrom-Csv).Ipv4
 
 `````
 
-From now on, send requests only to the load balancer. It decides which healthy backend server responds. Query it once:
+از این به بعد، درخواست‌ها را فقط به متوازن‌کننده بار ارسال کنید. او تصمیم می‌گیرد که کدام سرور پشتیبان (backend) سالم پاسخ دهد. آن را یک بار پرس‌وجو (query) کنید:
 
 `````{tab-set}
 
@@ -267,13 +267,13 @@ curl.exe "http://$LB_IP"
 
 `````
 
-*Expected output:*
+*خروجی مورد انتظار:*
 
 ```text
 <h1>Welcome to web-a in zone1</h1>
 ```
 
-Run the command again:
+دستور را دوباره اجرا کنید:
 
 `````{tab-set}
 
@@ -297,21 +297,21 @@ curl.exe "http://$LB_IP"
 
 `````
 
-This time, the response comes from the next web server in another availability zone:
+این بار، پاسخ از وب‌سرویس بعدی در منطقه در دسترسی دیگری می‌آید:
 
 ```text
 <h1>Welcome to web-b in zone2</h1>
 ```
 
-### Simulate a zone failure
+### شبیه‌سازی خرابی یک منطقه
 
-To simulate an outage of an entire availability zone, disable `zone1`. Multipass forcefully switches off every instance in that zone and keeps them off until the zone is re-enabled, mirroring a real cloud provider losing a zone:
+برای شبیه‌سازی قطعی یک منطقه در دسترسی کامل، `zone1` را غیرفعال کنید. چندپاس به زور تمام نمونه‌های موجود در آن منطقه را خاموش می‌کند و آن‌ها را تا زمانی که منطقه دوباره فعال شود خاموش نگه می‌دارد، که این آینه‌ای از از دست رفتن یک منطقه توسط ارائه‌دهنده ابری واقعی است:
 
 ```bash
 multipass disable-zones zone1
 ```
 
-After a few moments, query the same load balancer address three times. HAProxy detects that `web-a` is unavailable and sends the requests to the surviving web servers:
+پس از چند لحظه، آدرس همان متوازن‌کننده بار را سه بار پرس‌وجو کنید. HAProxy تشخیص می‌دهد که `web-a` در دسترس نیست و درخواست‌ها را به وب‌سرویس‌های زنده ارسال می‌کند:
 
 `````{tab-set}
 
@@ -339,7 +339,7 @@ curl.exe "http://$LB_IP"
 
 `````
 
-*Expected output (the order may vary):*
+*خروجی مورد انتظار (ترتیب ممکن است متفاوت باشد):*
 
 ```text
 <h1>Welcome to web-b in zone2</h1>
@@ -347,17 +347,17 @@ curl.exe "http://$LB_IP"
 <h1>Welcome to web-b in zone2</h1>
 ```
 
-Notice that none of the responses comes from `web-a` in `zone1`.
+توجه کنید که هیچ‌یک از پاسخ‌ها از `web-a` در `zone1` نمی‌آیند.
 
-### Take down a second zone
+### از کار انداختن منطقه دوم
 
-Now disable `zone2` as well, leaving only `zone3` healthy:
+اکنون `zone2` را نیز غیرفعال کنید، به‌طوری که فقط `zone3` سالم بماند:
 
 ```bash
 multipass disable-zones zone2
 ```
 
-Query the load balancer again. With two zones down, every request can only come from `web-c` in `zone3`:
+دوباره متوازن‌کننده بار را پرس‌وجو کنید. با از کار افتادن دو منطقه، هر درخواست فقط می‌تواند از `web-c` در `zone3` بیاید:
 
 `````{tab-set}
 
@@ -383,30 +383,30 @@ curl.exe "http://$LB_IP"
 
 `````
 
-*Expected output:*
+*خروجی مورد انتظار:*
 
 ```text
 <h1>Welcome to web-c in zone3</h1>
 <h1>Welcome to web-c in zone3</h1>
 ```
 
-## Conclusion
+## نتیجه‌گیری
 
-You have built a highly available web service that spans all three availability zones. Even when an entire zone goes offline, your users can still access the application through the healthy zones, demonstrating the power of infrastructure redundancy with Multipass.
+شما یک وب‌سرویس با دسترسی بالا ساخته‌اید که هر سه منطقه در دسترسی را پوشش می‌دهد. حتی زمانی که یک منطقه کامل آفلاین می‌شود، کاربران شما همچنان می‌توانند از طریق مناطق سالم به برنامه دسترسی داشته باشند، که قدرت اضافه‌بار زیرساخت (infrastructure redundancy) را با چندپاس نشان می‌دهد.
 
-## Tear down the environment
+## پاکسازی محیط
 
-### Restore the zones
+### بازیابی مناطق
 
-Bring both zones back online. Instances that were running when the zones were disabled are started again automatically:
+هر دو منطقه را دوباره آنلاین کنید. نمونه‌هایی که هنگام غیرفعال شدن مناطق در حال اجرا بودند، به‌طور خودکار دوباره شروع به کار می‌کنند:
 
 ```bash
 multipass enable-zones zone1 zone2
 ```
 
-After a few moments, `web-a` and `web-b` rejoin the rotation and the load balancer serves all three zones once more.
+پس از چند لحظه، `web-a` و `web-b` دوباره به چرخه اضافه می‌شوند و متوازن‌کننده بار یک بار دیگر به هر سه منطقه خدمت‌رسانی می‌کند.
 
-Let's now delete the instances, free their resources on our host machine, and remove the local HAProxy configuration file:
+اکنون بیایید نمونه‌ها را حذف کنیم، منابع آن‌ها را روی ماشین میزبان خود آزاد کنیم و فایل پیکربندی محلی HAProxy را پاک کنیم:
 
 `````{tab-set}
 

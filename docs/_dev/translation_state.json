@@ -1,0 +1,10 @@
+{
+  "translated": [
+    "docs/tutorial/availability-zones.md",
+    "docs/tutorial/getting-started.md",
+    "docs/tutorial/index.md"
+  ],
+  "failed": [
+    "docs/index.md"
+  ]
+}
