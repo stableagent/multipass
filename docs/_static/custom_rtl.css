@@ -1,7 +1,7 @@
-@import url('https://jsdelivr.net');
+@import url('https://googleapis.com');
 
 html, body, .document, .body, h1, h2, h3, h4, h5, h6, p, li, td, th, .admonition-title {
-    font-family: 'Vazirmatn', sans-serif !important;
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
     direction: rtl;
     text-align: right;
 }
