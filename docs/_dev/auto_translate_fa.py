@@ -11,13 +11,13 @@ MAX_FILES_PER_RUN = 4
 def load_state():
 if STATE_FILE.exists():
 return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-return {"translated": [], "failed": []}
+return {"translated": list(), "failed": list()}
 def save_state(state):
 STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
 STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
 def get_target_files(translated_list):
 priority_dirs = ["tutorial", "how-to-guides", "explanation", "reference"]
-files = []
+files = list()
 index_file = DOCS_DIR / "index.md"
 if index_file.exists() and str(index_file) not in translated_list:
 files.append(index_file)
