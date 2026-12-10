@@ -1,0 +1,88 @@
+import os
+import json
+import time
+from pathlib import Path
+from google import genai
+from google.genai import types
+DOCS_DIR = Path("docs")
+STATE_FILE = Path("docs/_dev/translation_state.json")
+AGENTS_FILE = Path("AGENTS_FA.md")
+MAX_FILES_PER_RUN = 4
+def load_state():
+if STATE_FILE.exists():
+return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+return {"translated": [], "failed": []}
+def save_state(state):
+STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+def get_target_files(translated_list):
+priority_dirs = ["tutorial", "how-to-guides", "explanation", "reference"]
+files = []
+index_file = DOCS_DIR / "index.md"
+if index_file.exists() and str(index_file) not in translated_list:
+files.append(index_file)
+for p_dir in priority_dirs:
+target_path = DOCS_DIR / p_dir
+if target_path.exists():
+for ext in (".md", ".rst"):
+for f in sorted(target_path.rglob(ext)):
+if str(f) not in translated_list:
+files.append(f)
+return filesdef validate_syntax(original: str, translated: str) -> bool:
+if original.count("") != translated.count(""):
+return False
+if len(translated.strip()) < len(original.strip()) * 0.4:
+return False
+return True
+def main():
+api_key = os.environ.get("GEMINI_API_KEY")
+if not api_key:
+raise ValueError("GEMINI_API_KEY environment variable is missing.")
+client = genai.Client(api_key=api_key)
+system_instruction = AGENTS_FILE.read_text(encoding="utf-8") if AGENTS_FILE.exists() else ""
+state = load_state()
+pending_files = get_target_files(state["translated"])
+if not pending_files:
+print("All documentation files have been translated!")
+return
+processed = 0
+for file_path in pending_files[:MAX_FILES_PER_RUN]:
+print(f"Translating: {file_path}")
+original_content = file_path.read_text(encoding="utf-8")
+prompt = (
+    "Translate the following Sphinx/MyST documentation file to Persian (Farsi) "
+    "strictly following all syntax preservation rules and glossary in your instructions. "
+    "Return ONLY the raw translated file content without wrapping it in extra markdown fences.\n\n"
+    f"--- FILE: {file_path} ---\n{original_content}"
+)
+
+try:
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            temperature=0.2,
+        ),
+    )
+    translated_content = response.text
+
+    if validate_syntax(original_content, translated_content):
+        file_path.write_text(translated_content, encoding="utf-8")
+        state["translated"].append(str(file_path))
+        save_state(state)
+        processed += 1
+        print(f"Successfully translated and saved: {file_path}")
+        time.sleep(10)
+    else:
+        print(f"Syntax validation failed for {file_path}, skipping for manual check.")
+        if str(file_path) not in state["failed"]:
+            state["failed"].append(str(file_path))
+            save_state(state)
+
+except Exception as e:
+    print(f"Stopped due to API limit or error on {file_path}: {e}")
+    break
+print(f"Run completed. Total files translated in this batch: {processed}")
+if name == "main":
+main()
