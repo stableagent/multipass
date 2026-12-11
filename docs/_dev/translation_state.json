@@ -113,7 +113,9 @@
     "docs/reference/settings/local-bridged-network.md",
     "docs/reference/settings/local-driver.md",
     "docs/reference/settings/local-instance-name-bridged.md",
-    "docs/reference/settings/local-instance-name-cpus.md"
+    "docs/reference/settings/local-instance-name-cpus.md",
+    "docs/reference/settings/local-instance-name-disk.md",
+    "docs/reference/settings/local-instance-name-memory.md"
   ],
   "failed": []
 }

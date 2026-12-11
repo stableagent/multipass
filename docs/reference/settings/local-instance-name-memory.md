@@ -1,42 +1,42 @@
 (reference-settings-local-instance-name-memory)=
 # local.\<instance-name\>.memory
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`launch`](/reference/command-line-interface/launch)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`launch`](/reference/command-line-interface/launch)
 
-## Key
+## کلید
 
 `local.<instance-name>.memory`
 
-where `<instance-name>` is the name of a Multipass instance.
+که در آن `<instance-name>` نام یک نمونه (instance) از مالتی‌پاس است.
 
-## Description
+## توضیحات
 
-The amount of RAM that is allocated to the instance.
+مقدار RAM تخصیص‌یافته به نمونه.
 
 ```{note}
-Hypervisors may impose additional rounding on the total memory that is given to the instance. Furthermore, the value that is set here does not correspond exactly to the memory size that is available in userspace inside the instance (e.g. reported by `free -b`), because the guest kernel claims some for its own. Total memory can be inspected inside the instance with `lshw` (e.g. `sudo lshw -json -class memory`).
+هایپروایزرها ممکن است گرد کردن (rounding) اضافی روی کل حافظه داده‌شده به نمونه اعمال کنند. علاوه بر این، مقداری که در اینجا تنظیم می‌شود دقیقاً با اندازه حافظه موجود در فضای کاربری (userspace) داخل نمونه (مثلاً گزارشی که `free -b` می‌دهد) مطابقت ندارد، زیرا هسته مهمان (guest kernel) مقداری از آن را برای استفاده خود برمی‌دارد. کل حافظه را می‌توان در داخل نمونه با `lshw` بررسی کرد (مثلاً `sudo lshw -json -class memory`).
 ```
 
 ```{note}
-Memory on the host is only allocated as the instance uses it, not right away. Once used, it is not released until the instance is shutdown or restarted.
+حافظه روی میزبان (host) بلافاصله تخصیص داده نمی‌شود، بلکه تنها با استفاده نمونه تخصیص می‌یابد. پس از استفاده، تا زمانی که نمونه خاموش یا راه‌اندازی مجدد (reboot) نشود، آزاد نخواهد شد.
 ```
 
-## Allowed values
+## مقادیر مجاز
 
-A positive memory size, specified with a positive integer or decimal number, optionally followed by a unit. Any case variations of the following suffixes are accepted as units:
-  - B, to designate one byte
-  - KiB, KB, or K, to designate 1024 bytes
-  - MiB, MB, or M, to designate 1024 x 1024 = 1048576 bytes
-  - GiB, GB, or G, to designate 1024 x 1024 x 1024 = 1073741824 bytes
+یک اندازه حافظه مثبت، مشخص‌شده با یک عدد صحیح یا اعشاری مثبت، که به‌صورت اختیاری با یک واحد دنبال می‌شود. هرگونه تغییر در بزرگی و کوچکی حروف پسوندهای زیر به عنوان واحد پذیرفته می‌شود:
+  - B، برای تعیین یک بایت
+  - KiB، KB یا K، برای تعیین ۱۰۲۴ بایت
+  - MiB، MB یا M، برای تعیین ۱۰۲۴ × ۱۰۲۴ = ۱۰۴۸۵۷۶ بایت
+  - GiB، GB یا G، برای تعیین ۱۰۲۴ × ۱۰۲۴ × ۱۰۲۴ = ۱۰۷۳۷۴۱۸۲۴ بایت
 
 ```{note}
-Decimal bytes (e.g. 1.1B) are refused, unless specified with larger units (>= KiB), in which case the amount is floored (e.g. 1.2KiB is interpreted as 1228B, even though 1.2 x 1024 = 1228.8).
+بایت‌های اعشاری (مثلاً 1.1B) رد می‌شوند، مگر اینکه با واحدهای بزرگ‌تر (>= KiB) مشخص شوند که در این صورت مقدار به سمت پایین گرد (floor) می‌شود (مثلاً 1.2KiB به عنوان 1228B تفسیر می‌شود، با اینکه 1.2 × 1024 = 1228.8 است).
 ```
 
-## Examples
+## مثال‌ها
 
 `multipass set local.handsome-ling.memory=4G`
 
-## Default value
+## مقدار پیش‌فرض
 
-The amount of memory that the instance was launched with.
+مقدار حافظه‌ای که نمونه با آن راه‌اندازی (launch) شده است.

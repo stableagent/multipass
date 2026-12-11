@@ -1,39 +1,39 @@
 (reference-settings-local-instance-name-disk)=
 # local.\<instance-name\>.disk
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`launch`](/reference/command-line-interface/launch)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`launch`](/reference/command-line-interface/launch)
 
-## Key
+## کلید
 
 `local.<instance-name>.disk`
 
-where `<instance-name>` is the name of a Multipass instance.
+که در آن `<instance-name>` نام یک نمونه (instance) از مالتی‌پاس است.
 
-## Description
+## توضیحات
 
-The size of the instance's disk.
+اندازه دیسک نمونه.
 
 ```{caution}
-The disk size can only be increased.
-Decreasing the disk size is not permitted since it could cause data loss and the VM might break.
+اندازه دیسک فقط قابل افزایش است.
+کاهش اندازه دیسک مجاز نیست زیرا ممکن است باعث از دست رفتن داده‌ها شود و ماشین مجازی (VM) آسیب ببیند.
 ```
 
-## Allowed values
+## مقادیر مجاز
 
-A size no smaller than the current disk size. This size can be specified with a positive integer or decimal number, optionally followed by a unit. Any case variations of the following suffixes are accepted as units:
-  - B, to designate one byte.
-  - KiB, KB, or K, to designate 1024 bytes.
-  - MiB, MB, or M, to designate 1024 x 1024 = 1048576 bytes
-  - GiB, GB, or G, to designate 1024 x 1024 x 1024 = 1073741824 bytes
+اندازه‌ای که از اندازه فعلی دیسک کوچک‌تر نباشد. این اندازه را می‌توان با یک عدد صحیح یا اعشاری مثبت و به دنبال آن یک واحد (به‌صورت اختیاری) مشخص کرد. هرگونه تغییر در بزرگی و کوچکی حروف پسوندهای زیر به‌عنوان واحد پذیرفته می‌شود:
+  - B، برای تعیین یک بایت.
+  - KiB، KB یا K، برای تعیین ۱۰۲۴ بایت.
+  - MiB، MB یا M، برای تعیین ۱۰۲۴ × ۱۰۲۴ = ۱۰۴۸۵۷۶ بایت.
+  - GiB، GB یا G، برای تعیین ۱۰۲۴ × ۱۰۲۴ × ۱۰۲۴ = ۱۰۷۳۷۴۱۸۲۴ بایت.
 
 ```{note}
-Decimal bytes (e.g. 1.1B) are refused, unless specified with larger units (>= KiB), in which case the amount is floored (e.g. 1.2KiB is interpreted as 1228B, even though 1.2 x 1024 = 1228.8).
+بایت‌های اعشاری (مثلاً 1.1B) رد می‌شوند، مگر اینکه با واحدهای بزرگ‌تر (>= KiB) مشخص شوند؛ در این صورت، مقدار به سمت پایین گرد (floor) می‌شود (مثلاً 1.2KiB معادل 1228B تفسیر می‌شود، با وجود اینکه 1.2 × 1024 = 1228.8 است).
 ```
 
-## Examples
+## مثال‌ها
 
 `multipass set local.handsome-ling.disk=7.5G`
 
-## Default value
+## مقدار پیش‌فرض
 
-The size of the disk that the instance was launched with.
+اندازه دیسکی که نمونه با آن راه‌اندازی (launch) شده است.
