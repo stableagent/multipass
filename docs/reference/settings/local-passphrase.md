@@ -1,28 +1,28 @@
 (reference-settings-local-passphrase)=
 # local.passphrase
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`authenticate`](/reference/command-line-interface/authenticate)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`authenticate`](/reference/command-line-interface/authenticate)
 
-## Key
+## کلید
 
 `local.passphrase`
 
-## Description
+## توضیحات
 
-Passphrase to authenticate users with the Multipass service, via the [`authenticate`](/reference/command-line-interface/authenticate) command.
+عبارت عبور برای احراز هویت کاربران با سرویس مولتی‌پاس، از طریق دستور [`authenticate`](/reference/command-line-interface/authenticate).
 
-The passphrase can be given directly in the command line; if omitted, the user will be prompted to enter it.
+عبارت عبور را می‌توان مستقیماً در خط فرمان وارد کرد؛ اگر از آن صرف‌نظر شود، از کاربر خواسته می‌شود تا آن را وارد کند.
 
-<!-- TODO: this prompts settings prompts should probably be documented separately -->
+<!-- TODO: این بخش از تنظیمات مربوط به درخواست‌ها احتمالاً باید به صورت جداگانه مستند شود -->
 
-## Possible values
+## مقادیر احتمالی
 
-Any string
+هر رشته‌ای
 
-## Examples
+## مثال‌ها
 
 `multipass set local.passphrase`
 
-## Default value
+## مقدار پیش‌فرض
 
-Not set (expressed as `false` by `multipass get`)
+تنظیم نشده (که توسط دستور `multipass get` به شکل `false` نمایش داده می‌شود)

@@ -1,26 +1,26 @@
 (reference-settings-local-instance-name-snapshot-name-comment)=
-# local.\<instance-name\>.\<snapshot-name\>.comment
+# local.\<نام-نمونه\>.\<نام-نقطه-بازگشتی\>.comment
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`snapshot`](/reference/command-line-interface/snapshot)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`snapshot`](/reference/command-line-interface/snapshot)
 
-## Key
+## کلید
 
 `local.<instance-name>.<snapshot-name>.comment`
 
-Where `<instance-name>` is the name of a Multipass instance and `<snapshot-name>` is the current name of one of its snapshots.
+که در آن `<instance-name>` نام یک نمونه (instance) از ماتی‌پس و `<snapshot-name>` نام فعلی یکی از نقاط بازگشتی (snapshot) آن است.
 
-## Description
+## توضیحات
 
-An optional free piece of text that is associated with the snapshot. This can be used to describe the snapshot, recognise its role, or any other purpose.
+یک متن اختیاری و آزاد که با نقطه بازگشتی مرتبط است. این ویژگی می‌تواند برای توصیف نقطه بازگشتی، تشخیص نقش آن، یا هر هدف دیگری استفاده شود.
 
-## Possible values
+## مقادیر ممکن
 
-Any string that your terminal can encode.
+هر رشته‌ای که ترمینال شما بتواند آن را رمزگذاری کند.
 
-## Examples
+## مثال‌ها
 
 `multipass set local.relative-lion.snaphot2.comment="Got it! 😏"`
 
-## Default value
+## مقدار پیش‌فرض
 
-The comment that was assigned to the snapshot when it was taken.
+نظری که هنگام تهیه نقطه بازگشتی به آن اختصاص داده شده بود.

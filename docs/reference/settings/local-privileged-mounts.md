@@ -1,25 +1,25 @@
 (reference-settings-local-privileged-mounts)=
 # local.privileged-mounts
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`mount`](/reference/command-line-interface/mount), [Mount](/explanation/mount)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`mount`](/reference/command-line-interface/mount)، [متصل کردن (Mount)](/explanation/mount)
 
-## Key
+## کلید
 
 `local.privileged-mounts`
 
-## Description
+## توضیحات
 
-Controls whether the [`mount`](/reference/command-line-interface/mount) command is allowed.
+کنترل می‌کند که آیا دستور [`mount`](/reference/command-line-interface/mount) مجاز است یا خیر.
 
-## Possible values
+## مقادیر ممکن
 
-Any case variations of `on`|`off`, `yes`|`no`, `1`|`0` or `true`|`false`.
+هر ترکیبی از حروف بزرگ و کوچک برای مقادیر `on`|`off`، `yes`|`no`، `1`|`0` یا `true`|`false`.
 
-## Examples
+## مثال‌ها
 
 `multipass set local.privileged-mounts=Yes`
 
-## Default value
+## مقدار پیش‌فرض
 
- - `true` on Linux and macOS
- - `false` on Windows
+ - `true` روی لینوکس و مک‌اواس (macOS)
+ - `false` روی ویندوز

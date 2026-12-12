@@ -115,7 +115,11 @@
     "docs/reference/settings/local-instance-name-bridged.md",
     "docs/reference/settings/local-instance-name-cpus.md",
     "docs/reference/settings/local-instance-name-disk.md",
-    "docs/reference/settings/local-instance-name-memory.md"
+    "docs/reference/settings/local-instance-name-memory.md",
+    "docs/reference/settings/local-instance-name-snapshot-name-comment.md",
+    "docs/reference/settings/local-instance-name-snapshot-name-name.md",
+    "docs/reference/settings/local-passphrase.md",
+    "docs/reference/settings/local-privileged-mounts.md"
   ],
   "failed": []
 }

@@ -1,26 +1,26 @@
 (reference-settings-local-instance-name-snapshot-name-name)=
 # local.\<instance-name\>.\<snapshot-name\>.name
 
-> See also: [`get`](/reference/command-line-interface/get), [`set`](/reference/command-line-interface/set), [`snapshot`](/reference/command-line-interface/snapshot), [Instance](/explanation/instance)
+> همچنین ببینید: [`get`](/reference/command-line-interface/get)، [`set`](/reference/command-line-interface/set)، [`snapshot`](/reference/command-line-interface/snapshot)، [نمونه](/explanation/instance)
 
-## Key
+## کلید
 
 `local.<instance-name>.<snapshot-name>.name`
 
-where `<instance-name>` is the name of a Multipass instance and `<snapshot-name>` is the current name of one of its snapshots.
+که در آن `<instance-name>` نام یک نمونه (Instance) از مولتی‌پاس و `<snapshot-name>` نام فعلی یکی از ذخیره‌گرفت‌ها (Snapshot)ی آن است.
 
-## Description
+## توضیحات
 
-The name that identifies the snapshot in the context of its instance. Snapshot names cannot be repeated.
+نامی که ذخیره‌گرفت را در محدوده نمونه‌اش شناسایی می‌کند. نام‌های ذخیره‌گرفت نمی‌توانند تکراری باشند.
 
-## Possible values
+## مقادیر ممکن
 
-Any name that follows the same rules as [instance names](/reference/instance-name-format) and is not currently in use by another instance.
+هر نامی که از قوانین مشابه [نام‌های نمونه](/reference/instance-name-format) پیروی کند و در حال حاضر توسط ذخیره‌گرفت دیگری استفاده نشده باشد.
 
-## Examples
+## مثال‌ها
 
 `multipass set local.relative-lion.snaphot2.name=primed`
 
-## Default value
+## مقدار پیش‌فرض
 
-The name that was assigned to the snapshot when it was taken.
+نامی که هنگام گرفته شدن ذخیره‌گرفت به آن اختصاص داده شده بود.
